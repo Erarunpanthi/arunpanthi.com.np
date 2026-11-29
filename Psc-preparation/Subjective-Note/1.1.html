@@ -357,6 +357,53 @@
             <p>Stirrups (rings) must be provided to resist shear force. The spacing and diameter of stirrups are calculated based on the shear force diagram.</p>
         </section>
 
+        <div class="page-divider">Balanced, Under-Reinforced, and Over-Reinforced Sections</div>
+
+        <section>
+            <h2 class="section-title">Balanced, Under-Reinforced, and Over-Reinforced Sections</h2>
+
+            <figure style="margin: 20px auto; max-width: 900px; text-align: center;">
+                <img src="/Psc-preparation/Subjective-Note/images/neutral-axis-comparison.svg" alt="Black-and-white reproduction of the supplied diagram comparing the concrete section and neutral-axis depth for balanced, under-reinforced, and over-reinforced beams. Watermark: arunpanthi.com.np." width="595" height="340" style="display: block; width: 100%; height: auto;" loading="lazy">
+                <figcaption>Section and schematic stress distributions for balanced, under-reinforced, and over-reinforced beams.</figcaption>
+            </figure>
+
+            <h3 class="sub-title">Balanced Section</h3>
+            <p>A balanced section is one in which the concrete in compression and the tension steel reach their respective permissible stresses at the same time. The neutral axis is then at its critical depth, <em>n<sub>c</sub></em>, and the corresponding steel percentage is called the balanced percentage.</p>
+            <p>From strain compatibility:</p>
+            <div class="note-box">
+                <p class="formula"><var>m</var>σ<sub>cbc</sub> / σ<sub>st</sub> = <var>n</var><sub>c</sub> / (<var>d</var> − <var>n</var><sub>c</sub>)</p>
+                <p class="formula">M<sub>R</sub> = ½ σ<sub>cbc</sub><var>b</var><var>n</var><sub>c</sub>(<var>d</var> − <var>n</var><sub>c</sub>/3) = R<sub>b</sub><var>d</var><sup>2</sup></p>
+            </div>
+            <p>Here, <var>m</var> is the modular ratio, σ<sub>cbc</sub> is the permissible compressive stress in concrete, σ<sub>st</sub> is the permissible tensile stress in steel, <var>b</var> is the section width, and <var>d</var> is the effective depth.</p>
+
+            <h3 class="sub-title">Under-Reinforced Section</h3>
+            <p>An under-reinforced section has less tension steel than the balanced section. Its neutral axis is shallower than the critical neutral axis (<var>n</var> &lt; <var>n</var><sub>c</sub>).</p>
+            <div class="note-box">
+                <p class="formula">M<sub>R</sub> = σ<sub>st</sub>A<sub>st</sub>(<var>d</var> − <var>n</var>/3)</p>
+            </div>
+            <ul>
+                <li>The tension steel reaches its permissible stress before the concrete reaches its permissible compressive stress.</li>
+                <li>The steel percentage and moment of resistance are lower than those of a balanced section.</li>
+                <li>Failure is ductile: the steel yields first, giving visible warning and deformation before collapse.</li>
+                <li>It is generally preferred in design because its failure behavior is safer and more gradual.</li>
+            </ul>
+
+            <h3 class="sub-title">Over-Reinforced Section</h3>
+            <p>An over-reinforced section has more tension steel than the balanced section. Its neutral axis is deeper than the critical neutral axis (<var>n</var> &gt; <var>n</var><sub>c</sub>).</p>
+            <div class="note-box">
+                <p class="formula">M<sub>R</sub> = ½ σ<sub>cbc</sub><var>b</var><var>n</var><sub>c</sub>(<var>d</var> − <var>n</var><sub>c</sub>/3)</p>
+            </div>
+            <ul>
+                <li>The concrete reaches its permissible compressive stress before the tension steel reaches its permissible stress.</li>
+                <li>The steel percentage exceeds the balanced percentage, making the section uneconomical.</li>
+                <li>Failure is sudden and brittle, with little warning, so over-reinforced sections should be avoided.</li>
+            </ul>
+
+            <div class="note-box">
+                <p><strong>Behavior under bending:</strong> Bending curves a beam. The outer (convex) face is in tension, while the inner (concave) face is in compression.</p>
+            </div>
+        </section>
+
         <div class="page-divider">Summary</div>
 
         <section>

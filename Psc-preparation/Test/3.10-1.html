@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://arunpanthi.com.np/Psc-preparation/Test/3.10-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Practices — Set 1</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="/css/Mock_Test.css">
+<link rel="stylesheet" href="/assets/fontawesome/css/all.min.css?v=20260924">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+<span class="brand" id="navbar-brand">Professional Practices — Ethics & NEC Act</span>
+<span class="timer-display" id="timer-display" style="display:none;">--:--</span>
+</nav>
+
+
+<div id="warning-modal" class="modal-overlay" style="display: none;">
+<div class="modal-dialog">
+<div class="warning-icon">⚠️</div>
+<h3>Unanswered Questions</h3>
+<p>You haven't answered all the questions.</p>
+<span class="unanswered-count" id="modal-unanswered-count">0 unanswered</span>
+<p style="margin-top:8px;"><strong>⚠ This test cannot be retaken once submitted!</strong></p>
+<div class="modal-buttons">
+<button class="btn-cancel" id="btn-modal-cancel">Cancel</button>
+<button class="btn-submit-warning" id="btn-modal-submit">Submit Anyway</button>
+</div>
+</div>
+</div>
+
+<div id="pre-test-section">
+<div class="hero" id="hero-card">
+<h1 id="hero-set-name">Loading...</h1>
+<p class="set-details" id="hero-details"></p>
+<div class="set-meta">
+<div class="meta-item"><span id="hero-q-count">0</span> Questions</div>
+<div class="meta-item"><span id="hero-time">0:00</span> Time (min)</div>
+</div>
+<button class="btn-start" id="btn-start-test">🚀 Start Test</button>
+<p style="margin-top:10px;font-size:0.85rem;opacity:0.8;" id="hero-note"></p>
+</div>
+</div>
+
+<div id="test-section" style="display:none;">
+<div class="test-container">
+<div class="question-area">
+<div class="question-card">
+<div class="q-number" id="q-number-label">QUESTION 1</div>
+<div class="q-text" id="q-text">Loading question...</div>
+<ul class="options-list" id="options-list"></ul>
+</div>
+<div class="nav-buttons">
+<div class="nav-left"><button class="btn-nav" id="btn-prev">◀ Previous</button></div>
+<div class="nav-center"><button class="btn-submit" id="btn-submit-test">✅ Submit Test</button></div>
+<div class="nav-right"><button class="btn-nav" id="btn-next">Next ▶</button></div>
+</div>
+</div>
+<aside class="sidebar">
+<h3>📋 Question </h3>
+<div class="total-questions" id="sidebar-total">Total: 0</div>
+<div class="answered-count">Answered: <strong id="sidebar-answered-num">0</strong></div>
+<div class="q-grid" id="q-grid"></div>
+<div class="legend">
+<span><span class="dot-sample blue"></span> Answered</span>
+<span><span class="dot-sample gray"></span> Unanswered</span>
+</div>
+</aside>
+</div>
+</div>
+
+<div id="results-section" style="display:none;">
+<div class="results-container">
+<div class="results-header">
+<h2 style="color:#2E7D32;">📊 Test Results</h2>
+<p style="color:#666;" id="results-set-name"></p>
+<div class="score-circle">
+<span class="score-num" id="results-score">0</span>
+<span class="score-denom" id="results-denom">/ 0</span>
+</div>
+<div class="percentage" id="results-percentage">0%</div>
+<p style="margin-top:8px;color:#888;font-size:0.9rem;" id="results-time-taken"></p>
+</div>
+<div id="results-detail"></div>
+</div>
+</div>
+<script src="/js/Mock_Test.js"></script>
+<script>
+(function() {
+  const questionSet = {
+  "name": "Professional Practices — Ethics & NEC Act",
+  "details": "91 questions on engineering ethics, NEC, public procurement, building codes, and professional practice.",
+  "questions": [
+    {
+      "question": "Which of the following is not professional code of conduct as published by Nepal Engineering Council?",
+      "options": [
+        "Discipline and honesty",
+        "Non-discrimination",
+        "Professional work",
+        "Publicity to effect customers"
+      ],
+      "correct": 3,
+      "explanation": "According to Nepal Engineering Regulation 2057 ,Professional code of conduct includes • discipline and honesty • Courtesy and confidentiality • Non Discrimination • Should only do related professional work • Do not do things that are harmful to the engineering business • Personal responsibility • Name,position and registration no need to be disclosed • Donot promote and advertise in a way that causes unnecessary influence • Not be made to work on the basis of badness • Not to be performed any work with negligence and recklessness • False and fake reports or reports that are different from the facts should not be prepared or recommended during any examination."
+    },
+    {
+      "question": "For construction of a new building, it is mandatory to receive building permit from respective rural municipality or municipality. Who is authorized by Local Government Operation Act, 2074 to grant such building permit?",
+      "options": [
+        "Chief of Technical Section",
+        "Chief Administrative Officer",
+        "Vice Chairperson/Deputy Mayer",
+        "Chair person/Mayer"
+      ],
+      "correct": 1,
+      "explanation": "प र छेद ७ को भवन िनमा ण तथा सडक स ब धी यव थाको दफा ३३ बमोिजम:"
+    },
+    {
+      "question": "Fixation of minimum rates by local level are done under clause of Local Government Operation Act, 2074:",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "Which is not concerned with the authority of Engineers?",
+      "options": [
+        "good behavior with client",
+        "conscious with his profession",
+        "divulge the confidential matter",
+        "express an opinion of engineering matter"
+      ],
+      "correct": 2,
+      "explanation": "✓ Engineers are expected to maintain confidentiality and not disclose sensitive or proprietary information related to their work or clients. This is a key ethical responsibility. The other options—good behavior with clients, being conscious of their profession, and expressing opinions on engineering matters—are all aligned with the professional authority and ethical standards of engineers."
+    },
+    {
+      "question": "The number of members in dispute resolution committee are:",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": 1,
+      "explanation": "✓A typical committee might consist of 3 or 5 members to ensure a balanced and fair decision-making process (odd numbers help avoid ties in voting). so minimum number will be 3"
+    },
+    {
+      "question": "Moral responsibility leads to:",
+      "options": [
+        "Practices",
+        "Laws",
+        "Rules",
+        "All of these"
+      ],
+      "correct": 3,
+      "explanation": "✓All of the above, as moral responsibility often underpins the creation of practices, laws, and rules to guide ethical behavior and societal order."
+    },
+    {
+      "question": "Service tenure of Nepal Engineering Council member is:",
+      "options": [
+        "4 years",
+        "3 years",
+        "5 years",
+        "2 years"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "LESRB stands for:",
+      "options": [
+        "Lowest evaluated substantially responsive bid",
+        "Least evaluated substantially responsive bid",
+        "Lowest evaluated substantially responsive bidder",
+        "Least evaluated substantially responsive bidder"
+      ],
+      "correct": 0,
+      "explanation": "LESRB stands for Lowest Evaluated Substantially Responsive Bid in the context of tendering. This term is used to describe the bid that is evaluated as the lowest in terms of cost while still meeting all the necessary requirements and criteria set by the tendering authority. (technically valid financially lowest bid)"
+    },
+    {
+      "question": "Regulations under the Nepal Engineering Council Act provide guidelines for ......",
+      "options": [
+        "Political campaigns",
+        "Financial investments",
+        "Engineering education and practice",
+        "Health and safety protocols"
+      ],
+      "correct": 2,
+      "explanation": "✓Regulations under the Nepal Engineering Council Act provide guidelines for engineering education and practices, as the council oversees the standards, ethics, and professional conduct of engineers. other options are not relevant to Nepal Engineering council."
+    },
+    {
+      "question": "What is the ethical responsibility of an engineer when faced with a situation where a design flaw in a product they are working on could potentially cause harm to users?",
+      "options": [
+        "Disclose the flaw to the public and media immediately",
+        "Ignore the flaw if it is not immediately life-threatening",
+        "Inform their supervisor and let them handle the situation",
+        "Fake appropriate actions to rectify the flaw and ensure user safety"
+      ],
+      "correct": 2,
+      "explanation": "✓ The ethical responsibility of an engineer in this situation is to inform their supervisor and let them handle the situation. The supervisor or organization can then take appropriate steps to address the issue, such as redesigning, testing or recalling the product."
+    },
+    {
+      "question": "Competitive bidding in Public Procurement Contributes to..........",
+      "options": [
+        "Increased project costs",
+        "Improved supplier relationships",
+        "Transparency and value for money",
+        "Reducing procurement options"
+      ],
+      "correct": 2,
+      "explanation": "➤ c) Transparency and value for money. Competitive bidding in public procurement promotes transparency by ensuring an open and fair process, and it enhances value for money by encouraging competitive pricing and quality offerings from suppliers. This approach helps achieve efficient and effective procurement outcomes."
+    },
+    {
+      "question": "The application of the National Building Code primarily ensures......",
+      "options": [
+        "Favorable aesthetics",
+        "Quicker construction timelines",
+        "Compliance with safety and quality standards",
+        "Minimal design considerations"
+      ],
+      "correct": 2,
+      "explanation": "➤ c) Compliance with safety and quality standards. The National Building Code (NBC) primarily ensures that construction projects comply with safety and quality standards, protecting public welfare and ensuring structural integrity, especially in earthquake-prone areas like Nepal."
+    },
+    {
+      "question": "The National Building Code NBC 105:2020 is for ......",
+      "options": [
+        "Building bylaws for construction",
+        "Seismic Design of Buildings",
+        "Ductile Detailing of R.C. Buildings",
+        "Mandatory Rule of thumb"
+      ],
+      "correct": 1,
+      "explanation": "List of Nepal National Building Codes (NBC) • NBC 103: OCCUPANCY LOAD (IMPOSED LOAD) • NBC 104: WIND LOAD • NBC 105: SEISMIC DESIGN OF BUILDINGS IN NEPAL • NBC 106: SNOW LOAD • NBC 107: PROVISIONAL RECOMMENDATION ON FIRE SAFETY • NBC 108: SITE CONSIDERATION FOR SEISMIC HAZARDS • NBC 109: MASONRY : UNREINFORCED • NBC 110: PLAIN AND REINFORCED CONCRETE • NBC 111: STEEL • NBC 112: TIMBER • NBC 113: ALUMINIUM • NBC 114: CONSTRUCTION SAFETY • NBC 201: MANDATORY RULES OF THUMB REINFORCED CONCRETE BUILDINGS WITH MASONRY INFILL • NBC 202: MANDATORY RULES OF THUMB LOAD BEARING MASONRY • NBC 202: 2015 GUIDELINES ON LOAD BEARING MASONRY • NBC 203: GUIDELINES FOR EARTHQUAKE RESISTANT BUILDING CONSTRUCTION: LOW STRENGTH MASONRY • NBC 203: 2015 GUIDELINES FOR EARTHQUAKE RESISTANT BUILDING CONSTRUCTION LOW STRENGTH MASONRY • NBC 204: GUIDELINES FOR EARTHQUAKE RESISTANT BUILDING CONSTRUCTION: EARTHEN BUILDING (EB) • NBC 204: 2015 GUIDELINES FOR EARTHQUAKE RESISTANT BUILDING CONSTRUCTION EARTHEN BUILDING • NBC 205: MANDATORY RULES OF THUMB REINFORCED CONCRETE BUILDINGS WITHOUT MASONRY INFILL • NBC 206: ARCHITECTURAL DESIGN REQUIREMENTS • NBC 206: 2015 ARCHITECTURAL DESIGN REQUIREMENTS • NBC 207: ELECTRICAL DESIGN REQUIREMENTS for (PUBLIC BUILDINGS) • NBC 208: SANITARY AND PLUMBING DESIGN REQUIREMENTS"
+    },
+    {
+      "question": "In a professional setting, confidentiality means.......",
+      "options": [
+        "Sharing information with colleagues",
+        "Disclosing client without consent",
+        "Respecting privacy and not revealing sensitive information",
+        "Ignoring the importance of discretion"
+      ],
+      "correct": 2,
+      "explanation": "➤ c) Respecting privacy and not revealing sensitive information. In a professional setting, confidentiality means respecting privacy and ensuring that sensitive information is not disclosed without proper authorization, maintaining trust and ethical standards."
+    },
+    {
+      "question": "Conflict of interest in professional context arises when......",
+      "options": [
+        "Employees have diverse skills",
+        "Personal interests interfere with professional duties",
+        "There is healthy competition within the workplace",
+        "Decision-making is solely based on expertise"
+      ],
+      "correct": 1,
+      "explanation": "➤b) Personal interests interfere with professional duties. A conflict of interest arises when an individual's personal interests interfere with their professional duties, potentially compromising their ability to act impartially and in the best interest of their organization or clients."
+    },
+    {
+      "question": "Under Nepal Engineering Council Act, an engineer should be registered in NEC. Working as an engineer without registration in NEC leads penalty of......",
+      "options": [
+        "NRS. 1000 or 1 month imprisonment or both",
+        "NRS. 2000 or 2 months imprisonment or both",
+        "NRS. 10000 or 3 months imprisonment or both",
+        "NRS. 5000 or 5 months imprisonment or both"
+      ],
+      "correct": 2,
+      "explanation": "According to chapter 7,subsection (30)"
+    },
+    {
+      "question": "What does the term \"Due Diligence\" refer to in professional practices?",
+      "options": [
+        "Quick decision-making",
+        "Through research and investigation",
+        "Avoiding legal obligations",
+        "Ignoring professional standard"
+      ],
+      "correct": 1,
+      "explanation": "➤ b) Thorough research and investigation. Due diligence refers to the thorough research and investigation conducted to ensure informed decision-making, compliance with regulations, and the mitigation of risks in professional practices. It emphasizes careful and detailed analysis before taking action."
+    },
+    {
+      "question": "What is the significance of accountability in maintaining integrity?",
+      "options": [
+        "It encourages blame-shifting",
+        "It fosters a culture of responsibility and honesty",
+        "It undermines ethical considerations",
+        "It promotes secrecy in decision-making"
+      ],
+      "correct": 1,
+      "explanation": "b) It fosters a culture of responsibility and honesty. ➤ Accountability is significant in maintaining integrity as it fosters a culture of responsibility and honesty, ensuring that individuals and organizations are answerable for their actions and decisions, thereby promoting ethical behavior and trust."
+    },
+    {
+      "question": "To critically examine the detailed feasibility study report of any project is to",
+      "options": [
+        "Review",
+        "Appraise",
+        "Check-through-readiness-filter",
+        "All of above."
+      ],
+      "correct": 1,
+      "explanation": "b) Appraise. ➤ To critically examine the detailed feasibility study report of any project is to appraise it, which involves evaluating its viability, risks, and potential outcomes to ensure informed decision-making and project success."
+    },
+    {
+      "question": "In a professional setting, confidentiality means.......",
+      "options": [
+        "Sharing information with colleagues",
+        "Disclosing client without consent",
+        "Respecting privacy and not revealing sensitive information",
+        "Ignoring the importance of discretion"
+      ],
+      "correct": 2,
+      "explanation": "✔ c) Respecting privacy and not revealing sensitive information. In a professional setting, confidentiality means respecting privacy and ensuring that sensitive information is not disclosed without proper authorization, maintaining trust and ethical standards."
+    },
+    {
+      "question": "Conflict of interest in professional context arises when......",
+      "options": [
+        "Employees have diverse skills",
+        "Personal interests interfere with professional duties",
+        "There is healthy competition within the workplace",
+        "Decision-making is solely based on expertise"
+      ],
+      "correct": 1,
+      "explanation": "~ A conflict of interest is a situation in which an individual’s personal interests - whether financial, familial, or professional - interfere with their ability to act impartially and in the best interests of their employer, organization, or clients. This can lead to biased decision-making, unethical behavior, or compromised judgment in professional matters."
+    },
+    {
+      "question": "What is the ethical responsibility of an engineer when faced with a situation where a design flaw in a product they are working on could potentially cause harm to users?",
+      "options": [
+        "Disclose the flaw to the public and media immediately",
+        "Ignore the flaw if it is not immediately life-threatening",
+        "Inform their supervisor and let them handle the situation",
+        "Take appropriate actions to rectify the flaw and ensure user safety"
+      ],
+      "correct": 3,
+      "explanation": "➤ d) Take appropriate actions to rectify the flaw and ensure user safety. The ethical responsibility of an engineer in such a situation is to take appropriate actions to rectify the flaw and ensure user safety, prioritizing public welfare and adhering to professional standards."
+    },
+    {
+      "question": "Regulations under the Nepal Engineering Council Act provide guidelines for ......",
+      "options": [
+        "Political campaigns",
+        "Financial investments",
+        "Engineering education and practice",
+        "Health and safety protocols"
+      ],
+      "correct": 2,
+      "explanation": "✔ c) Engineering education and practice. The regulations under the Nepal Engineering Council Act provide guidelines for engineering education and practice, ensuring that engineers meet professional standards, adhere to ethical practices, and maintain the integrity of the engineering profession."
+    },
+    {
+      "question": "Competitive bidding in Public Procurement contributes to..........",
+      "options": [
+        "Increased project costs",
+        "Improved supplier relationships",
+        "Transparency and value for money",
+        "Reducing procurement options"
+      ],
+      "correct": 2,
+      "explanation": "➤ c) Transparency and value for money. Competitive bidding in public procurement promotes transparency by ensuring an open and fair process, and it enhances value for money by encouraging competitive pricing and quality offerings from suppliers. This approach helps achieve efficient and effective procurement outcomes."
+    },
+    {
+      "question": "The National Building Code NBC 105:2020 is for ......",
+      "options": [
+        "Building byelaws for construction",
+        "Seismic Design of Buildings",
+        "Ductile Detailing of R.C. Buildings",
+        "Mandatory Rule of thumb"
+      ],
+      "correct": 1,
+      "explanation": "List of Nepal National Building Codes (NBC) • NBC 103: OCCUPANCY LOAD (IMPOSED LOAD) • NBC 104: WIND LOAD • NBC 105: SEISMIC DESIGN OF BUILDINGS IN NEPAL • NBC 106: SNOW LOAD • NBC 107: PROVISIONAL RECOMMENDATION ON FIRE SAFETY • NBC 108: SITE CONSIDERATION FOR SEISMIC HAZARDS • NBC 109: MASONRY : UNREINFORCED • NBC 110: PLAIN AND REINFORCED CONCRETE • NBC 111: STEEL • NBC 112: TIMBER • NBC 113: ALUMINIUM • NBC 114: CONSTRUCTION SAFETY • NBC 201: MANDATORY RULES OF THUMB REINFORCED CONCRETE BUILDINGS WITH MASONRY INFILL • NBC 202: MANDATORY RULES OF THUMB LOAD BEARING MASONRY • NBC 202: 2015 GUIDELINES ON LOAD BEARING MASONRY • NBC 203: GUIDELINES FOR EARTHQUAKE RESISTANT BUILDING CONSTRUCTION: LOW STRENGTH MASONRY • NBC 203: 2015 GUIDELINES FOR EARTHQUAKE RESISTANT BUILDING CONSTRUCTION LOW STRENGTH MASONRY • NBC 204: GUIDELINES FOR EARTHQUAKE RESISTANT BUILDING CONSTRUCTION: EARTHEN BUILDING (EB) • NBC 204: 2015 GUIDELINES FOR EARTHQUAKE RESISTANT BUILDING CONSTRUCTION EARTHEN BUILDING • NBC 205: MANDATORY RULES OF THUMB REINFORCED CONCRETE BUILDINGS WITHOUT MASONRY INFILL • NBC 206: ARCHITECTURAL DESIGN REQUIREMENTS • NBC 206: 2015 ARCHITECTURAL DESIGN REQUIREMENTS • NBC 207: ELECTRICAL DESIGN REQUIREMENTS for (PUBLIC BUILDINGS) • NBC 208: SANITARY AND PLUMBING DESIGN REQUIREMENTS"
+    },
+    {
+      "question": "NEC is an autonomous body as per NEC Act",
+      "options": [
+        "2055 BS",
+        "2056 BS",
+        "2050 BS",
+        "2054 BS"
+      ],
+      "correct": 0,
+      "explanation": "NEC act has the provision of Nepal Engineering Council which came into force in 2055-11-27"
+    },
+    {
+      "question": "The action or behavior of an individual in a particular society is concerned with right or wrong, good or bad is",
+      "options": [
+        "Skill",
+        "Profession",
+        "Ethics",
+        "Service"
+      ],
+      "correct": 2,
+      "explanation": "✔ c) Ethics. Ethics deals with the principles of right and wrong, good and bad behavior, and moral duty in a particular society, guiding individuals in their actions and decisions."
+    },
+    {
+      "question": "Which is the concerned line ministry for Nepal Engineering Council (NEC)?",
+      "options": [
+        "Ministry of Finance",
+        "Ministry of physical Infrastructure and Transport",
+        "Ministry of General Administration",
+        "Ministry of Labour"
+      ],
+      "correct": 1,
+      "explanation": "✓ The NEC coordinates with the government through the Ministry of Physical Infrastructure and Transport."
+    },
+    {
+      "question": "The maximum and minimum number of members in the user's committee should be",
+      "options": [
+        "17 & 15",
+        "19 & 15",
+        "15 & 9",
+        "13 & 9"
+      ],
+      "correct": 2,
+      "explanation": "➤ c) 9 and 15. The minimum number of members in a user’s committee is 9, and the maximum number is 15. This structure ensures effective representation and functionality of the committee."
+    },
+    {
+      "question": "Professional Engineering ethics is",
+      "options": [
+        "To maintain high standards of ethical behavior",
+        "To uphold and maintain progressively advancement of profession",
+        "Both (A) and (B)",
+        "None of the above"
+      ],
+      "correct": 2,
+      "explanation": "✔ c) Both (A) and (B). Professional Engineering ethics involves maintaining high standards of ethical behavior and upholding and progressively advancing the engineering profession, ensuring integrity, safety, and public trust."
+    },
+    {
+      "question": "Nepal Engineering Council (NEC) is a",
+      "options": [
+        "government body",
+        "Semi government body",
+        "Autonomous body",
+        "Corporation"
+      ],
+      "correct": 2,
+      "explanation": "According to chapter 2 of Nepal Engineering Council act 2055,"
+    },
+    {
+      "question": "The primary function of Nepal Engineering Council is to",
+      "options": [
+        "Provide training to the contractors",
+        "Organize and motivate consulting engineers.",
+        "Exercise disciplinary control on the professional conduct",
+        "Conduct seminars and organize consultations on professional development"
+      ],
+      "correct": 2,
+      "explanation": "✔ c) Exercise disciplinary control on the professional conduct. The primary function of the Nepal Engineering Council is to regulate and oversee the professional conduct of engineers, ensuring adherence to ethical standards and disciplinary measures when necessary."
+    },
+    {
+      "question": "Bidding documents of any civil work contract consists of:",
+      "options": [
+        "Bill Of Quantity of work (BOQ)",
+        "BOQ and Drawings",
+        "Preamble to BOQ, BOQ, condition of contract specification and Drawings",
+        "None of the above"
+      ],
+      "correct": 2,
+      "explanation": "✔ c) Preamble to BOQ, BOQ, condition of contract specification and Drawings. Bidding documents for civil work contracts typically include the Preamble to the Bill of Quantities (BOQ), the BOQ itself, conditions of contract, specifications, and drawings to provide a comprehensive overview of the project requirements and terms."
+    },
+    {
+      "question": "The Nepal Engineering Council Act, 2055 defines a engineer as a person who holds",
+      "options": [
+        "At least Bachelor Degree in any Engineering Subject.",
+        "At least Masters Degree in Engineering Subject.",
+        "At least Diploma in any Engineering Subjects.",
+        "All of the above"
+      ],
+      "correct": 0,
+      "explanation": "~ \"Engineer\" means a person who holds at least a Bachelor's Degree in an engineering subject from an academic institution recognized by the council."
+    },
+    {
+      "question": "Public Procurement Act was enacted in the year",
+      "options": [
+        "2065 BS",
+        "2064 BS",
+        "2063 BS",
+        "2062 BS"
+      ],
+      "correct": 2,
+      "explanation": "• Public Procurement Act - 2063 • Public Procurement Rules - 2064"
+    },
+    {
+      "question": "Engineers should not undertake assignments unless they believe that they are competent to carry out the work",
+      "options": [
+        "in low cost",
+        "with the help of others.",
+        "in short time",
+        "honestly and reasonably"
+      ],
+      "correct": 3,
+      "explanation": "✔ d) honestly and reasonably. Engineers should only undertake assignments if they believe they can perform the work honestly and reasonably, ensuring they have the necessary competence and skills to meet professional and ethical standards."
+    },
+    {
+      "question": "As per the definition of Nepal Engineering Council Act, 2055\" Engineer\" means a person who holds at least a Bachelor's Degree in an engineering subject from an academic institution recognized by",
+      "options": [
+        "the council",
+        "Tribhuvan University",
+        "Nepal government",
+        "Ministry of Education"
+      ],
+      "correct": 0,
+      "explanation": "According to chapter 1 of NEC Act 2055,"
+    },
+    {
+      "question": "As per public procurement act and regulation who has the authority to blacklist the contractors.",
+      "options": [
+        "Departments",
+        "Projects",
+        "Ministries",
+        "Public procurement monitoring office"
+      ],
+      "correct": 3,
+      "explanation": "➤ d) Public procurement monitoring office. As per the Public Procurement Act and Regulations, the Public Procurement Monitoring Office (PPMO) has the authority to blacklist contractors who violate procurement rules or fail to meet contractual obligations, ensuring accountability and integrity in public procurement processes."
+    },
+    {
+      "question": "The chairman of Nepal Engineering Council is a",
+      "options": [
+        "Elected person from council members",
+        "Elected person from engineers association members",
+        "Nominated by GON",
+        "Elected by council executive board members."
+      ],
+      "correct": 2,
+      "explanation": "According to chapter 2 subsection 5 (a) of NEC Act 2055,"
+    },
+    {
+      "question": "Which of the following does not fall under the jurisdiction of Nepal Engineering Council?",
+      "options": [
+        "Licensing of engineers",
+        "Recognition of academic institutions",
+        "Affiliation to academic institutions",
+        "Professional code of conduct"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "While working at the site, a contractor is suppose to follow the instruction of",
+      "options": [
+        "Director General of the concerned department",
+        "Secretary of concerned ministry",
+        "Division chief of the concerned division.",
+        "Engineer as designated"
+      ],
+      "correct": 3,
+      "explanation": "✔ d) Engineer as designated. While working at the site, a contractor is required to follow the instructions of the designated engineer, who oversees the project and ensures compliance with technical specifications, safety standards, and contractual requirements."
+    },
+    {
+      "question": "Nepal Engineer's Association was established on",
+      "options": [
+        "2020 BS",
+        "2024 BS",
+        "2034 BS",
+        "2042 BS"
+      ],
+      "correct": 1,
+      "explanation": "~ Nepal Engineers’ Association (NEA) is an independent nonprofit organization of Nepalese engineers, registered under the Social Service Act of the Government of Nepal. It was established in 1962 (2019 B.S.). However, NEA prepared its statute (िवधान) in 2024 B.S. So, 2024 B.S. is more relevant among the given options."
+    },
+    {
+      "question": "Integrity is......",
+      "options": [
+        "state or quality of being complete, undivided or unbroken moral soundness, honesty and uprightness",
+        "wholesome deriving qualities",
+        "both A and B",
+        "None of the above"
+      ],
+      "correct": 2,
+      "explanation": "A) a state or quality of being complete, undivided or unbroken moral soundness, honesty and uprightness This definition refers to the personal quality of having strong, consistent moral principles and being honest. It is often described as \"doing the right thing even when no one is watching\". B) wholesome deriving qualities This refers to the inner sense of \"wholeness\" that derives from qualities such as honesty and consistency of character."
+    },
+    {
+      "question": "Which of the following category of engineer is not mentioned in Engineering Council Rule, 2057 for registration?",
+      "options": [
+        "General Registered Engineer",
+        "Professional Engineer",
+        "Non-Nepali Registered Engineer",
+        "Chartered Engineer"
+      ],
+      "correct": 3,
+      "explanation": "The Nepal Engineering Council (NEC) registers engineers in three categories: General Engineer (Category A), Professional Engineer (Category B), and Foreign Engineer (Category C)."
+    },
+    {
+      "question": "Ethics is the science which deals with:",
+      "options": [
+        "rightness of professional",
+        "wrongness of professional",
+        "both A and B",
+        "None of the above"
+      ],
+      "correct": 2,
+      "explanation": "✔ c) both A and B. Ethics is the science that deals with the rightness and wrongness of professional conduct, guiding individuals in making morally sound decisions and actions."
+    },
+    {
+      "question": "The maximum amount of a service contract that can be procured by 'Direct purchase' is NRS:",
+      "options": [
+        "50,000",
+        "1,50,000",
+        "3,00,000",
+        "5,00,000"
+      ],
+      "correct": 3,
+      "explanation": "According to PPA 2063. For consulting service-5 lakhs"
+    },
+    {
+      "question": "Every practicing engineer in Nepal must be registered legally in:",
+      "options": [
+        "Nepal Engineer's Association",
+        "Concemed municipality",
+        "Nepal Engineering Council",
+        "All of the above"
+      ],
+      "correct": 2,
+      "explanation": "➤ c) Nepal Engineering Council. Every practicing engineer in Nepal must be legally registered with the Nepal Engineering Council (NEC), as it is the official regulatory body responsible for overseeing the engineering profession, ensuring compliance with standards, and maintaining professional ethics."
+    },
+    {
+      "question": "Public works must be of very good quality, because:",
+      "options": [
+        "it is paid in higher rate",
+        "projects are of higher priority",
+        "users are general public and maintenance is not timely difficulty and costly",
+        "All of the above"
+      ],
+      "correct": 3,
+      "explanation": "✔ c) users are general public and maintenance is not timely, difficult, and costly. Public works must be of very good quality because they serve the general public, and any deficiencies can lead to significant issues, as maintenance is often delayed, challenging, and expensive."
+    },
+    {
+      "question": "Issuance of building permit is the function of:",
+      "options": [
+        "Town Development Committee",
+        "District Development Committee",
+        "Municipality",
+        "concerned development Authority"
+      ],
+      "correct": 2,
+      "explanation": "According to Local Government Operation Act 2074,issurance of building permit is the function of municipality(local government)"
+    },
+    {
+      "question": "The action or behavior of an individual in a particular society is concerned with right or wrong, good or bad is:",
+      "options": [
+        "profession",
+        "duty",
+        "skill",
+        "ethics"
+      ],
+      "correct": 3,
+      "explanation": "✔ d) ethics. Ethics deals with the principles of right and wrong, good and bad behavior, guiding individuals in their actions and decisions within a particular society."
+    },
+    {
+      "question": "The minimum qualification required for a general engineer is:",
+      "options": [
+        "diploma in engineering",
+        "master in engineering",
+        "bachelor in engineering",
+        "all of the above"
+      ],
+      "correct": 2,
+      "explanation": "NEC identifies Engineers as"
+    },
+    {
+      "question": "Which of the following an engineer should not follow:",
+      "options": [
+        "act as faithful agent for client",
+        "accept compensation from more than one party for same service without the consent of all",
+        "indicate client the adverse consequences if judgement is over ruled",
+        "undertake only these assignments for which he is qualified"
+      ],
+      "correct": 1,
+      "explanation": "✔ b) accept compensation from more than one party for the same service without the consent of all. An engineer should not accept compensation from multiple parties for the same service without full disclosure and consent, as it can lead to conflicts of interest and ethical violations. The other options (a, c, d) align with professional ethical standards."
+    },
+    {
+      "question": "Code of conduct defines:",
+      "options": [
+        "what will be",
+        "what should be",
+        "what should not be",
+        "what had been"
+      ],
+      "correct": 1,
+      "explanation": "~ A Code of Conduct defines the expected behavior and standards of conduct for individuals within an organization or group, specifying what should be done to maintain ethical and professional standards. While \"what should not be\" and \"what will be\" are also important aspects, the core purpose of a Code of Conduct is to clearly define what should be (expected behavior) in an organization or group."
+    },
+    {
+      "question": "Nepal Engineering Council is an autonomous body formed under",
+      "options": [
+        "NEC Act 2054 B.S.",
+        "NEC Act 2055 B.S.",
+        "NEC Act 2056 B.S.",
+        "NEC Act 2057 B.S."
+      ],
+      "correct": 1,
+      "explanation": "~ Nepal Engineering Council was formed under the Nepal Engineering Council Act, 2055 promulgated by His Majesty the King on B.S. 2055/11/27 (11th March, 1999 A.D.)."
+    },
+    {
+      "question": "Time period for elected member of NEC body:",
+      "options": [
+        "8 yrs.",
+        "4 yrs.",
+        "5 yrs.",
+        "7 yrs."
+      ],
+      "correct": 1
+    },
+    {
+      "question": "The public procurement act was established in:",
+      "options": [
+        "2028 BS",
+        "2030 BS",
+        "2063 BS",
+        "2060 BS"
+      ],
+      "correct": 2,
+      "explanation": "Public Procurement Act, 2063 was enacted to • make legal provisions in order to make theprocedures, processes and decisions relating to public procurement much more open, transparent, objective and reliable, • obtain the maximum returns of public expenditures in an economical and rational manner by promoting competition, fairness, honesty, accountability and reliability in public procurement processes, and; • ensure good governance by enhancing the managerial capacity of procurement of public entities in procuring, or causing to be procured, construction work and procuring goods, consultancy services and other services by such entities and by ensuring the equal opportunity for producers, sellers, suppliers, construction entrepreneurs or service providers to participate in public procurement processes without any discrimination. Note: Public Procurement Rules was formed in 2064 B.S."
+    },
+    {
+      "question": "For the formation of users' committee, members are selected:",
+      "options": [
+        "among the people of whole district",
+        "among the beneficiaries of the project",
+        "by nomination by the Chief District Officer of the district.",
+        "none of the above"
+      ],
+      "correct": 1,
+      "explanation": "~ Members are selected from the beneficiaries to ensure the committee reflects their needs and interests. This promotes accountability, builds trust, and empowers the community, making the project more relevant, effective, and sustainable. Beneficiaries' involvement ensures decisions align with their needs and encourages active participation."
+    },
+    {
+      "question": "The Tenure of office of the members of Nepal Engineering Council is:",
+      "options": [
+        "3 years",
+        "4 years",
+        "5 years",
+        "2 years"
+      ],
+      "correct": 1,
+      "explanation": "~ As per NEC Act, 2055"
+    },
+    {
+      "question": "Which agency issues license for engineering practice in Nepal?",
+      "options": [
+        "Nepal Engineer's Association",
+        "Nepal Bureau of Standards",
+        "Department of Industries",
+        "Nepal Engineering Council"
+      ],
+      "correct": 3,
+      "explanation": "~ Nepal Engineering Council was formed under the Nepal Engineering Council Act, 2055 promulgated by His Majesty the King on B.S. 2055/11/27 (11th March, 1999 A.D.) to make the engineering profession more effective. • As per the Act, NEC has been vested with the statutory authority for the planning, coordinated development and monitoring of engineering profession and education in the country. • NEC Act 2055 gives an outline on the formation of the Council, its tenture and the roles and responsibilities of the Chairman, Vice Chairman and the Registrar."
+    },
+    {
+      "question": "Which is the professional body of architectural and engineering firms in Nepal?",
+      "options": [
+        "Society of Nepalese Architects (SONA)",
+        "Society of Public Health Engineers (SOPHEN)",
+        "Society of Consulting Engineering and Architectural Firms",
+        "none of above"
+      ],
+      "correct": 2,
+      "explanation": "✔ The Society of Consulting Architectural and Engineering Firms, Nepal (SCAEF) was established on July 15, 1998 (Shrawan 1, 2055 BS). It was founded to represent and promote the interests of consulting architectural and engineering firms in Nepal, ensuring high standards of professional practice, ethical conduct, and sustainable development in the construction and infrastructure sectors. SCAEF serves as a platform for collaboration, advocacy, and capacity building among its members, contributing to the growth and professionalism of the consulting industry in Nepal."
+    },
+    {
+      "question": "As per the Nepal Engineering Council Act, 2055, the authority to formulate and enforce code of conduct for practicing Engineers lies on:",
+      "options": [
+        "the university where the Engineer graduates from",
+        "Nepal Engineers Association",
+        "Nepal Engineering Council",
+        "Government"
+      ],
+      "correct": 2,
+      "explanation": "~ Functions, Duties and Powers of the Council"
+    },
+    {
+      "question": "Workers are not allowed to work continuously nore than:",
+      "options": [
+        "5 hr",
+        "6 hr",
+        "3 hr",
+        "4 hr"
+      ],
+      "correct": 0,
+      "explanation": "As per labor act, 2074"
+    },
+    {
+      "question": "What is the defects liability period in construction works in Nepal ?",
+      "options": [
+        "one year",
+        "two year",
+        "one month",
+        "three year"
+      ],
+      "correct": 0,
+      "explanation": "Reference - guideline for DLP management , DOR"
+    },
+    {
+      "question": "The money deducted from the contractors running bill is called:",
+      "options": [
+        "retention money",
+        "earnest money",
+        "bid money",
+        "none of above"
+      ],
+      "correct": 0,
+      "explanation": "✔ \"retention money\" is a portion of a contractor's payment withheld until the project is complete and any defects are addressed, serving as security for the contractor's performance"
+    },
+    {
+      "question": "As per the As per the National Building Code, building are classified into:",
+      "options": [
+        "six types",
+        "four types",
+        "three types",
+        "five types"
+      ],
+      "correct": 1,
+      "explanation": "• Category A (International state of the arts) - Modern building to be built, based on the international state-of-the-art, also in pursuance of the building codes to be followed in developed countries or include all buildings having more than five stories including Ground Floor. It shall be designed considering all the seismic risks in Nepal. • Category B (Professionally Engineered Buildings) - Buildings with a Plinth area of more than 1000 sq. ft. with more than three floors and up to 5 floors including the ground floor or with a structural span of more than 4.5 meters or having a slab panel of more than 4.5mX3m. • Category C (Mandatory Rules of Thumb - MRT Buildings) - Buildings with a Plinth area upto1000 sq. ft. with more than three floors including the ground floor or with a structural span of up to 4.5 meters. • Category D (Remote Rural Buildings/ Low Strength Earthen Buildings) - Small Houses, sheds made up to two stories of Rural areas of baked or unbaked bricks, stone, clay, bamboo, grass, etc."
+    },
+    {
+      "question": "Which is the agency where an engineer must be registered to be legally eligible for engineering practice in Nepal?",
+      "options": [
+        "Nepal Engineers' Association",
+        "Nepal Engineering Council",
+        "Society of consulting Engineering and Architectural Firms",
+        "Tribhuvan University"
+      ],
+      "correct": 1,
+      "explanation": "✔ b) Nepal Engineering Council. An engineer must be registered with the Nepal Engineering Council to be legally eligible for engineering practice in Nepal, as it is the official regulatory body overseeing the profession and ensuring compliance with standards and ethics."
+    },
+    {
+      "question": "Which Ministry of Goverment of Nepal deals with Civil Engineering group Nepal Engineering Service?",
+      "options": [
+        "Ministry of Irrigation",
+        "Ministry of Physical Planning and Works",
+        "Ministry of Local Development",
+        "Ministry of Education"
+      ],
+      "correct": 1,
+      "explanation": "➤ ministry of Physical Planning and work , Now renamed as Ministry of Physical Infrastructure and Transport."
+    },
+    {
+      "question": "Labour Act was introduced in:",
+      "options": [
+        "2053 B.S",
+        "2048 B.S",
+        "2038 B.S",
+        "2043 B.S"
+      ],
+      "correct": 1,
+      "explanation": "~ However, The Labor Act, 2074 (effective from the date Bhadra 19, 2074) has replaced the previous labor law completely i.e. Labor Act, 2048 has ceased to be in effect."
+    },
+    {
+      "question": "For the fulfillment of his/her professional duties Engineer shall hold :",
+      "options": [
+        "paramount the health of the public",
+        "paramount the safety of the public",
+        "welfare of the public",
+        "all of the above"
+      ],
+      "correct": 3,
+      "explanation": "✔ d) all of the above. Engineers are ethically obligated to hold paramount the health, safety, and welfare of the public in fulfilling their professional duties, ensuring that their work prioritizes the well-being of society."
+    },
+    {
+      "question": "Nepal Engineering Council is an autonomous body formed under NEC Act in:",
+      "options": [
+        "2054 BS",
+        "2055 BS",
+        "2056 BS",
+        "2057 BS"
+      ],
+      "correct": 1,
+      "explanation": "Nepal Engineering Act 2055 came into force on 2055-11-27"
+    },
+    {
+      "question": "Engineering ethics examine:",
+      "options": [
+        "set standard for engineer's obligation to the public",
+        "paramount the safety of the public",
+        "welfare of the public",
+        "all of the above"
+      ],
+      "correct": 3,
+      "explanation": "✔ d) all of the above. Engineers are ethically obligated to hold paramount the health, safety, and welfare of the public in fulfilling their professional duties, ensuring that their work prioritizes the well-being of society."
+    },
+    {
+      "question": "Which of the following is not considered as qualified engineering professionals' organization?",
+      "options": [
+        "Nepal Engineers' Association",
+        "Structural Engineers' Association, Nepal",
+        "Society of Nepalese Architects",
+        "Diploma Engineers Association"
+      ],
+      "correct": 3,
+      "explanation": "DEAN: Diploma Engineer Association Nepal minimum qualifications is bachelor in engineering for recognition by NEC"
+    },
+    {
+      "question": "The sequence of priority in making ethical decision is (from top to buttom):",
+      "options": [
+        "society, profession, organisation, individual",
+        "By individual, organisation, profession, society",
+        "profession, society, organisation, individual",
+        "profession, individual, organisation, society"
+      ],
+      "correct": 0,
+      "explanation": "• Society - Prioritize the common good and public welfare. • Profession - Adhere to professional ethical standards and codes of conduct. • Organization - Ensure ethical alignment within organizational goals and actions. • Individual - Personal interests should be considered last, especially when in conflict with broader ethical considerations."
+    },
+    {
+      "question": "As per the Public Procurement Act 2063, what is the maximum weightage given for technical proposal for consulting service procurement?",
+      "options": [
+        "50%",
+        "99%",
+        "80%",
+        "70%"
+      ],
+      "correct": 2,
+      "explanation": "➤ During the evaluation of consulting firms, the weightage is generally 80% for technical aspects (such as expertise, experience, and methodology) and 20% for financial aspects (such as cost). This ensures that the selection prioritizes quality and capability over cost."
+    },
+    {
+      "question": "Engineers shall act in such a manner as to uphold and enhance the honor, and dignity of the engineering profession and shall act with........... for bribery, fraud, and corruption.",
+      "options": [
+        "a tolerance",
+        "a predilection",
+        "a penchant",
+        "zero tolerance"
+      ],
+      "correct": 3,
+      "explanation": "✔ Engineers are expected to maintain high ethical standards and uphold the honor and dignity of the engineering profession. Zero tolerance for bribery, fraud, and corruption is essential to ensure integrity and trust in the profession."
+    },
+    {
+      "question": "Engineers shall build their professional reputation on the ........ of their services and shall not compete unfairly with others.",
+      "options": [
+        "publicity",
+        "basis",
+        "merit",
+        "reputation"
+      ],
+      "correct": 2,
+      "explanation": "~ The phrase is derived from professional codes of ethics established by engineering organizations, such as: National Society of Professional Engineers (NSPE), American Society of Civil Engineers (ASCE), Institution of Civil Engineers (ICE) Code of Conduct"
+    },
+    {
+      "question": "Which of the following category of Engineer is not mentioned in Engineering Council rule, 2057 for registration?",
+      "options": [
+        "Chartered Engineer",
+        "General Registered Engineer",
+        "Professional Engineer",
+        "Non-Nepali Registered Engineer"
+      ],
+      "correct": 0,
+      "explanation": "The Nepal Engineering Council (NEC) registers engineers in three categories: General Engineer (Category A), Professional Engineer (Category B), and Foreign Engineer (Category C)."
+    },
+    {
+      "question": "Nepal Engineering Council Act was passed in the year:",
+      "options": [
+        "2055 BS",
+        "2056 BS",
+        "2057 BS",
+        "2060 BS"
+      ],
+      "correct": 0,
+      "explanation": "Nepal Engineering act came into force from 2055-11-27"
+    },
+    {
+      "question": "According to public procurement act and its regulation, Director General of gazetted 1st class has authority to approve the variation amount upto :",
+      "options": [
+        "5%",
+        "10%",
+        "15%",
+        "20%"
+      ],
+      "correct": 2,
+      "explanation": "✓ Up to 5%: Gazetted 2nd Class Officer or higher authority if required. ✓ Up to 10%: Gazetted 1st Class Officer or higher authority if required. ✓ Up to 15%: Departmental Head. ✓ 15% to 25%: Secretary of Ministry or equivalent head. ✓ Above 25% (Section 2(b)(1)): Council of Ministers, Government of Nepal. ✓ Above 15% (for public entities prescribed in Section 2(b)(2)) : Supreme Executive Authority (e.g., Governor of NRB, MD of NOC, etc In the question a Director General of 1st Class refers to the Departmental head (महािनद शक). So, dont be confused. It is 15 %"
+    },
+    {
+      "question": "The Engineering Council members consist of the following numbers:",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "21"
+      ],
+      "correct": 3
+    },
+    {
+      "question": "Professional code of conduct issued by Nepal Engineering Council has:",
+      "options": [
+        "8 articles",
+        "10 articles",
+        "11 articles",
+        "12 articles"
+      ],
+      "correct": 2,
+      "explanation": "As per the third amendment of Nepal Engineering council Regulation, 2057, the above mentioned (in fig), 3 code of conducts were added while the others professional Code of Conduct to be followed by the registered Engineers of the Council, subject to the provision of the Nepal Engineering Council (NEC) Act, 2055 (1998) and the Nepal Engineering Council Regulation,2057(2000), has been published as follows: 1. Discipline and Honesty 2. Politeness and Confidentiality 3. Non-discrimination 4. Professional Work 5. Deeds which may cause harm to the engineering profession 6. Personal responsibility 7. State name, designation and registration no 8. No publicity or advertisement must be made which may cause unnecessary effect 3 additional as shown in figure above."
+    },
+    {
+      "question": "Fundamental principle of Professional Engineering Ethics is:",
+      "options": [
+        "upholding and advancing Engineering Profession",
+        "maintain high standard of ethical conduct",
+        "both of the above",
+        "none of the above"
+      ],
+      "correct": 2,
+      "explanation": "✔ c) both of the above. The fundamental principle of Professional Engineering Ethics includes upholding and advancing the engineering profession and maintaining high standards of ethical conduct, ensuring integrity, safety, and public trust in the profession."
+    },
+    {
+      "question": "Which is the link Ministry of Nepal Engineering Council?",
+      "options": [
+        "Ministry of General Administration",
+        "Ministry of Energy",
+        "Ministry of Irrigation",
+        "Ministry of Physical Planning and Works"
+      ],
+      "correct": 3,
+      "explanation": "✓ The NEC coordinates with the government through the Ministry of Physical Infrastructure and Transport."
+    },
+    {
+      "question": "The minimum qualification required for the general engineer is:",
+      "options": [
+        "bachelor in engineering",
+        "diploma in engineering",
+        "master in engineering",
+        "all of the above"
+      ],
+      "correct": 0,
+      "explanation": "NEC identifies Engineers as"
+    },
+    {
+      "question": "In which year (B.S.) was the Nepal Engineering Act promulgated?",
+      "options": [
+        "2051",
+        "2055",
+        "2056",
+        "2057"
+      ],
+      "correct": 1,
+      "explanation": "Nepal Engieering Act came into force in 2055-11-27"
+    },
+    {
+      "question": "The registered engineers in Nepal Engineering Council should have to renew their registration in:",
+      "options": [
+        "every year",
+        "every two years",
+        "every four years",
+        "none of the above"
+      ],
+      "correct": 3,
+      "explanation": "Renew is appliable for only Non-Nepalese Engineer."
+    },
+    {
+      "question": "Engineers shall not disclose, without ...... confidential information concerning the business affairs or technical processes of any present or former client or employer, or public body on which they serve.",
+      "options": [
+        "editing",
+        "getting paid",
+        "every four years",
+        "none of the above"
+      ],
+      "correct": 3,
+      "explanation": "~ consent"
+    },
+    {
+      "question": "Which of the following is not concerned with the authority of Engineers?",
+      "options": [
+        "good behaviour with client",
+        "conscious with his profession",
+        "divulge the confidential matter",
+        "express an opinion on engineering matter"
+      ],
+      "correct": 2,
+      "explanation": "c) divulge the confidential matter. ➤ Engineers are expected to maintain confidentiality and not disclose sensitive information, as it is part of their professional ethics. The other options (a, b, d) align with the responsibilities and ethical standards of engineers."
+    },
+    {
+      "question": "Nepal Engineering Council Regulation, 2057 is effective from",
+      "options": [
+        "2057/3/8",
+        "2057/4/8",
+        "2057/5/8",
+        "2057/6/8"
+      ],
+      "correct": 0,
+      "explanation": "2057-3-8"
+    },
+    {
+      "question": "Ethics as a normative science needs codes of conduct and guidelines to maintain high level of standard of good behavior in the society. This is applicable to:",
+      "options": [
+        "Doctors",
+        "Engineers",
+        "Lawyers",
+        "all the above"
+      ],
+      "correct": 3,
+      "explanation": "➤ d) all the above. Ethics as a normative science applies to doctors, engineers, and lawyers, as all professions require codes of conduct and guidelines to maintain high standards of good behavior, ensuring trust, integrity, and professionalism in society."
+    },
+    {
+      "question": "Engineering profession needs cooperation with the profession of:",
+      "options": [
+        "Accountant",
+        "Lawyer",
+        "Medical professionals",
+        "all the above"
+      ],
+      "correct": 3,
+      "explanation": "d) all the above. ➤ The engineering profession often requires cooperation with accountants, lawyers, and medical professionals to address financial, legal, and health-related aspects of projects, ensuring comprehensive and well-rounded solutions."
+    }
+  ]
+};
+  startTest(questionSet);
+})();
+</script>
+<script src="/js/text-protect.js" defer></script>
+<script src="/js/logo.js?v=20261101"></script>
+</body>
+</html>

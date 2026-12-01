@@ -24,51 +24,59 @@
     <meta name="twitter:description" content="Free civil engineering notes and exam preparation resources for students and professionals in Nepal.">
     <meta name="twitter:image" content="/assets/preview.jpg">
 
-    <link rel="stylesheet" href="/css/styles.css?v=20260924">
-    <link rel="stylesheet" href="/assets/fontawesome/css/all.min.css?v=20260924">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preload" href="/css/styles.css?v=20260924" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="/assets/fontawesome/css/all.min.css?v=20260924" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/styles.css?v=20260924"></noscript>
+    <noscript><link rel="stylesheet" href="/assets/fontawesome/css/all.min.css?v=20260924"></noscript>
+    <link rel="stylesheet" href="/css/shared.css">
 </head>
 <body>
-    <div id="navbar"></div>
-    
-    <main class="container" style="max-width: 1200px; margin: 40px auto; padding: 20px;">
-        <h1 style="text-align: center; margin-bottom: 40px; color: #2c3e50;">Civil Engineering Study Materials</h1>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
-            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-                <h2 style="color: #3498db; margin-bottom: 15px;"><i class="fas fa-book"></i> Study Notes</h2>
-                <p style="color: #666; margin-bottom: 20px;">Comprehensive lecture notes covering all major civil engineering subjects for BE, PSC, and NEC License exams.</p>
-                <a href="/Home/Notes/" style="display: inline-block; padding: 10px 25px; background: #3498db; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">Browse Notes →</a>
-            </div>
-            
-            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-                <h2 style="color: #27ae60; margin-bottom: 15px;"><i class="fas fa-file-alt"></i> Past Questions</h2>
-                <p style="color: #666; margin-bottom: 20px;">Previous years' exam questions with detailed solutions for TU, PU, KU, IOE, PSC and NEC License examinations.</p>
-                <a href="/Resources/Past-Questions/" style="display: inline-block; padding: 10px 25px; background: #27ae60; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">View Questions →</a>
-            </div>
-            
-        </div>
-        
-        <div style="margin-top: 50px; text-align: center;">
-            <h2 style="color: #2c3e50; margin-bottom: 20px;">Popular Resources</h2>
-            <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto;">
-                <li style="padding: 15px; border-bottom: 1px solid #eee; text-align: left;">
-                    <a href="/Psc-preparation/" style="color: #3498db; text-decoration: none; font-weight: bold;">📚 PSC Civil Engineering Preparation</a>
-                    <p style="color: #666; margin: 5px 0 0 0; font-size: 0.9em;">Complete syllabus, notes, and practice materials for Lok Sewa Aayog exams</p>
-                </li>
-                <li style="padding: 15px; border-bottom: 1px solid #eee; text-align: left;">
-                    <a href="/NEC-license-preparation/" style="color: #3498db; text-decoration: none; font-weight: bold;">🎯 NEC License Exam Preparation</a>
-                    <p style="color: #666; margin: 5px 0 0 0; font-size: 0.9em;">Study materials and practice questions for Nepal Engineering Council License exam</p>
-                </li>
-                <li style="padding: 15px; text-align: left;">
-                    <a href="/Resources/Syllabus/" style="color: #3498db; text-decoration: none; font-weight: bold;">📋 Engineering Syllabus Guide</a>
-                    <p style="color: #666; margin: 5px 0 0 0; font-size: 0.9em;">Detailed syllabus for all civil engineering programs and competitive exams</p>
-                </li>
-            </ul>
-        </div>
-    </main>
+  <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+  <div id="navbar"></div>
+
+  <main id="main-content" tabindex="-1">
+
+    <header class="hero">
+      <h1>Nepal's Free Civil Engineering Resource Hub — CivPrepMaster</h1>
+      <p>Notes, books, past questions &amp; solutions — all in one place for <strong>TU, PU, KU, IOE, PSC Civil 7<sup>th</sup> Loksewa &amp; NEC License</strong> exam success.</p>
+      <a href="#note-solution-books" class="cta-button" aria-label="Explore all civil engineering resources">Explore Now</a>
+    </header>
+
+    <section class="section" id="note-solution-books" aria-labelledby="notes-heading">
+      <h2 id="notes-heading"><i class="fas fa-book-open" aria-hidden="true"></i> Civil Engineering Notes</h2>
+      <p>Handpicked, exam-focused notes across <strong>Structures, Geotechnical, Hydraulics, Surveying, Transportation</strong> and more — built for every semester and competitive exam.</p>
+      <a href="/Home/Notes" class="cta-button" aria-label="View all civil engineering notes">View All Notes</a>
+    </section>
+
+    <section class="section" id="past-questions" aria-labelledby="past-questions-heading">
+      <h2 id="past-questions-heading"><i class="fas fa-history" aria-hidden="true"></i> Past Exam Questions</h2>
+      <p>Real questions from <strong>TU, PU, KU, IOE, PSC &amp; NEC License</strong> exams — study patterns, spot repeated topics, and walk into your exam with confidence.</p>
+      <a href="/Resources/Past-Questions" class="cta-button" aria-label="View civil engineering past exam questions">View Past Questions</a>
+    </section>
+
+
+    <section class="section" id="solutions" aria-labelledby="solutions-heading">
+      <h2 id="solutions-heading"><i class="fas fa-check-square" aria-hidden="true"></i> Step-by-Step Solutions</h2>
+      <p>Detailed, worked-out solutions for tricky numericals and theory questions — understand the <strong>how</strong> and <strong>why</strong> behind every answer.</p>
+      <a href="/Resources/Solutions" class="cta-button" aria-label="View civil engineering solutions">View Solutions</a>
+    </section>
+      <div class="section" id="license-prep">
+        <h2><i class="fas fa-id-card-alt"></i> License Preparation</h2>
+        <p>Prepare for your <strong>engineering license exams</strong> with our tailored resources.</p>
+        <a href="NEC-license-preparation" class="cta-button">Start License Prep</a>
+    </div>
+
+    <div class="section" id="psc-prep">
+        <h2><i class="fas fa-user-graduate"></i> PSC Preparation</h2>
+        <p>Get ready for your <strong>PSC exams</strong> with our comprehensive study materials.</p>
+        <a href="Psc-preparation" class="cta-button">Begin PSC Prep</a>
+    </div>
 
     <div id="social-section"></div>
-    <div id="footer"></div>
-    <script src="/js/layout.js?v=20260924" defer></script>
+  </main>
+
+  <div id="footer"></div>
+  <script src="/js/layout.js?v=20260924" defer></script>
 </body>
 </html>

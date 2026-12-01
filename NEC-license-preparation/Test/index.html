@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Language" content="en">
   <meta name="description" content="Prepare for Nepal's NEC Civil Engineering License Exam with five timed tests. Practice civil engineering MCQs and review your score and correct answers.">
   <meta name="keywords" content="NEC Civil Engineering License Exam, NEC license exam model tests, NEC civil engineering model test, NEC mock test Nepal, Nepal Engineering Council exam practice, NEC license practice test, civil engineering MCQ test Nepal, ACiE license exam preparation, timed civil engineering quiz">
   <meta name="author" content="Arun Panthi">
@@ -30,167 +31,145 @@
   <meta name="twitter:image:alt" content="Free NEC Civil Engineering License Exam model test sets">
 
   <link rel="stylesheet" href="/css/styles.css?v=20260924">
-  <link rel="stylesheet" href="/css/grid.css?v=20261031">
   <link rel="stylesheet" href="/assets/fontawesome/css/all.min.css?v=20260924">
+  <link rel="stylesheet" href="/Psc-preparation/Subjective-Note/subjective.css?v=20261201">
 
   <style>
-    #mocktest-cards.container,
-    #test-faq.faq {
-      width: min(92%, 1120px) !important;
-      max-width: 1120px !important;
-    }
-
-    #mocktest-cards.container {
-      margin: 0 auto 24px !important;
-      padding: 28px clamp(18px, 4vw, 48px) 40px !important;
-    }
-
-    .breadcrumbs {
-      margin: 0 0 22px;
-      color: #5f6b61;
-      font-size: 0.9rem;
-      text-align: left;
-    }
-
-    .breadcrumbs ol {
+    /* Page-level only: every block below reuses the shared PSC hero, section
+       heading, topic card and notes-button components from subjective.css. */
+    .subjective-index .test-facts {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      list-style: none;
+      gap: 8px;
+      margin: 0 0 16px;
       padding: 0;
-    }
-
-    .breadcrumbs li + li::before {
-      content: "/";
-      margin-right: 0.4rem;
-      color: #879187;
-    }
-
-    .breadcrumbs a,
-    .resource-links a {
-      color: #1b5e20;
-      text-underline-offset: 3px;
-    }
-
-    .page-intro .lead {
-      max-width: 850px;
-      margin: 0 auto 12px;
-      color: #39443b;
-      font-size: 1.08rem;
-      text-align: center;
-    }
-
-    .page-intro .disclaimer {
-      max-width: 850px;
-      margin: 0 auto 28px;
-      color: #5e665f;
-      font-size: 0.93rem;
-      text-align: center;
-    }
-
-    .content-section {
-      margin-top: 34px;
-    }
-
-    .content-section h2,
-    #test-faq h2 {
-      margin: 0 0 12px;
-      color: #0d3b12;
-      font-size: 1.45rem;
-      line-height: 1.3;
-    }
-
-    .content-section > p,
-    .content-section li,
-    #test-faq details p {
-      color: #414941;
-    }
-
-    .content-section ul,
-    .content-section ol {
-      padding-left: 1.35rem;
-      margin: 12px 0 0;
-    }
-
-    .content-section li {
-      margin: 0 0 7px;
-    }
-
-    #book-list .book {
-      min-height: 210px !important;
-      justify-content: flex-start !important;
-    }
-
-    #book-list .book h2 {
-      margin-bottom: 9px !important;
-    }
-
-    #book-list .book p {
-      flex: 1;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    #book-list .book .cta-button {
-      max-width: 190px !important;
-      min-height: 42px;
-      margin-top: auto;
-    }
-
-    .resource-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-      margin-top: 12px !important;
-      padding-left: 0 !important;
       list-style: none;
     }
 
-    #test-faq.faq {
-      margin: 0 auto 32px !important;
-      padding: 28px clamp(18px, 4vw, 48px) 36px !important;
+    .subjective-index .test-facts li {
+      margin: 0;
+      padding: 5px 10px;
+      border: 1px solid #dbe8dd;
+      border-radius: 999px;
+      color: #15531c;
+      background: #eef5ef;
+      font: 700 .74rem/1.35 "Segoe UI", system-ui, sans-serif;
+      letter-spacing: .02em;
     }
 
-    #test-faq h2 {
-      text-align: left !important;
+    .subjective-index .info-panel {
+      padding: 24px clamp(18px, 3vw, 28px);
+      border: 1px solid #dce5de;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 3px 14px rgba(15, 48, 22, .055);
     }
 
-    #test-faq h2::after {
-      display: none !important;
-    }
-
-    #test-faq details {
-      padding: 15px 0;
-      border-bottom: 1px solid #e4e9e4;
-    }
-
-    #test-faq summary {
-      color: #173e1c;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    #test-faq details p {
-      margin: 9px 0 0;
+    .subjective-index .info-panel p {
+      margin: 0;
+      color: #516057;
       text-align: left;
+      hyphens: none;
+      font: 400 .97rem/1.72 "Segoe UI", system-ui, sans-serif;
     }
 
-    @media (max-width: 600px) {
-      #mocktest-cards.container,
-      #test-faq.faq {
-        width: 94% !important;
-      }
+    .subjective-index .info-panel p + p {
+      margin-top: 12px;
+    }
 
-      #mocktest-cards.container {
-        padding-top: 20px !important;
-      }
+    .subjective-index .info-panel ol,
+    .subjective-index .info-panel ul {
+      margin: 12px 0 0;
+      padding-left: 1.3rem;
+    }
 
-      .page-intro .lead {
-        font-size: 1rem;
-      }
+    .subjective-index .info-panel li {
+      margin: 0 0 8px;
+      color: #516057;
+      text-align: left;
+      hyphens: none;
+      font: 400 .95rem/1.7 "Segoe UI", system-ui, sans-serif;
+    }
 
-      .content-section {
-        margin-top: 26px;
+    .subjective-index .info-panel li:last-child {
+      margin-bottom: 0;
+    }
+
+    .subjective-index .info-panel li strong {
+      color: #18341e;
+    }
+
+    .subjective-index .link-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .subjective-index .link-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid #cbdcce;
+      border-radius: 9px;
+      color: #15531c;
+      background: #fff;
+      text-decoration: none;
+      font: 700 .85rem/1.4 "Segoe UI", system-ui, sans-serif;
+    }
+
+    .subjective-index .link-list a:hover,
+    .subjective-index .link-list a:focus-visible {
+      background: #e8f5e9;
+    }
+
+    .subjective-index .link-list a:focus-visible {
+      outline: 3px solid #81c784;
+      outline-offset: 3px;
+    }
+
+    .subjective-index .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .subjective-index .faq-list details {
+      padding: 16px 18px;
+      border: 1px solid #dce5de;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 3px 14px rgba(15, 48, 22, .055);
+    }
+
+    .subjective-index .faq-list summary {
+      color: #18341e;
+      cursor: pointer;
+      font: 700 .97rem/1.45 "Segoe UI", system-ui, sans-serif;
+    }
+
+    .subjective-index .faq-list details[open] summary {
+      margin-bottom: 8px;
+    }
+
+    .subjective-index .faq-list p {
+      margin: 0;
+      color: #516057;
+      text-align: left;
+      hyphens: none;
+      font: 400 .93rem/1.7 "Segoe UI", system-ui, sans-serif;
+    }
+
+    .subjective-index .faq-list summary:focus-visible {
+      outline: 3px solid #81c784;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 620px) {
+      .subjective-index .info-panel {
+        padding: 18px 16px;
       }
     }
   </style>
@@ -258,7 +237,7 @@
         "name": "How many NEC civil engineering model test sets are available?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There are five timed model test sets. Each set focuses on a different mix of civil engineering subjects."
+          "text": "There are five timed model test sets. Sets 1 to 3 are full-length sets of 100 questions in 80 minutes, and sets 4 and 5 are short revision sets of 20 questions in 16 minutes."
         }
       },
       {
@@ -273,99 +252,174 @@
   }
   </script>
 </head>
-<body>
+<body class="subjective-index">
+  <a class="syllabus-skip-link" href="#main-content">Skip to main content</a>
   <div id="navbar"></div>
 
-  <main class="container" id="mocktest-cards">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li><a href="/NEC-license-preparation/">NEC License Preparation</a></li>
-        <li aria-current="page">Model Test Sets</li>
-      </ol>
+  <header class="subjective-hero">
+    <div class="subjective-shell">
+      <p class="eyebrow">Nepal Engineering Council · Civil Engineering · ACiE License</p>
+      <h1>NEC Model Tests</h1>
+      <p class="hero-summary">Five timed practice sets for the NEC Civil Engineering License Exam, with your score and correct answers at the end.</p>
+      <div class="hero-facts" aria-label="Test overview">
+        <span>5 Test Sets</span><span>Timed Practice</span><span>Instant Results</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="subjective-main subjective-shell">
+    <div class="page-intro">
+      <h2>Choose a free NEC license practice test</h2>
+      <p>Open any set, attempt the multiple-choice questions within the time limit, and submit to see your score, percentage and the correct answer for every question. These independent study tests are not official NEC exam papers — confirm exam requirements from the current official syllabus and notices.</p>
+    </div>
+
+    <nav class="syllabus-nav" aria-label="Page sections">
+      <a href="#full-length">Full-length tests</a>
+      <a href="#short-tests">Short revision tests</a>
+      <a href="#coverage">Subjects covered</a>
+      <a href="#how-to">How to attempt</a>
+      <a href="#faq">FAQ</a>
     </nav>
 
-    <header class="page-intro">
-      <h1>NEC Civil Engineering License Exam Model Test Sets</h1>
-      <p class="lead">Prepare for the Nepal Engineering Council (NEC) Civil Engineering License Exam with five timed practice tests. Answer civil engineering multiple-choice questions, then review your score and the correct answers after submission.</p>
-      <p class="disclaimer">These independent study tests are not official NEC exam papers. Use the current official syllabus and notices to confirm exam requirements.</p>
-    </header>
+    <section class="syllabus-section" id="full-length" aria-labelledby="heading-full-length">
+      <header class="section-heading">
+        <div><span class="section-letter" aria-hidden="true">A</span><h2 id="heading-full-length">Full-Length Model Tests</h2></div>
+        <p>100 questions · 80 minutes</p>
+      </header>
+      <div class="topic-grid">
+        <article class="topic-card available">
+          <div class="topic-top"><span class="topic-number">Set 1</span></div>
+          <h3>Model Test Set 1</h3>
+          <ul class="test-facts">
+            <li>100 questions</li>
+            <li>80 minutes</li>
+            <li>Full length</li>
+          </ul>
+          <p>Construction materials, building construction, surveying, soil mechanics, RCC design and hydraulics.</p>
+          <a class="notes-button" href="/NEC-license-preparation/Test/set-1" target="_blank" rel="noopener" aria-label="Start NEC Civil Engineering Model Test Set 1 (opens in a new tab)">Start test <span aria-hidden="true">→</span></a>
+        </article>
 
-    <section aria-labelledby="test-sets-heading">
-      <h2 id="test-sets-heading" class="section-heading">Choose a free NEC license practice test</h2>
-      <p>Start with any set and use the results to identify topics for revision.</p>
-      <div class="book-list" id="book-list">
-        <article class="book" aria-labelledby="set-1-title">
-          <h2 id="set-1-title">Model Test Set 1</h2>
-          <p>Practice questions on construction materials, building construction, surveying, soil mechanics, RCC design, and hydraulics.</p>
-          <a href="/NEC-license-preparation/Test/set-1" class="cta-button" aria-label="Start NEC Civil Engineering Model Test Set 1">Start Set 1</a>
+        <article class="topic-card available">
+          <div class="topic-top"><span class="topic-number">Set 2</span></div>
+          <h3>Model Test Set 2</h3>
+          <ul class="test-facts">
+            <li>100 questions</li>
+            <li>80 minutes</li>
+            <li>Full length</li>
+          </ul>
+          <p>Construction materials, soil and foundation engineering, structural analysis, surveying and transportation engineering.</p>
+          <a class="notes-button" href="/NEC-license-preparation/Test/set-2" target="_blank" rel="noopener" aria-label="Start NEC Civil Engineering Model Test Set 2 (opens in a new tab)">Start test <span aria-hidden="true">→</span></a>
         </article>
-        <article class="book" aria-labelledby="set-2-title">
-          <h2 id="set-2-title">Model Test Set 2</h2>
-          <p>Revise construction materials, soil and foundation engineering, structural analysis, surveying, and transportation engineering.</p>
-          <a href="/NEC-license-preparation/Test/set-2" class="cta-button" aria-label="Start NEC Civil Engineering Model Test Set 2">Start Set 2</a>
-        </article>
-        <article class="book" aria-labelledby="set-3-title">
-          <h2 id="set-3-title">Model Test Set 3</h2>
-          <p>Timed practice in fluid mechanics, hydraulics, irrigation engineering, hydrology, and soil mechanics.</p>
-          <a href="/NEC-license-preparation/Test/set-3" class="cta-button" aria-label="Start NEC Civil Engineering Model Test Set 3">Start Set 3</a>
-        </article>
-        <article class="book" aria-labelledby="set-4-title">
-          <h2 id="set-4-title">Model Test Set 4</h2>
-          <p>Test your knowledge of structural analysis, RCC and steel design, engineering drawing, estimation, and professional practice.</p>
-          <a href="/NEC-license-preparation/Test/set-4" class="cta-button" aria-label="Start NEC Civil Engineering Model Test Set 4">Start Set 4</a>
-        </article>
-        <article class="book" aria-labelledby="set-5-title">
-          <h2 id="set-5-title">Model Test Set 5</h2>
-          <p>Review concrete technology, structural analysis, geotechnical engineering, transportation, and estimation questions.</p>
-          <a href="/NEC-license-preparation/Test/set-5" class="cta-button" aria-label="Start NEC Civil Engineering Model Test Set 5">Start Set 5</a>
+
+        <article class="topic-card available">
+          <div class="topic-top"><span class="topic-number">Set 3</span></div>
+          <h3>Model Test Set 3</h3>
+          <ul class="test-facts">
+            <li>100 questions</li>
+            <li>80 minutes</li>
+            <li>Full length</li>
+          </ul>
+          <p>Fluid mechanics, hydraulics, irrigation engineering, engineering hydrology and soil mechanics.</p>
+          <a class="notes-button" href="/NEC-license-preparation/Test/set-3" target="_blank" rel="noopener" aria-label="Start NEC Civil Engineering Model Test Set 3 (opens in a new tab)">Start test <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>
 
-    <section class="content-section" aria-labelledby="coverage-heading">
-      <h2 id="coverage-heading">Subjects covered in the NEC civil engineering practice tests</h2>
-      <p>Across the five NEC license exam model tests, you can practise questions from construction materials and technology; surveying and engineering drawing; soil and foundation engineering; structural analysis, RCC, and steel design; fluid mechanics, hydrology, and irrigation; transportation engineering; estimation; and professional practice.</p>
+    <section class="syllabus-section" id="short-tests" aria-labelledby="heading-short-tests">
+      <header class="section-heading">
+        <div><span class="section-letter" aria-hidden="true">B</span><h2 id="heading-short-tests">Short Revision Tests</h2></div>
+        <p>20 questions · 16 minutes</p>
+      </header>
+      <div class="topic-grid">
+        <article class="topic-card available">
+          <div class="topic-top"><span class="topic-number">Set 4</span></div>
+          <h3>Model Test Set 4</h3>
+          <ul class="test-facts">
+            <li>20 questions</li>
+            <li>16 minutes</li>
+            <li>Quick revision</li>
+          </ul>
+          <p>Structural analysis, RCC and steel design, engineering drawing, estimation and professional practice.</p>
+          <a class="notes-button" href="/NEC-license-preparation/Test/set-4" target="_blank" rel="noopener" aria-label="Start NEC Civil Engineering Model Test Set 4 (opens in a new tab)">Start test <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="topic-card available">
+          <div class="topic-top"><span class="topic-number">Set 5</span></div>
+          <h3>Model Test Set 5</h3>
+          <ul class="test-facts">
+            <li>20 questions</li>
+            <li>16 minutes</li>
+            <li>Quick revision</li>
+          </ul>
+          <p>Concrete technology, structural analysis, geotechnical engineering, transportation and estimation.</p>
+          <a class="notes-button" href="/NEC-license-preparation/Test/set-5" target="_blank" rel="noopener" aria-label="Start NEC Civil Engineering Model Test Set 5 (opens in a new tab)">Start test <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
     </section>
 
-    <section class="content-section" aria-labelledby="how-to-heading">
-      <h2 id="how-to-heading">How to use these NEC license exam model tests</h2>
-      <ol>
-        <li>Review the current Nepal Engineering Council civil engineering syllabus.</li>
-        <li>Choose a model test set and complete the timed multiple-choice questions.</li>
-        <li>Check your score and the correct answers, then revisit the subjects you found difficult.</li>
-      </ol>
+    <section class="syllabus-section" id="coverage" aria-labelledby="heading-coverage">
+      <header class="section-heading">
+        <div><span class="section-letter" aria-hidden="true">C</span><h2 id="heading-coverage">Subjects Covered</h2></div>
+        <p>All five sets together</p>
+      </header>
+      <div class="info-panel">
+        <p>Across the five NEC license exam model tests, you can practise questions from construction materials and technology; surveying and engineering drawing; soil and foundation engineering; structural analysis, RCC, and steel design; fluid mechanics, hydrology, and irrigation; transportation engineering; estimation; and professional practice.</p>
+      </div>
     </section>
 
-    <section class="content-section" aria-labelledby="resources-heading">
-      <h2 id="resources-heading">More NEC civil engineering exam preparation resources</h2>
-      <p>Build on your model test practice with the syllabus and subject notes:</p>
-      <ul class="resource-links">
-        <li><a href="/NEC-license-preparation/Syllabus.html">NEC Civil Engineering License Exam syllabus</a></li>
-        <li><a href="/NEC-license-preparation/Notes/">Civil engineering notes for NEC preparation</a></li>
-        <li><a href="/NEC-license-preparation/">NEC license preparation hub</a></li>
-      </ul>
+    <section class="syllabus-section" id="how-to" aria-labelledby="heading-how-to">
+      <header class="section-heading">
+        <div><span class="section-letter" aria-hidden="true">D</span><h2 id="heading-how-to">How to Attempt the Tests</h2></div>
+        <p>3 steps</p>
+      </header>
+      <div class="info-panel">
+        <ol>
+          <li>Review the current <strong>Nepal Engineering Council civil engineering syllabus</strong> so you know which chapters the exam covers.</li>
+          <li>Choose a model test set and complete the <strong>timed multiple-choice questions</strong>. The timer alerts you at 10 and 5 minutes remaining and submits automatically when time ends.</li>
+          <li>Check your <strong>score and the correct answers</strong>, then revisit the subjects you found difficult before your next set.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="syllabus-section" id="resources" aria-labelledby="heading-resources">
+      <header class="section-heading">
+        <div><span class="section-letter" aria-hidden="true">E</span><h2 id="heading-resources">More NEC Preparation Resources</h2></div>
+        <p>Syllabus and notes</p>
+      </header>
+      <div class="info-panel">
+        <p>Build on your model test practice with the syllabus and subject notes:</p>
+        <ul class="link-list">
+          <li><a href="/NEC-license-preparation/Syllabus">NEC Civil Engineering License Exam syllabus</a></li>
+          <li><a href="/NEC-license-preparation/Notes/">Civil engineering notes for NEC preparation</a></li>
+          <li><a href="/NEC-license-preparation/">NEC license preparation hub</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="syllabus-section" id="faq" aria-labelledby="heading-faq">
+      <header class="section-heading">
+        <div><span class="section-letter" aria-hidden="true">?</span><h2 id="heading-faq">Frequently Asked Questions</h2></div>
+        <p>About the practice tests</p>
+      </header>
+      <div class="faq-list">
+        <details>
+          <summary>Are these official NEC Civil Engineering License Exam papers?</summary>
+          <p>No. These are independent practice tests for study and revision. They are not official Nepal Engineering Council exam papers or endorsed by the NEC. Check current official notices and syllabus for exam requirements.</p>
+        </details>
+        <details>
+          <summary>How many NEC civil engineering model test sets are available?</summary>
+          <p>There are five timed model test sets. Sets 1 to 3 are full-length sets of 100 questions in 80 minutes, and sets 4 and 5 are short revision sets of 20 questions in 16 minutes.</p>
+        </details>
+        <details>
+          <summary>Can I see my score after submitting a test?</summary>
+          <p>Yes. After submission, the test displays your score, percentage, time taken and the correct answer for each question.</p>
+        </details>
+      </div>
     </section>
   </main>
 
-  <section class="faq" id="test-faq" aria-labelledby="faq-heading">
-    <h2 id="faq-heading">Frequently asked questions about the NEC license practice tests</h2>
-    <details>
-      <summary>Are these official NEC Civil Engineering License Exam papers?</summary>
-      <p>No. These are independent practice tests for study and revision. They are not official Nepal Engineering Council exam papers or endorsed by the NEC. Check current official notices and syllabus for exam requirements.</p>
-    </details>
-    <details>
-      <summary>How many NEC civil engineering model test sets are available?</summary>
-      <p>There are five timed model test sets. Each set focuses on a different mix of civil engineering subjects.</p>
-    </details>
-    <details>
-      <summary>Can I see my score after submitting a test?</summary>
-      <p>Yes. After submission, the test displays your score, percentage, and the correct answer for each question.</p>
-    </details>
-  </section>
-
   <div id="social-section"></div>
   <div id="footer"></div>
-  <script src="/js/layout.js?v=20260924"></script>
+  <script src="/js/layout.js?v=20260924" defer></script>
 </body>
 </html>

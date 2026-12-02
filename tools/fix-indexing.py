@@ -41,6 +41,13 @@ BASE = "https://arunpanthi.com.np"
 
 INDEX_ROBOTS = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
 NOINDEX_ROBOTS = "noindex, follow"
+PRIVATE_ROBOTS = "noindex, nofollow"
+
+# Draft pages that are unlinked from every hub and must never be indexed or crawled.
+PRIVATE = {
+    "Psc-preparation/Test/1.8-3.html",
+    "Psc-preparation/Test/1.8-4.html",
+}
 
 # Pages that must never be indexed: error pages, fragments, tooling and
 # personal/one-off pages that carry no search value.
@@ -172,7 +179,10 @@ def main() -> int:
             url = BASE + target
             want_robots = NOINDEX_ROBOTS
         else:
-            want_robots = NOINDEX_ROBOTS if rel_posix in NOINDEX else INDEX_ROBOTS
+            if rel_posix in PRIVATE:
+                want_robots = PRIVATE_ROBOTS
+            else:
+                want_robots = NOINDEX_ROBOTS if rel_posix in NOINDEX else INDEX_ROBOTS
 
         original = path.read_text(encoding="utf-8", errors="replace")
         text = original

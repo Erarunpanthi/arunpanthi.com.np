@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://arunpanthi.com.np/Psc-preparation/Test/3.2-5">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Survey Mixed Set 5</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="/css/Mock_Test.css">
+<link rel="stylesheet" href="/assets/fontawesome/css/all.min.css?v=20260924">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+<span class="brand" id="navbar-brand">Engineering Survey Mixed Set 5</span>
+<span class="timer-display" id="timer-display" style="display:none;">--:--</span>
+</nav>
+<div id="warning-modal" class="modal-overlay" style="display: none;">
+<div class="modal-dialog">
+<div class="warning-icon">⚠️</div>
+<h3>Unanswered Questions</h3>
+<p>You haven't answered all the questions.</p>
+<span class="unanswered-count" id="modal-unanswered-count">0 unanswered</span>
+<p style="margin-top:8px;"><strong>⚠ This test cannot be retaken once submitted!</strong></p>
+<div class="modal-buttons">
+<button class="btn-cancel" id="btn-modal-cancel">Cancel</button>
+<button class="btn-submit-warning" id="btn-modal-submit">Submit Anyway</button>
+</div>
+</div>
+</div>
+<div id="pre-test-section">
+<div class="hero" id="hero-card">
+<h1 id="hero-set-name">Loading...</h1>
+<p class="set-details" id="hero-details"></p>
+<div class="set-meta">
+<div class="meta-item"><span id="hero-q-count">0</span> Questions</div>
+<div class="meta-item"><span id="hero-time">0:00</span> Time (min)</div>
+</div>
+<button class="btn-start" id="btn-start-test">🚀 Start Test</button>
+<p style="margin-top:10px;font-size:0.85rem;opacity:0.8;" id="hero-note"></p>
+</div>
+</div>
+<div id="test-section" style="display:none;">
+<div class="test-container">
+<div class="question-area">
+<div class="question-card">
+<div class="q-number" id="q-number-label">QUESTION 1</div>
+<div class="q-text" id="q-text">Loading question...</div>
+<ul class="options-list" id="options-list"></ul>
+</div>
+<div class="nav-buttons">
+<div class="nav-left"><button class="btn-nav" id="btn-prev">◀ Previous</button></div>
+<div class="nav-center"><button class="btn-submit" id="btn-submit-test">✅ Submit Test</button></div>
+<div class="nav-right"><button class="btn-nav" id="btn-next">Next ▶</button></div>
+</div>
+</div>
+<aside class="sidebar">
+<h3>📋 Question </h3>
+<div class="total-questions" id="sidebar-total">Total: 0</div>
+<div class="answered-count">Answered: <strong id="sidebar-answered-num">0</strong></div>
+<div class="q-grid" id="q-grid"></div>
+<div class="legend">
+<span><span class="dot-sample blue"></span> Answered</span>
+<span><span class="dot-sample gray"></span> Unanswered</span>
+</div>
+</aside>
+</div>
+</div>
+<div id="results-section" style="display:none;">
+<div class="results-container">
+<div class="results-header">
+<h2 style="color:#2E7D32;">📊 Test Results</h2>
+<p style="color:#666;" id="results-set-name"></p>
+<div class="score-circle">
+<span class="score-num" id="results-score">0</span>
+<span class="score-denom" id="results-denom">/ 0</span>
+</div>
+<div class="percentage" id="results-percentage">0%</div>
+<p style="margin-top:8px;color:#888;font-size:0.9rem;" id="results-time-taken"></p>
+</div>
+<div id="results-detail"></div>
+</div>
+</div>
+<script src="/js/Mock_Test.js"></script>
+<script>
+(function() {
+    console.log('Inline script running');
+    const questionSet = {
+        name: 'Engineering Survey – Mixed Practice Set 5',
+        details: '',
+        questions: [
+            { question: 'Which of the following is the first principle of surveying?', options: ['from whole to the part', 'from part to the whole', 'from higher level to the lower level', 'from lower level'], correct: 0 },
+            { question: 'Closed contours with decreasing values towards their centre represent:', options: ['A hill', 'A saddle', 'A depression', 'A river bed'], correct: 2 },
+            { question: 'Tacheometer is best suited:', options: ['where chaining is impossible', 'in broken grounds', 'for populated areas', 'for extremely accurate survey'], correct: 1 },
+            { question: 'When several contours coincide, it indicates a :', options: ['valley', 'vertical cliff', 'ridge', 'saddle'], correct: 1 },
+            { question: 'The normal to the plumb line is known as:', options: ['horizontal line', 'datum line', 'vertical line', 'level line'], correct: 3 },
+            { question: 'Closed contours with higher value inside represent a:', options: ['depression', 'plain surface', 'hill', 'none of the above'], correct: 2 },
+            { question: 'A topographic map is used to represent the:', options: ['artificial detail', 'construction detail', 'all of the above', 'natural detail'], correct: 3 },
+            { question: 'In a closed traverse, the algebraic sum of deflection angles is:', options: ['360°', '0°', '(2n−4)×90°', '(2n+4)×90°'], correct: 0 },
+            { question: 'Hydrographic surveys deal with the mapping of:', options: ['Mountainous region', 'Canal system', 'Large water bodies', 'Heavenly bodies'], correct: 2 },
+            { question: 'Reciprocal ranging is adopted when which of the following is encountered?', options: ['Dense forest', 'Hillock', 'River', 'Tall building'], correct: 1 },
+            { question: 'In which of the following type of surveying only linear measurement is made?', options: ['theodolite surveying', 'chain surveying', 'contouring', 'dumpy level'], correct: 1 },
+            { question: 'The correct relation between fore bearing (FB) and back bearing (BB) in compass survey is:', options: ['FB=BB+/-180°', 'FB=180°+/-BB', 'BB=FB+/-180°', 'none of above'], correct: 2 },
+            { question: 'The method of leveling used to carry out the reconnaissance of area is:', options: ['check levelling', 'fly levelling', 'profile levelling', 'simple levelling'], correct: 1 },
+            { question: 'The rise and fall method of levelling provides a complete check on:', options: ['all of the above', 'back sight', 'intermediate sight', 'fore sight'], correct: 0 },
+            { question: 'Contour lines look to cross each other in case of :', options: ['a dam of vertical face', 'a steep hill', 'an overhanging cliff', 'a deep valley'], correct: 2 },
+            { question: 'The verniers, which extent in the same direction in which the gradation of their main scale increase and smallest division is shorter than the smallest division of their scale, is called as', options: ['indirect vernier', 'retrograde vernier', 'least vernier', 'direct vernier'], correct: 3 },
+            { question: 'A discrepancy is the difference between:', options: ['true value and error', 'measured value and actual value', 'two measured values of the same quantity', 'none of the above'], correct: 2 },
+            { question: 'Cadastral map is a map having:', options: ['small scale', 'large scale', 'medium scale', 'all of the above'], correct: 1 },
+            { question: 'An error in the measured length due to the sag of chain or tape is known as:', options: ['positive error', 'negative', 'compensating error', 'instrumental error'], correct: 0 },
+            { question: 'Which type of chain is mainly used for measuring field in cadastral survey?', options: ['Revenue chain', 'Metric chain', 'Gunter\'s chain', 'Engineer\'s chain'], correct: 0 },
+            { question: 'Chainage is a distance measured :', options: ['perpendicular to a tie line', 'perpendicular to a chain line', 'none of the above', 'along a chain line'], correct: 3 },
+            { question: 'The number of links in a 30 meter metric chain is:', options: ['100', '150', '180', '200'], correct: 1 },
+            { question: 'The length of an engineer’s chain is:', options: ['50 metre', '50 feet', '100 metre', '100 feet'], correct: 3 },
+            { question: 'If fore bearing of a line AB is 35° and that of line BC is 15°, then the included angle between the lines is', options: ['20°', '50°', '230°', '160°'], correct: 3 },
+            { question: 'In the quadrantal bearing system, a whole circle bearing of 293°30′ is expressed as:', options: ['N 66°30 W', 'W 23°30 N', 'S 113°30 N', 'N 23°30 W'], correct: 0 },
+            { question: 'The elevation (BM) of point A is 100 m. The back sight reading at A is 2.0 m and the fore sight reading at B is 3.0 m. Find the RL of point B.', options: ['100m', '120m', '9130m', '90m'], correct: 3 },
+            { question: 'Levelling deals with measurements in a', options: ['vertical plane', 'horizontal plane', 'inclined plane', 'both (A) and (C)'], correct: 0 },
+            { question: 'Reciprocal levelling eliminates', options: ['collimation error', 'collimation, curvature and refraction errors', 'collimation and curvature errors fully and refraction error partly', 'curvature and refraction errors'], correct: 2 },
+            { question: 'The imaginary line passing through the intersection of cross hairs and the optical centre of the object is known as', options: ['line of collimation', 'line of sight', 'line of axis', 'axis of the telescope'], correct: 0 },
+            { question: 'The method of plane tabling generally adopted to obtain details and plotting inaccessible points is:', options: ['Radiation', 'Resection', 'All of the above', 'Intersection'], correct: 3 },
+            { question: 'Which of the following is not a method of Plane Table surveying?', options: ['Intersection', 'Trisection', 'Resection', 'Radiation'], correct: 1 },
+            { question: 'The contour lines:', options: ['end abruptly', 'close somewhere', 'cross each other', 'are uniformly spaced'], correct: 1 },
+            { question: 'A closed contour line with one or more value ones inside, represents a', options: ['lake', 'cliff', 'valley', 'hill'], correct: 3 },
+            { question: 'A series of closely spaced contour lines represent a ________.', options: ['gentle slope', 'uniform slope', 'moderate slope', 'steep slope'], correct: 3 },
+            { question: 'Find the representative fraction for a scale 10cm=2km:', options: ['1/20000', '1/200', '1/200000', 'none of the above'], correct: 0 },
+            { question: 'The natural detail are presented on:', options: ['topographic map', 'cadastral map', 'both of the above', 'none of the above'], correct: 0 },
+            { question: 'The representative fraction(RF) for a scale of 1 cm=5 km is', options: ['1/5000', '1/50000', '1/500', '1/500000'], correct: 3 },
+            { question: 'Surveys based on instrument use can be classified into', options: ['compass survey', 'all of the above', 'plane table survey', 'theodolite survey'], correct: 1 },
+            { question: 'Which of the following scale is the smallest one?', options: ['1 cm = 1000 m', '1 cm = 10 m', '1 cm = 100 m', '1 cm = 10000 m'], correct: 0 },
+            { question: 'Principle of surveying is', options: ['work from whole to part', 'work from part to whole', 'both (A) and (B)', 'none of the above'], correct: 0 },
+            { question: 'A survey in which horizontal and vertical locations are fixed by linear and angular measurements is called ______ survey.', options: ['Topographical', 'Geodetic', 'Cadastral', 'City'], correct: 0 },
+            { question: 'In surveying, \'working from whole to part\' is done to:', options: ['to prevent the accumulation of errors', 'both (A) and (B)', 'to localize the errors', 'none of the above'], correct: 1 },
+            { question: 'The precise determination of the relative or absolute position on the earth\'s surface of a system of widely separated points is called', options: ['plane table surveying', 'geometric surveying', 'geographic surveying', 'geodetic surveying'], correct: 3 },
+            { question: 'Natural error in surveying occurs due to:', options: ['faulty adjustment of the instrument', 'weather conditions', 'topography', 'none of the above'], correct: 1 },
+            { question: 'The two main principles involved in surveying are:', options: ['location of a point by measurements from two reference points', 'both (B) and (C)', 'working from whole to part', 'working from part to whole'], correct: 1 },
+            { question: 'Principle of surveying followed to prevent accumulation of errors is:', options: ['to work from whole to part', 'to work from part to whole', 'both (A) and (B)', 'none of the above'], correct: 0 },
+            { question: 'Surveys which are carried out to provide a national grid of control for preparation of accurate maps of large area, are known', options: ['plane surveys', 'geodetic surveys', 'geographical surveys', 'topographical survey'], correct: 1 },
+            { question: 'Geodetic survey is different from plain surveying because of.', options: ['vary large area is covered', 'the curvature of earth is considered', 'the topography is bad', 'the large difference of elevations'], correct: 1 },
+            { question: 'The type of surveying in which the shape of the earth is taken into account is called', options: ['plane surveying', 'traversing', 'geodetic surveying', 'cadastral survey'], correct: 2 },
+            { question: 'Chain surveying is used for small area is :', options: ['undulating ground', 'sloping ground', 'fairly level ground', 'contour land'], correct: 2 },
+            { question: 'Each link in a metre chain measures:', options: ['10cm', '30cm', '50cm', '20cm'], correct: 3 },
+            { question: 'For accurate measurement of a base line, the instrument used is:', options: ['chain', 'metallic tape', 'steel tape', 'invar tape'], correct: 3 },
+            { question: 'Perpendicularity of an offset may be judged by eye, if the length of the offset is :', options: ['5 m', '10 m', '15 m', '20 m'], correct: 2 },
+            { question: 'Ranging is an operation of', options: ['judging the angle', 'judging the distance', 'determination of slopes', 'establishing intermediate points between terminals'], correct: 3 },
+            { question: 'For a well-conditioned triangle, no angle should be less than:', options: ['45°', '30°', '60°', '75°'], correct: 1 },
+            { question: 'When h is the difference in height between end points of a chain of length l, the require slope correction is', options: ['h/2l', '2h/l²', 'h²/2l', '2h²/l'], correct: 2 },
+            { question: 'The position of a point can be fixed more accurately by', options: ['perpendicular offset', 'cross staff', 'optical square', 'oblique offset'], correct: 0 },
+            { question: 'What is the term for the perpendicular distance measured from the chain line to an object?', options: ['Base line', 'Tie line', 'Offset', 'Check line'], correct: 2 },
+            { question: 'Back bearing of a line BA is 35° and bearing of BC is 125°, then the included angle is:', options: ['35°', '125°', 'none of the above', '90°'], correct: 3 },
+            { question: 'The reduced bearing of a line is N 87° W. Its whole circle bearing is:', options: ['273°', '87°', '93°', '3°'], correct: 0 },
+            { question: 'If the quadrantal bearing of a line is N35°W, then whole circle bearing is', options: ['205°', '225°', '325°', '305°'], correct: 2 },
+            { question: 'Conversion of WCB between 270° and 360° into reduced bearing system gives angle in quadrant', options: ['NE', 'SE', 'SW', 'NW'], correct: 3 },
+            { question: 'In compass surveying,the error caused due to local attraction is mainly due to', options: ['temperature variation', 'presence of magnetic materials near survey line', 'gravitational force', 'instrumental defect'], correct: 1 },
+            { question: 'The Bench Mark of a point is 400 m. Back sight reading at bench mark is 2.20 and fore sight reading of point A is 2.10 then find the RL of the point A:', options: ['400.00 m', '402.20 m', '400.10 m', '402.10 m'], correct: 2 },
+            { question: 'Bench mark is a point of known:', options: ['elevation', 'location', 'place', 'none of the above'], correct: 0 },
+            { question: 'In case leveling by level pipe, level is indicated by:', options: ['upper face', 'middle face', 'lower case', 'all of the above'], correct: 0 },
+            { question: 'The reduce level of line of collimation is 50m, staff reading of the top of pillar 2.15m then find the reduce level of base of pillar:', options: ['51.15m', '50m', '47.85m', '52.30m'], correct: 2 },
+            { question: 'Back sight reading is taken only on known:', options: ['point', 'instrument', 'elevation', 'all of the above'], correct: 2 },
+            { question: 'Find the RL of the line of collimation if the R.L. of the BM is 100 m and the BS staff reading is 5.35 m:', options: ['94.65m', '100m', '5.35m', '105.35m'], correct: 3 },
+            { question: 'Elevation of BM is 2000m, the back sight to the bench mark is 2.000, the foresight of station A is 3.500 then the elevation of station A is :', options: ['2002.000', '2003.500', '1998.500', '1997.500'], correct: 2 },
+            { question: 'If the Reduced level (R.L) of a B.M. is 100 meter, the back sight is 1.215 meter and the foresight is 1.870 meter, the R.L. of the forward station is :', options: ['100.345 meter', '100.635 meter', '99.345 meter', '101.87 meter'], correct: 2 },
+            { question: 'A levelling station is a point where:', options: ['the levelling instrument is set up', 'the levelling staff is held', 'both back sight and fore sight are taken', 'both (A) and (B)'], correct: 1 },
+            { question: 'When the bubble of the level tube of a level remains central:', options: ['axis of the telescope is horizontal', 'line of collimation is horizontal', 'line of sight is horizontal', 'geometrical axis of the telescope is horizontal'], correct: 2 },
+            { question: 'Abney level is used for', options: ['measuring the angle of slope', 'correcting the line of collimation', 'setting out right angles', 'plotting inaccessible points'], correct: 0 },
+            { question: 'What is the staff reading taken on a benchmark known elevation or change point is called?', options: ['Foresight', 'Backsight', 'Intermediate sight', 'None of the above'], correct: 1 },
+            { question: 'In reciprocal leveling, the error which is not completely eliminated is due to:', options: ['Earth’s curvature', 'non-adjustment of the line of collimation', 'refraction', 'non-adjustment of the bubble tube'], correct: 2 },
+            { question: 'A staff reading taken on a point whose elevation is to be determined as on a change point is called:', options: ['back sight reading', 'fore sight reading', 'intermediate sight', 'none of the above'], correct: 1 },
+            { question: 'When it is not possible to set up the level, midway between the two points, then the difference in elevation between them is measured by....', options: ['precise levelling', 'fly levelling', 'differential levelling', 'reciprocal levelling'], correct: 3 },
+            { question: 'Which of the following is not a principle source of error in levelling?', options: ['Systematic error', 'Instrumental error', 'Natural error', 'Personal error'], correct: 0 },
+            { question: 'Which of the following is false in the context of survey by an altimeter?', options: ['The survey follows a method of barometric levelling', 'The survey falls under the class of check levelling', 'The survey is very rough in terms of accuracy', 'The survey is useful for hikers'], correct: 1 },
+            { question: 'The last reading taken from the levelling instrument is called:', options: ['fore sight', 'end sight', 'back sight', 'free sight'], correct: 0 },
+            { question: 'Which of the following term is not associated with levelling?', options: ['bearing', 'foresight', 'benchmark', 'change point'], correct: 0 },
+            { question: 'The types of level normally used in hilly area is :', options: ['hand level', 'dumpy level', 'none of the above', 'Abney level'], correct: 3 },
+            { question: 'The method of levelling in which elevations of the object are computed by measuring horizontal distances and the vertical angles is called:', options: ['trigonometric levelling', 'differential levelling', 'reciprocal levelling', 'profile levelling'], correct: 0 },
+            { question: 'A level line is', options: ['tangential to the plumb line at all points', 'always a horizontal line', 'normal to the plumb line at all points', 'parallel to the plumb line at all points'], correct: 2 },
+            { question: 'The principle of levelling is', options: ['to measure horizontal distances', 'to measure angles with respect to the vertical', 'to reduce traverse errors', 'to establish a horizontal line of sight and find the elevation difference'], correct: 3 },
+            { question: 'Plane table survey is considered good as compared to other survey since:', options: ['easy to shift and carry', 'number of equipments is less', 'less chance of missing details', 'all of the above'], correct: 2 },
+            { question: 'In plane table instrument for horizontal & vertical measurement without chaining:', options: ['theodolite', 'telescopic alidade', 'tacheometer', 'compass'], correct: 1 },
+            { question: 'Plane table is used without chaining and taping but horizontal distance is measured by:', options: ['compass', 'telescopic alidade', 'tacheometer', 'theodolite'], correct: 1 },
+            { question: 'Which instrument is not used in plane table', options: ['altimeter', 'plane table', 'alidade', 'anchor'], correct: 0 },
+            { question: 'The process of finding out the location of the station occupied by a plane table on the sheet, by sighting to two/three well defined points already plotted on the sheet, is known as:', options: ['two/three point problem', 'two/three point plotting', 'two/three point condition', 'two/three point solution'], correct: 0 },
+            { question: 'The triangle formed by joining the position of the known points on plane table survey is known as :', options: ['small triangle', 'medium triangle', 'equilateral triangle', 'great triangle'], correct: 3 },
+            { question: 'The operation of turning the table so that all the lines on the paper are parallel to the corresponding lines on the ground is called :', options: ['levelling', 'centering', 'setting', 'orientation'], correct: 3 },
+            { question: 'The principle of plane tabling is based on the fact that the lines joining the points on the plane table have the same relationship with the corresponding lines joining the ground points at each station, i.e. the rays are:', options: ['coinciding with each other', 'one above the other', 'parallel to each other', 'none of the above'], correct: 2 },
+            { question: 'The method most suitable for plotting in hilly areas is :', options: ['traversing', 'intersection', 'radiation', 'resection'], correct: 1 },
+            { question: 'Which method of plane table surveying is used to locate the position of an inaccessible point?', options: ['radiation', 'traversing', 'intersection', 'resection'], correct: 2 },
+            { question: 'Setting up the plane table consists of operations:', options: ['levelling', 'centering', 'levelling and centering', 'orientation only'], correct: 2 },
+            { question: 'The two point problem is encountered in:', options: ['chain surveying', 'compass surveying', 'theodolite surveying', 'plane table surveying'], correct: 3 },
+            { question: 'A surveying method where field observations and plotting are done simultaneously is:', options: ['chain survey', 'plane table survey', 'theodolite survey', 'astronomical survey'], correct: 1 }
+        ]
+    };
+console.log('questionSet defined');
+    startTest(questionSet);
+    console.log('startTest called');
+})(); 
+</script>
+<script src="/js/text-protect.js" defer></script>
+<script src="/js/logo.js?v=20261101"></script>
+</body>
+</html>
+
+

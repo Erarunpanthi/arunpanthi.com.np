@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-NP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PSC hydrology subjective notes on hydrographs: components of a flood hydrograph, base flow and the straight line, fixed base length and variable slope methods of base flow separation, and the unit hydrograph with its assumptions and limitations.">
+    <meta name="keywords" content="Hydrograph, Flood Hydrograph, Rising Limb, Recession Curve, Base Flow, Base Flow Separation, Straight Line Method, Fixed Base Length Method, Variable Slope Method, Unit Hydrograph, DRH, Effective Rainfall, Hydrology, PSC Preparation, Lok Sewa Aayog, Nepal Engineering Service, Subjective Notes">
+    <meta name="author" content="Arun Panthi">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Hydrology: Hydrographs and Base Flow | PSC Subjective Note 3.1">
+    <meta property="og:description" content="Hydrology notes on hydrographs, base flow separation and the unit hydrograph, with exam answers.">
+    <meta property="og:url" content="https://arunpanthi.com.np/Psc-preparation/Subjective-Note/3.1">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="/Photos/logo.png">
+    <meta property="og:site_name" content="Arun Panthi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hydrology: Hydrographs and Base Flow | PSC Subjective Note 3.1">
+    <meta name="twitter:description" content="Hydrograph components, base flow separation methods and unit hydrograph assumptions for PSC preparation.">
+    <meta name="twitter:image" content="/Photos/logo.png">
+    <link rel="canonical" href="https://arunpanthi.com.np/Psc-preparation/Subjective-Note/3.1">
+    <link rel="alternate" hreflang="en-NP" href="https://arunpanthi.com.np/Psc-preparation/Subjective-Note/3.1">
+    <link rel="alternate" hreflang="en" href="https://arunpanthi.com.np/Psc-preparation/Subjective-Note/3.1">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <title>Hydrology: Hydrographs and Base Flow | PSC Subjective Note 3.1</title>
+    <link rel="stylesheet" href="/css/styles.css?v=20260924">
+    <link rel="stylesheet" href="/css/Syllabus.css">
+    <link rel="stylesheet" href="/css/Text.css">
+    <link rel="stylesheet" href="/css/note-pen.css?v=20261109-4">
+    <style>
+        .formula { text-align: center; font-size: 15px; margin: 10px 0; padding: 12px; background: #f6fdf6; border-left: 3px solid #388e3c; overflow-x: auto; }
+        .table-scroll { max-width: 100%; overflow-x: auto; }
+        .table-scroll table { min-width: 480px; }
+        .table-scroll caption { font-weight: 700; text-align: left; padding: 8px 0; }
+        .compare-table th:first-child, .compare-table td:first-child { width: 34%; }
+        .compare-table tbody tr:nth-child(even) { background: #f8fbf8; }
+        .back-topics-btn { display: inline-block; background: #388e3c; color: #fff; padding: 8px 16px; font-weight: 600; border-radius: 8px; text-decoration: none; margin-top: 30px; }
+        .back-topics-btn:hover { background: #2e7d32; color: #fff; }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Hydrology: Hydrographs and Base Flow – Components, Separation and Unit Hydrograph",
+        "description": "Subjective notes for PSC Hydrology covering the components of a flood hydrograph, base flow, the three methods of base flow separation and the unit hydrograph.",
+        "author": {
+            "@type": "Person",
+            "name": "Arun Panthi",
+            "url": "https://arunpanthi.com.np"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Arun Panthi",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "/Photos/logo.png"
+            }
+        },
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://arunpanthi.com.np/Psc-preparation/Subjective-Note/3.1"
+        },
+        "image": "/Photos/logo.png",
+        "articleSection": "Water Resource Engineering",
+        "keywords": "Hydrograph, Base Flow Separation, Unit Hydrograph, Effective Rainfall, Hydrology, PSC Preparation"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://arunpanthi.com.np"},
+            {"@type": "ListItem", "position": 2, "name": "PSC Preparation", "item": "https://arunpanthi.com.np/Psc-preparation/"},
+            {"@type": "ListItem", "position": 3, "name": "Subjective Notes", "item": "https://arunpanthi.com.np/Psc-preparation/Subjective-Note/"},
+            {"@type": "ListItem", "position": 4, "name": "Hydrology – Hydrographs and Base Flow", "item": "https://arunpanthi.com.np/Psc-preparation/Subjective-Note/3.1"}
+        ]
+    }
+    </script>
+    <link rel="stylesheet" href="/css/topic-navigation.css?v=20261110">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main class="syllabus-wrapper">
+
+        <header class="doc-header">
+            <h1>Hydrology – Hydrographs and Base Flow</h1>
+            <h2>Flood Hydrograph, Base Flow Separation and the Unit Hydrograph</h2>
+            <h3>PSC Subjective Note · Nepal Engineering Service (Civil), Second Paper · Lok Sewa Aayog</h3>
+        </header>
+
+        <div class="page-divider">Hydrograph</div>
+
+        <section>
+            <h2 class="section-title">Hydrograph</h2>
+
+            <div class="note-box">
+                <p><strong>Hydrograph:</strong> A hydrograph is a graphical representation of the discharge (volume of flow per unit time) of a stream at a particular location, plotted against time. It shows the continuous response of a catchment to rainfall or snowfall, so the shape of the curve reflects both the storm characteristics and the physical characteristics of the catchment.</p>
+            </div>
+
+            <p>A hydrograph has three time zones: the period before the storm, the period of the storm (during which the rising limb develops), and the period after the storm (during which the recession continues). On the rising side the dominating factor is the rainfall; on the falling side the dominating factor is the storage of the catchment.</p>
+
+            <h3 class="sub-title">Components of a Flood Hydrograph</h3>
+
+            <ul>
+                <li><strong>Rising limb (concentration curve):</strong> the ascending portion of the hydrograph. It represents the increase in discharge as more and more area of the catchment begins to contribute flow at the outlet. Its shape depends on the rainfall intensity, the rainfall duration and the catchment properties.</li>
+                <li><strong>Crest segment (peak):</strong> the highest part of the hydrograph, containing the peak flow <em>Q<sub>p</sub></em>. It represents the condition in which the entire catchment is contributing to the flow at the outlet.</li>
+                <li><strong>Falling limb (recession curve):</strong> the descending portion, extending from the peak down to the normal base-flow level. It represents the withdrawal of water from storage in the catchment. Its shape depends almost entirely on the physical properties of the catchment, not on the rainfall.</li>
+                <li><strong>Inflection point:</strong> the point on the falling limb where the curve changes its concavity. It roughly indicates the time when direct surface runoff ceases and groundwater flow becomes the primary contributor.</li>
+                <li><strong>Base flow:</strong> the delayed flow that reaches the stream as groundwater seepage. It sustains the river flow during dry periods, when there is no rainfall at all.</li>
+            </ul>
+
+            <div class="note-box">
+                <p><strong>Why the shape matters:</strong> The rising limb of a large catchment with gentle slopes is flat and delayed; for a small, steep, urbanised catchment the same storm gives a sharp, high peak with a short time base. That is why the hydrograph is the basic tool for flood estimation, for reservoir and spillway design, and for fixing the drainage capacity of bridges and culverts.</p>
+            </div>
+        </section>
+
+        <div class="page-divider">Base Flow and Its Separation</div>
+
+        <section>
+            <h2 class="section-title">Base Flow</h2>
+
+            <div class="note-box">
+                <p><strong>Base flow:</strong> Base flow is the portion of streamflow that comes from groundwater seepage into the channel. It is the delayed flow that keeps the stream flowing during the periods when there is no precipitation, and it forms the lower boundary of the direct runoff hydrograph.</p>
+            </div>
+
+            <p>To obtain the direct runoff hydrograph (DRH) for a storm, the base flow has to be separated from the total hydrograph. The separation is a matter of judgement, so three standard methods are used. All of them need the value of <em>N</em>, the time from the peak to a point on the falling limb, which is estimated from the drainage area:</p>
+
+            <div class="formula"><strong>N = 0.83 × A<sup>0.2</sup> days</strong></div>
+
+            <p>Here <strong>A</strong> is the drainage area in km<sup>2</sup>, and <strong>N</strong> is the number of days measured from the peak to point B on the falling limb.</p>
+
+            <h3 class="sub-title">Methods of Base Flow Separation</h3>
+
+            <div class="table-scroll" role="region" aria-label="Methods of base flow separation" tabindex="0">
+                <table class="compare-table">
+                    <caption>Table 1: Comparison of the three base-flow separation methods</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Method</th>
+                            <th scope="col">Construction</th>
+                            <th scope="col">Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>I. Straight line method</td>
+                            <td>A straight line is drawn joining the point where the rising limb begins (Point A) to a point on the falling limb (Point B), with B located at <em>N</em> = 0.83 × A<sup>0.2</sup> days from the peak.</td>
+                            <td>The simplest method; suitable for small catchments.</td>
+                        </tr>
+                        <tr>
+                            <td>II. Fixed base length method</td>
+                            <td>The base-flow curve is extended forward from the start of the rising limb to a point directly under the peak (Point C); from C a straight line is drawn to Point B, again using <em>N</em> = 0.83 × A<sup>0.2</sup>.</td>
+                            <td>More realistic than Method I, because it accounts for the increased base flow under the peak.</td>
+                        </tr>
+                        <tr>
+                            <td>III. Variable slope method</td>
+                            <td>The initial base-flow recession curve is extrapolated forward to a point directly under the peak (Point C); the recession curve of the latter part of the falling limb is extrapolated backward to a point under the inflection point (Point D); C and D are then joined by a smooth curve.</td>
+                            <td>The most realistic of the three methods.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note-box">
+                <p><strong>For Exams:</strong> If the question gives a drainage area, calculate <em>N</em> first and mark it on the falling limb before drawing anything. State which method you are using and why; Method III is the one to justify when the question asks for accuracy.</p>
+            </div>
+        </section>
+
+        <div class="page-divider">Unit Hydrograph</div>
+
+        <section>
+            <h2 class="section-title">Unit Hydrograph (UH)</h2>
+
+            <div class="note-box">
+                <p><strong>Unit hydrograph:</strong> A unit hydrograph is the direct runoff hydrograph (DRH) resulting from 1 cm (or 1 inch) of effective rainfall generated uniformly over the entire catchment area at a uniform rate during a specified duration of <em>D</em> hours. It is written as the <em>D</em>-hour unit hydrograph, and it represents the unit response of the catchment to rainfall.</p>
+            </div>
+
+            <p>The unit hydrograph is the basis of unit-hydrograph theory, which allows the direct runoff hydrograph of a storm of any magnitude to be built from the unit response of the same duration by multiplying and superposing the ordinates.</p>
+
+            <h3 class="sub-title">Basic Assumptions</h3>
+            <ol>
+                <li><strong>Time invariance:</strong> the shape of the unit hydrograph is independent of the time at which the storm occurs.</li>
+                <li><strong>Linear response (proportionality):</strong> if 1 cm of effective rainfall produces a certain DRH, then <em>n</em> cm of effective rainfall in the same duration produces a DRH whose ordinates are <em>n</em> times the unit-hydrograph ordinates.</li>
+                <li><strong>Superposition:</strong> the total DRH of a storm is the sum of the individual DRHs produced by each burst of rain, each shifted in time by the interval between the bursts.</li>
+                <li><strong>Uniform intensity:</strong> the effective rainfall intensity is uniform throughout the specified duration <em>D</em>.</li>
+                <li><strong>Uniform distribution:</strong> the effective rainfall is distributed uniformly over the entire catchment area.</li>
+            </ol>
+
+            <h3 class="sub-title">Limitations</h3>
+            <ul>
+                <li>Not applicable to very large catchments (larger than about 5,000 km<sup>2</sup>) or to very small catchments (smaller than about 2 km<sup>2</sup>).</li>
+                <li>The theory fails when the rainfall is highly concentrated over one part of the basin, because the assumption of uniform distribution is violated.</li>
+                <li>It cannot be applied to runoff caused by snowmelt.</li>
+                <li>In reality, hydrologic systems are somewhat non-linear; larger floods may travel faster than the unit-hydrograph theory predicts.</li>
+            </ul>
+        </section>
+
+        <div class="page-divider">Summary</div>
+
+        <section>
+            <h2 class="section-title">Summary</h2>
+            <div class="note-box">
+                <h3>Key Points to Remember</h3>
+                <ul>
+                    <li>Hydrograph = discharge against time at a section; its three parts are the rising limb, the crest segment and the falling limb.</li>
+                    <li>The rising limb depends mainly on the rainfall; the falling limb (recession curve) depends mainly on the catchment storage.</li>
+                    <li>Base flow is the groundwater contribution; it is separated by the straight line, fixed base length or variable slope method.</li>
+                    <li>The time from the peak to point B is <em>N</em> = 0.83 × A<sup>0.2</sup> days, with A in km<sup>2</sup>.</li>
+                    <li>A unit hydrograph is the DRH of 1 cm of effective rainfall in <em>D</em> hours, distributed uniformly over the catchment.</li>
+                    <li>The five assumptions are time invariance, proportionality, superposition, uniform intensity and uniform distribution.</li>
+                </ul>
+            </div>
+
+            <div class="note-box">
+                <p><strong>For Exams:</strong></p>
+                <ul>
+                    <li>For a 5-mark question, define the hydrograph and list the components with a small sketch — the sketch carries marks.</li>
+                    <li>For base-flow separation, name all three methods, then explain one in detail rather than describing all three superficially.</li>
+                    <li>Assumptions of the unit hydrograph are a standard 5-mark question; write them as a numbered list of five.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-divider">Long / Descriptive Questions and Answers</div>
+
+        <section>
+            <h2 class="section-title">Long / Descriptive Questions and Answers</h2>
+
+            <h3 class="sub-title">Define Hydrograph and Explain Its Components (5)</h3>
+            <p>A hydrograph is a plot of the discharge of a stream at a given section against time. For a flood it is called a flood hydrograph, and it is made up of:</p>
+            <ol>
+                <li><strong>Rising limb:</strong> the ascending part, during which the discharge at the outlet increases as the contributing area grows.</li>
+                <li><strong>Crest segment:</strong> the part around the peak flow <em>Q<sub>p</sub></em>, when the whole catchment contributes.</li>
+                <li><strong>Falling limb:</strong> the recession from the peak back to base flow, governed by the withdrawal of water from catchment storage.</li>
+                <li><strong>Base flow:</strong> the groundwater contribution that forms the lower boundary of the curve and sustains the stream in dry weather.</li>
+            </ol>
+            <p>The inflection point on the falling limb marks the end of direct surface runoff.</p>
+
+            <h3 class="sub-title">Explain the Methods of Base Flow Separation (10)</h3>
+            <p>Base flow is separated from the total hydrograph so that the direct runoff hydrograph of the storm can be obtained. In all three methods the point B on the falling limb is fixed at <em>N</em> = 0.83 × A<sup>0.2</sup> days from the peak, where A is the drainage area in km<sup>2</sup>.</p>
+            <ol>
+                <li><strong>Straight line method:</strong> join Point A, where the rising limb begins, to Point B on the falling limb by a straight line. The area below the line is base flow and the area above it is direct runoff. The method is simple but assumes that the base flow stays constant during the storm, so it suits small catchments with short storms.</li>
+                <li><strong>Fixed base length method:</strong> extend the base-flow recession curve from before the storm forward to a point C directly under the peak, and join C to Point B by a straight line. This recognises that the base flow increases under the peak because of infiltration during the storm, so it is more realistic than the straight line method.</li>
+                <li><strong>Variable slope method:</strong> extrapolate the initial base-flow recession forward to Point C under the peak and the later recession backward to Point D under the inflection point, then join C and D by a smooth curve. Because the base-flow contribution is allowed to vary with time, this is the most realistic method.</li>
+            </ol>
+
+            <h3 class="sub-title">State the Assumptions of the Unit Hydrograph (5)</h3>
+            <p>The unit hydrograph theory rests on five assumptions: (i) the shape of the hydrograph is independent of the time of the storm; (ii) the response is linear, so <em>n</em> cm of effective rainfall gives <em>n</em> times the ordinates; (iii) the DRHs of successive bursts can be superposed with a time shift; (iv) the effective rainfall intensity is uniform throughout the duration <em>D</em>; and (v) the effective rainfall is uniformly distributed over the whole catchment.</p>
+
+            <h3 class="sub-title">What Are the Limitations of the Unit Hydrograph? (5)</h3>
+            <p>The unit hydrograph should not be used for catchments larger than about 5,000 km<sup>2</sup> or smaller than about 2 km<sup>2</sup>, because the assumptions of uniform distribution and uniform intensity break down. It fails when the storm is concentrated over one part of the basin, it cannot be applied to snowmelt runoff, and it ignores the non-linearity of real catchments, in which large floods may travel faster than the theory predicts.</p>
+        </section>
+
+
+        <button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑</button>
+    </main>
+
+    <nav class="topic-navigation" aria-label="Available topic navigation">
+        <a class="topic-navigation-item" href="/Psc-preparation/Subjective-Note/2.4" aria-label="Previous available topic: 2.4 Soil Mechanics – Shear Strength of Soil"><span>← Previous topic</span><span class="topic-label">2.4 Shear Strength of Soil</span></a>
+        <a class="topic-navigation-item" href="/Psc-preparation/Subjective-Note/">Back to Topics</a>
+        <a class="topic-navigation-item" href="/Psc-preparation/Subjective-Note/3.3" aria-label="Next available topic: 3.3 Irrigation – Weir and Barrage"><span>Next topic →</span><span class="topic-label">3.3 Irrigation</span></a>
+    </nav>
+
+    <div id="social-section"></div>
+    <div id="footer"></div>
+    <script src="/js/logo.js?v=20261101" defer></script>
+    <script src="/js/layout.js?v=20260924" defer></script>
+    <script src="/js/lazy-load.js" defer></script>
+    <script src="/js/text-protect.js" defer></script>
+    <script src="/js/note-pen.js?v=20261109-4" defer></script>
+</body>
+</html>

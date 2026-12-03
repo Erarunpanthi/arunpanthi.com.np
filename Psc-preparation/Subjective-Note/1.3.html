@@ -36,6 +36,113 @@
         .note-figure { margin: 20px auto; text-align: center; }
         .note-figure img { width: 100%; max-width: 900px; height: auto; border: 1px solid #e2eae3; border-radius: 6px; }
         .note-figure figcaption { margin-top: 8px; font-size: 14px; font-weight: 700; }
+        .cv-quicknav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin: 14px 0 4px;
+        }
+        .cv-quicknav a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            padding: 6px 10px;
+            border: 1px solid #cfe3d3;
+            border-radius: 999px;
+            background: #f2f9f2;
+            color: #1b5e20;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .cv-quicknav a:hover, .cv-quicknav a:focus-visible { background: #388E3C; color: #fff; border-color: #388E3C; }
+        .syllabus-wrapper section[id] { scroll-margin-top: 80px; }
+        /* ---- card view: definition, performance levels, twelve requirements ---- */
+        .cv-intro { margin: 8px 0 4px; color: #4a5a4f; }
+        .cv-grid { display: grid; gap: 14px; margin: 14px 0 4px; }
+        .cv-levels, .cv-reqs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cv-def {
+            padding: 16px 18px;
+            border: 2px solid #388E3C;
+            border-left-width: 8px;
+            border-radius: 10px;
+            background: #f6fdf6;
+        }
+        .cv-def h3 { color: #2e7d32; margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+        .cv-def p { margin: 0; }
+        .cv-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 14px 16px;
+            border: 1px solid #d5e6d8;
+            border-top: 4px solid #388E3C;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(15,48,22,.06);
+        }
+        .cv-card h3 { color: #2e7d32; margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+        .cv-card p { margin: 0 0 6px; font-size: 13px; line-height: 1.55; color: #44524a; }
+        .cv-card p:last-child { margin-bottom: 0; }
+        .cv-tag {
+            display: inline-flex;
+            align-self: flex-start;
+            margin-bottom: 8px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #e8f5e9;
+            color: #1b5e20;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+        .cv-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            margin-right: 8px;
+            border-radius: 50%;
+            background: #388E3C;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .cv-card h3 .cv-num { vertical-align: middle; }
+        .cv-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px dashed #d5e6d8;
+            color: #1b5e20;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .cv-link:hover, .cv-link:focus-visible { color: #0d3b12; text-decoration: underline; }
+        .cv-chip {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 8px;
+            border: 1px solid #d5e6d8;
+            border-radius: 6px;
+            background: #f2f9f2;
+            color: #1b5e20;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        @media (max-width: 620px) {
+            .cv-levels, .cv-reqs { grid-template-columns: 1fr; }
+            .cv-grid { gap: 10px; }
+        }
         .back-topics-btn { display: inline-block; background: #388e3c; color: #fff; padding: 8px 16px; font-weight: 600; border-radius: 8px; text-decoration: none; margin-top: 30px; }
         .back-topics-btn:hover { background: #2e7d32; color: #fff; }
     </style>
@@ -92,39 +199,160 @@
             <h3>PSC Subjective Note · Nepal Engineering Service (Civil), Second Paper · Lok Sewa Aayog</h3>
         </header>
 
+        <nav class="cv-quicknav" aria-label="Jump to a requirement">
+            <a href="#definition">Definition</a>
+            <a href="#card-view">Card view</a>
+            <a href="#shape">1</a><a href="#symmetry">2</a><a href="#separation">3</a>
+            <a href="#site">4</a><a href="#material">5</a><a href="#foundation">6</a>
+            <a href="#proportionality">7</a><a href="#ductility">8</a><a href="#box-effect">9</a>
+            <a href="#stiffness">10</a><a href="#redundancy">11</a><a href="#torsion">12</a>
+        </nav>
+
         <div class="page-divider">Definition and Design Philosophy</div>
 
-        <section>
-            <h2 class="section-title">Earthquake-Resistant Building</h2>
+        <section id="definition">
+            <h2 class="section-title">What Is an Earthquake-Resistant Building?</h2>
 
-            <div class="note-box">
-                <p><strong>Definition:</strong> An earthquake-resistant building is one that is <em>designed, detailed and constructed to withstand seismic force continuously without collapse</em>. The aim is not to make the building undamaged, but to keep it standing long enough for the occupants to escape.</p>
+            <div class="cv-grid">
+                <div class="cv-def">
+                    <h3>Definition</h3>
+                    <p>An earthquake-resistant building is a building that is <strong>designed, detailed and constructed so that it can withstand seismic force continuously without collapse</strong>. The objective is not to keep the building undamaged in every earthquake, but to keep it standing long enough for the people inside to get out safely.</p>
+                </div>
             </div>
 
-            <h3 class="sub-title">Three-Level Design Philosophy</h3>
-            <p>The design philosophy is a three-level performance objective:</p>
+            <h3 class="sub-title" id="design-philosophy">Three-Level Design Philosophy</h3>
+            <p class="cv-intro">The design philosophy fixes a separate performance target for each level of shaking, so the building is judged by how it behaves — not only by whether it survives.</p>
 
-            <div class="table-scroll" role="region" aria-label="Three level seismic design performance objectives" tabindex="0">
-                <table class="compare-table">
-                    <caption>Table 1: Three levels of seismic performance</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Earthquake level</th>
-                            <th scope="col">Expected performance</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>1. Minor earthquake</td><td><strong>No damage</strong> of any kind — the building remains fully serviceable.</td></tr>
-                        <tr><td>2. Moderate earthquake</td><td><strong>Non-structural damage but safe</strong> — cracks in partitions and finishes, the structure itself is sound.</td></tr>
-                        <tr><td>3. Major earthquake</td><td><strong>Structural damage but no collapse</strong> — the building may be written off, but it does not fall down.</td></tr>
-                    </tbody>
-                </table>
+            <div class="cv-grid cv-levels">
+                <div class="cv-card">
+                    <span class="cv-tag">Level 1</span>
+                    <h3>Minor earthquake</h3>
+                    <p><strong>No damage.</strong> The building should not suffer any damage and should remain fully usable, without cracking or interruption of service.</p>
+                    <span class="cv-chip">Target: no damage</span>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Level 2</span>
+                    <h3>Moderate earthquake</h3>
+                    <p><strong>Non-structural damage but safe.</strong> Plaster, partitions and finishes may crack and need repair, but the structural members must not be damaged.</p>
+                    <span class="cv-chip">Target: damage only in non-structural parts</span>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Level 3</span>
+                    <h3>Major earthquake</h3>
+                    <p><strong>Structural damage but no collapse.</strong> The building may be damaged beyond repair and may have to be demolished, but it must not fall down.</p>
+                    <span class="cv-chip">Target: no collapse, lives protected</span>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Purpose</span>
+                    <h3>Why three levels?</h3>
+                    <p>Designing for total safety in the strongest possible earthquake would make ordinary buildings unaffordable. The three levels accept controlled damage in exchange for collapse prevention, so money is spent where it saves lives.</p>
+                    <span class="cv-chip">Economy with safety</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-divider">Card View — The Twelve Requirements</div>
+
+        <section id="card-view">
+            <h2 class="section-title">The Twelve Requirements at a Glance</h2>
+            <p class="cv-intro">Each card gives the rule in brief; the button at the bottom of the card opens the full section with the principles, the limits and the mark-carrying values.</p>
+
+            <div class="cv-grid cv-reqs">
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 01</span>
+                    <h3><span class="cv-num">1</span>Shape</h3>
+                    <p>The building should be <strong>regular, rectangular or square</strong> in plan, so the earthquake force travels a short and direct path to the foundation.</p>
+                    <span class="cv-chip">Regular rectangular or square plan</span>
+                    <a class="cv-link" href="#shape">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 02</span>
+                    <h3><span class="cv-num">2</span>Symmetry</h3>
+                    <p>The building should be <strong>symmetrical in plan and in elevation</strong>. Avoid <strong>T, U and L shapes</strong>, which twist the building during an earthquake.</p>
+                    <span class="cv-chip">Avoid T, U and L shapes</span>
+                    <a class="cv-link" href="#symmetry">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 03</span>
+                    <h3><span class="cv-num">3</span>Separation</h3>
+                    <p>An irregular building should be <strong>separated into rectangular blocks</strong> with a <strong>seismic gap</strong> between them, so the blocks do not collide or pound each other.</p>
+                    <span class="cv-chip">Seismic gap between blocks</span>
+                    <a class="cv-link" href="#separation">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 04</span>
+                    <h3><span class="cv-num">4</span>Site</h3>
+                    <p>Select a <strong>flat site with hard strata</strong>. Avoid a steep slope, marshy land and the bank of a river, and carry out a <strong>soil test before design</strong>.</p>
+                    <span class="cv-chip">Soil test before design</span>
+                    <a class="cv-link" href="#site">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 05</span>
+                    <h3><span class="cv-num">5</span>Material</h3>
+                    <p>Use <strong>high-quality material</strong> that gives <strong>high tensile strength together with flexibility</strong>, because masonry fails in tension and needs to deform without breaking.</p>
+                    <span class="cv-chip">High tensile strength + flexibility</span>
+                    <a class="cv-link" href="#material">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 06</span>
+                    <h3><span class="cv-num">6</span>Foundation</h3>
+                    <p>Found the building on <strong>flat, solid ground with a hard stratum below</strong>. Avoid a slope steeper than <strong>20&deg;</strong>, and keep the depth at least <strong>750 mm</strong>.</p>
+                    <span class="cv-chip">Depth &ge; 750 mm &middot; slope &lt; 20&deg;</span>
+                    <a class="cv-link" href="#foundation">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 07</span>
+                    <h3><span class="cv-num">7</span>Proportionality</h3>
+                    <p>Keep the proportions within limits: <strong>L/B &le; 3</strong>, <strong>H/B &le; 3</strong>, <strong>floor height &le; 3.2 m</strong>, <strong>height &le; 12 m or 3 storeys</strong>, and the <strong>plinth 300 mm</strong> above the foundation.</p>
+                    <span class="cv-chip">L/B &le; 3 &middot; H/B &le; 3 &middot; floor &le; 3.2 m</span>
+                    <a class="cv-link" href="#proportionality">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 08</span>
+                    <h3><span class="cv-num">8</span>Ductility</h3>
+                    <p>Detail the members so they bend instead of breaking: <strong>beam W/D &le; 3</strong>, minimum <strong>250 &times; 350 mm</strong>, <strong>135&deg; hooks</strong> on stirrups, slab <strong>125 mm</strong>, wall <strong>230 / 110 mm</strong> with <strong>h/t &le; 12</strong>.</p>
+                    <span class="cv-chip">Wall h/t &le; 12 &middot; 135&deg; stirrup hooks</span>
+                    <a class="cv-link" href="#ductility">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 09</span>
+                    <h3><span class="cv-num">9</span>Box Effect</h3>
+                    <p>Integrate the elements like a closed box: <strong>vertical reinforcement at corners and joints</strong>, a <strong>diagonally braced roof</strong>, and openings <strong>&le; 50%</strong> of the wall length, kept <strong>600 mm</strong> from the corner and from each other.</p>
+                    <span class="cv-chip">Openings &le; 50% &middot; 600 mm from corner</span>
+                    <a class="cv-link" href="#box-effect">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 10</span>
+                    <h3><span class="cv-num">10</span>Stiffness</h3>
+                    <p>Keep the building stiff and evenly stiff: avoid a <strong>soft storey</strong>, keep projections <strong>within 15%</strong>, keep a cantilever <strong>less than one-third</strong>, and place the <strong>stiff element or shear wall near the centre</strong>.</p>
+                    <span class="cv-chip">No soft storey &middot; projection &le; 15%</span>
+                    <a class="cv-link" href="#stiffness">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 11</span>
+                    <h3><span class="cv-num">11</span>Redundancy</h3>
+                    <p>Provide <strong>multiple load paths</strong>, so that when one element fails the others still resist. One failure should not cost more than <strong>33% of the lateral strength</strong>.</p>
+                    <span class="cv-chip">Single failure &le; 33% of lateral strength</span>
+                    <a class="cv-link" href="#redundancy">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="cv-card">
+                    <span class="cv-tag">Requirement 12</span>
+                    <h3><span class="cv-num">12</span>Torsion</h3>
+                    <p>Torsion appears when the <strong>centre of mass and the centre of rigidity are not aligned</strong>, and the building twists. Remove it with a <strong>regular shape, symmetry and uniform placing</strong> of components in plan.</p>
+                    <span class="cv-chip">Centre of mass = centre of rigidity</span>
+                    <a class="cv-link" href="#torsion">Open the full note <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <h3>Reading the Card View</h3>
+                <p>The twelve cards follow the order of the syllabus note: <strong>shape, symmetry, separation, site, material, foundation, proportionality, ductility, box effect, stiffness, redundancy and torsion</strong>. For the exam, remember that requirements 1 to 7 control the <em>form and the setting</em> of the building, requirement 8 controls the <em>detailing</em>, and requirements 9 to 12 control the <em>three-dimensional behaviour</em> of the whole structure.</p>
             </div>
         </section>
 
         <div class="page-divider">1. Shape</div>
 
-        <section>
+        <section id="shape">
             <h2 class="section-title">1. Shape</h2>
 
             <div class="note-box">
@@ -140,7 +368,7 @@
 
         <div class="page-divider">2. Symmetry</div>
 
-        <section>
+        <section id="symmetry">
             <h2 class="section-title">2. Symmetry</h2>
 
             <div class="note-box">
@@ -156,7 +384,7 @@
 
         <div class="page-divider">3. Separation</div>
 
-        <section>
+        <section id="separation">
             <h2 class="section-title">3. Separation</h2>
 
             <div class="note-box">
@@ -173,7 +401,7 @@
 
         <div class="page-divider">4. Site</div>
 
-        <section>
+        <section id="site">
             <h2 class="section-title">4. Site</h2>
 
             <div class="note-box">
@@ -189,7 +417,7 @@
 
         <div class="page-divider">5. Material</div>
 
-        <section>
+        <section id="material">
             <h2 class="section-title">5. Material</h2>
 
             <div class="note-box">
@@ -198,14 +426,14 @@
 
             <ul>
                 <li>Use sound, well-burnt bricks or blocks, clean sand and fresh cement, with strict quality control on site.</li>
-                <li>The <strong>mortar</strong> should be at least <strong>cement : sand 1:6</strong>, and richer for the higher seismic categories (Table 3).</li>
+                <li>The <strong>mortar</strong> should be at least <strong>cement : sand 1:6</strong>, and richer for the higher seismic categories (Table 2).</li>
                 <li>Steel reinforcement should be of the specified grade, properly bent, lapped and covered, because the ductility of the building comes from the steel.</li>
                 <li>Concrete in the bands and structural members should be at least <strong>M-15</strong>, properly graded, placed and cured.</li>
             </ul>
 
             <div class="table-scroll" role="region" aria-label="Design seismic coefficient by building category" tabindex="0">
                 <table class="compare-table">
-                    <caption>Table 2: Building category and design seismic coefficient</caption>
+                    <caption>Table 1: Building category and design seismic coefficient</caption>
                     <thead>
                         <tr>
                             <th scope="col">Building category</th>
@@ -224,7 +452,7 @@
 
             <div class="table-scroll" role="region" aria-label="Recommended mortar mixes by building category" tabindex="0">
                 <table class="compare-table">
-                    <caption>Table 3: Recommended mortar mixes for earthquake-resistant buildings</caption>
+                    <caption>Table 2: Recommended mortar mixes for earthquake-resistant buildings</caption>
                     <thead>
                         <tr>
                             <th scope="col">Building category</th>
@@ -242,7 +470,7 @@
 
         <div class="page-divider">6. Foundation</div>
 
-        <section>
+        <section id="foundation">
             <h2 class="section-title">6. Foundation</h2>
 
             <div class="note-box">
@@ -259,7 +487,7 @@
 
         <div class="page-divider">7. Proportionality</div>
 
-        <section>
+        <section id="proportionality">
             <h2 class="section-title">7. Proportionality</h2>
 
             <div class="note-box">
@@ -268,7 +496,7 @@
 
             <div class="table-scroll" role="region" aria-label="Proportionality limits for earthquake-resistant buildings" tabindex="0">
                 <table class="compare-table">
-                    <caption>Table 4: Proportionality limits</caption>
+                    <caption>Table 3: Proportionality limits</caption>
                     <thead>
                         <tr>
                             <th scope="col">Parameter</th>
@@ -294,7 +522,7 @@
 
             <div class="table-scroll" role="region" aria-label="Maximum number of floors by building category" tabindex="0">
                 <table class="compare-table">
-                    <caption>Table 5: Maximum number of floors by building category</caption>
+                    <caption>Table 4: Maximum number of floors by building category</caption>
                     <thead>
                         <tr>
                             <th scope="col">Building category</th>
@@ -311,7 +539,7 @@
 
         <div class="page-divider">8. Ductility</div>
 
-        <section>
+        <section id="ductility">
             <h2 class="section-title">8. Ductility</h2>
 
             <div class="note-box">
@@ -353,7 +581,7 @@
 
             <div class="table-scroll" role="region" aria-label="Reinforcement details of horizontal bands" tabindex="0">
                 <table class="compare-table">
-                    <caption>Table 6: Horizontal band thickness and reinforcement</caption>
+                    <caption>Table 5: Horizontal band thickness and reinforcement</caption>
                     <thead>
                         <tr>
                             <th scope="col">Band</th>
@@ -374,7 +602,7 @@
 
         <div class="page-divider">9. Box Effect</div>
 
-        <section>
+        <section id="box-effect">
             <h2 class="section-title">9. Box Effect</h2>
 
             <div class="note-box">
@@ -394,7 +622,7 @@
 
         <div class="page-divider">10. Stiffness</div>
 
-        <section>
+        <section id="stiffness">
             <h2 class="section-title">10. Stiffness</h2>
 
             <div class="note-box">
@@ -411,7 +639,7 @@
 
         <div class="page-divider">11. Redundancy</div>
 
-        <section>
+        <section id="redundancy">
             <h2 class="section-title">11. Redundancy</h2>
 
             <div class="note-box">
@@ -428,7 +656,7 @@
 
         <div class="page-divider">12. Torsion</div>
 
-        <section>
+        <section id="torsion">
             <h2 class="section-title">12. Torsion</h2>
 
             <div class="note-box">

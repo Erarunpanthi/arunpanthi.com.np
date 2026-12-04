@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="PSC hydrology subjective notes on hydrographs: components of a flood hydrograph, base flow and the straight line, fixed base length and variable slope methods of base flow separation, and the unit hydrograph with its assumptions and limitations.">
+    <meta name="description" content="PSC hydrology subjective notes on hydrographs: components of a flood hydrograph, base flow and the straight line, fixed base length and variable slope methods of base flow separation, and the unit hydrograph with its assumptions, limitations and applications.">
     <meta name="keywords" content="Hydrograph, Flood Hydrograph, Rising Limb, Recession Curve, Base Flow, Base Flow Separation, Straight Line Method, Fixed Base Length Method, Variable Slope Method, Unit Hydrograph, DRH, Effective Rainfall, Hydrology, PSC Preparation, Lok Sewa Aayog, Nepal Engineering Service, Subjective Notes">
     <meta name="author" content="Arun Panthi">
     <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Arun Panthi">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hydrology: Hydrographs and Base Flow | PSC Subjective Note 3.1">
-    <meta name="twitter:description" content="Hydrograph components, base flow separation methods and unit hydrograph assumptions for PSC preparation.">
+    <meta name="twitter:description" content="Hydrograph components, base flow separation methods, unit hydrograph assumptions and applications for PSC preparation.">
     <meta name="twitter:image" content="/Photos/logo.png">
     <link rel="canonical" href="https://arunpanthi.com.np/Psc-preparation/Subjective-Note/3.1">
     <link rel="alternate" hreflang="en-NP" href="https://arunpanthi.com.np/Psc-preparation/Subjective-Note/3.1">
@@ -44,7 +44,7 @@
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Hydrology: Hydrographs and Base Flow – Components, Separation and Unit Hydrograph",
-        "description": "Subjective notes for PSC Hydrology covering the components of a flood hydrograph, base flow, the three methods of base flow separation and the unit hydrograph.",
+        "description": "Subjective notes for PSC Hydrology covering the components of a flood hydrograph, base flow, the three methods of base flow separation, and the unit hydrograph with its assumptions, limitations and uses.",
         "author": {
             "@type": "Person",
             "name": "Arun Panthi",
@@ -64,7 +64,7 @@
         },
         "image": "/Photos/logo.png",
         "articleSection": "Water Resource Engineering",
-        "keywords": "Hydrograph, Base Flow Separation, Unit Hydrograph, Effective Rainfall, Hydrology, PSC Preparation"
+        "keywords": "Hydrograph, Base Flow Separation, Unit Hydrograph, Effective Rainfall, Unit Hydrograph Applications, Hydrology, PSC Preparation"
     }
     </script>
     <script type="application/ld+json">
@@ -189,13 +189,14 @@
 
             <p>The unit hydrograph is the basis of unit-hydrograph theory, which allows the direct runoff hydrograph of a storm of any magnitude to be built from the unit response of the same duration by multiplying and superposing the ordinates.</p>
 
-            <h3 class="sub-title">Basic Assumptions</h3>
+            <h3 class="sub-title">Assumptions in Deriving the Unit Hydrograph</h3>
             <ol>
-                <li><strong>Time invariance:</strong> the shape of the unit hydrograph is independent of the time at which the storm occurs.</li>
-                <li><strong>Linear response (proportionality):</strong> if 1 cm of effective rainfall produces a certain DRH, then <em>n</em> cm of effective rainfall in the same duration produces a DRH whose ordinates are <em>n</em> times the unit-hydrograph ordinates.</li>
-                <li><strong>Superposition:</strong> the total DRH of a storm is the sum of the individual DRHs produced by each burst of rain, each shifted in time by the interval between the bursts.</li>
-                <li><strong>Uniform intensity:</strong> the effective rainfall intensity is uniform throughout the specified duration <em>D</em>.</li>
-                <li><strong>Uniform distribution:</strong> the effective rainfall is distributed uniformly over the entire catchment area.</li>
+                <li><strong>Uniform intensity of rainfall:</strong> the effective rainfall falls at a uniform intensity throughout the specified duration <em>D</em>.</li>
+                <li><strong>Uniform distribution over the watershed:</strong> the effective rainfall is spread uniformly over the entire catchment area.</li>
+                <li><strong>Constant base of the DRH:</strong> the base length (time base) of the direct runoff hydrograph for a given duration is always the same, whatever the magnitude of the rainfall.</li>
+                <li><strong>Time invariance:</strong> the direct runoff from a given effective rainfall over the watershed is always the same, and does not vary with time — the shape of the unit hydrograph is independent of when the storm occurs.</li>
+                <li><strong>Linear response (proportionality):</strong> the relationship between the direct runoff and the effective rainfall is linear. If <em>x</em> cm of effective rainfall produces <em>y</em> m<sup>3</sup> of direct runoff, then 3<em>x</em> cm of effective rainfall will produce 3<em>y</em> m<sup>3</sup> of direct runoff.</li>
+                <li><strong>Superposition:</strong> the DRHs of successive bursts of rain can be added together, each shifted in time by the interval between the bursts.</li>
             </ol>
 
             <h3 class="sub-title">Limitations</h3>
@@ -204,6 +205,15 @@
                 <li>The theory fails when the rainfall is highly concentrated over one part of the basin, because the assumption of uniform distribution is violated.</li>
                 <li>It cannot be applied to runoff caused by snowmelt.</li>
                 <li>In reality, hydrologic systems are somewhat non-linear; larger floods may travel faster than the unit-hydrograph theory predicts.</li>
+            </ul>
+
+            <h3 class="sub-title">Use and Applications of the Unit Hydrograph</h3>
+            <p>The unit hydrograph is used in many hydrological problems, such as:</p>
+            <ul>
+                <li><strong>Development of flood hydrographs</strong> corresponding to design storms, which are required for the design of hydraulic structures such as dams, spillways, bridges, culverts and flood embankments.</li>
+                <li><strong>Watershed simulation models,</strong> where the unit hydrograph supplies the rainfall-runoff transformation of the catchment.</li>
+                <li><strong>Flood forecasting and flood warning systems,</strong> in which the rainfall measured over the catchment is converted into the expected flood hydrograph at the site.</li>
+                <li><strong>Extension of flood flow records</strong> on the basis of rainfall records, so that a short gauged record can be lengthened for design purposes.</li>
             </ul>
         </section>
 
@@ -219,7 +229,8 @@
                     <li>Base flow is the groundwater contribution; it is separated by the straight line, fixed base length or variable slope method.</li>
                     <li>The time from the peak to point B is <em>N</em> = 0.83 × A<sup>0.2</sup> days, with A in km<sup>2</sup>.</li>
                     <li>A unit hydrograph is the DRH of 1 cm of effective rainfall in <em>D</em> hours, distributed uniformly over the catchment.</li>
-                    <li>The five assumptions are time invariance, proportionality, superposition, uniform intensity and uniform distribution.</li>
+                    <li>The six assumptions are uniform intensity, uniform distribution, a constant base of the DRH, time invariance, linear response and superposition.</li>
+                    <li>Uses: design flood hydrographs for hydraulic structures, watershed simulation, flood forecasting and warning, and extending flood flow records from rainfall records.</li>
                 </ul>
             </div>
 
@@ -228,7 +239,7 @@
                 <ul>
                     <li>For a 5-mark question, define the hydrograph and list the components with a small sketch — the sketch carries marks.</li>
                     <li>For base-flow separation, name all three methods, then explain one in detail rather than describing all three superficially.</li>
-                    <li>Assumptions of the unit hydrograph are a standard 5-mark question; write them as a numbered list of five.</li>
+                    <li>Assumptions of the unit hydrograph are a standard 5-mark question; write them as a numbered list of six, starting with uniform intensity and uniform distribution.</li>
                 </ul>
             </div>
         </section>
@@ -257,7 +268,16 @@
             </ol>
 
             <h3 class="sub-title">State the Assumptions of the Unit Hydrograph (5)</h3>
-            <p>The unit hydrograph theory rests on five assumptions: (i) the shape of the hydrograph is independent of the time of the storm; (ii) the response is linear, so <em>n</em> cm of effective rainfall gives <em>n</em> times the ordinates; (iii) the DRHs of successive bursts can be superposed with a time shift; (iv) the effective rainfall intensity is uniform throughout the duration <em>D</em>; and (v) the effective rainfall is uniformly distributed over the whole catchment.</p>
+            <p>The unit hydrograph theory rests on the following assumptions: (i) the effective rainfall has a uniform intensity throughout the duration <em>D</em>; (ii) the effective rainfall is uniformly distributed over the whole catchment; (iii) the base length of the direct runoff hydrograph is constant for a given duration, whatever the rainfall magnitude; (iv) the direct runoff for a given effective rainfall does not vary with time, so the shape of the hydrograph is independent of the time of the storm; (v) the relationship between direct runoff and effective rainfall is linear, so 3<em>x</em> cm of effective rainfall produces 3<em>y</em> m<sup>3</sup> of runoff when <em>x</em> cm produces <em>y</em> m<sup>3</sup>; and (vi) the DRHs of successive bursts can be superposed with a time shift.</p>
+
+            <h3 class="sub-title">Explain the Uses and Applications of the Unit Hydrograph (5)</h3>
+            <p>The unit hydrograph is used in many hydrological problems:</p>
+            <ol>
+                <li><strong>Design flood hydrographs:</strong> the flood hydrograph corresponding to a design storm is developed from the unit hydrograph and is required for the design of hydraulic structures — dams, spillways, bridges, culverts and flood embankments.</li>
+                <li><strong>Watershed simulation models:</strong> the unit hydrograph provides the rainfall-runoff transformation used inside the model of the catchment.</li>
+                <li><strong>Flood forecasting and flood warning:</strong> the rainfall observed over the catchment is converted into the expected flood hydrograph, which gives the warning lead time.</li>
+                <li><strong>Extension of flood flow records:</strong> a short gauged flow record is extended on the basis of the longer rainfall record, so that a design flood can be estimated.</li>
+            </ol>
 
             <h3 class="sub-title">What Are the Limitations of the Unit Hydrograph? (5)</h3>
             <p>The unit hydrograph should not be used for catchments larger than about 5,000 km<sup>2</sup> or smaller than about 2 km<sup>2</sup>, because the assumptions of uniform distribution and uniform intensity break down. It fails when the storm is concentrated over one part of the basin, it cannot be applied to snowmelt runoff, and it ignores the non-linearity of real catchments, in which large floods may travel faster than the theory predicts.</p>

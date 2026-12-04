@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="PSC irrigation engineering subjective notes on diversion headworks and crop water requirements: weir and barrage, their differences and components, crest levels, afflux, silt control, canal head regulator, divide wall, fish ladder, crop period, base period and delta.">
+    <meta name="description" content="PSC irrigation engineering subjective notes on diversion headworks and crop water requirements: weir and barrage, their differences and components, crest levels, afflux, silt control, canal head regulator, divide wall, fish ladder, crop period, base period, delta, duty and the derivation of D = 8.64 B / delta.">
     <meta name="keywords" content="Weir, Barrage, Difference between Weir and Barrage, Diversion Headwork, Afflux, Crest Level, Silt Control, Canal Head Regulator, Divide Wall, Fish Ladder, Scouring Sluices, Weir versus Barrage, Irrigation Engineering, PSC Preparation, Lok Sewa Aayog, Nepal Engineering Service, Subjective Notes">
     <meta name="author" content="Arun Panthi">
     <meta name="robots" content="index, follow">
     <meta property="og:title" content="Irrigation: Weir and Barrage | PSC Subjective Note 3.3">
-    <meta property="og:description" content="Irrigation notes on diversion headworks comparing weir and barrage, with components and exam answers.">
+    <meta property="og:description" content="Irrigation notes on diversion headworks, crop period, base period, delta and duty, with the derivation of D = 8.64 B / delta and exam answers.">
     <meta property="og:url" content="https://arunpanthi.com.np/Psc-preparation/Subjective-Note/3.3">
     <meta property="og:type" content="article">
     <meta property="og:image" content="/Photos/logo.png">
@@ -40,7 +40,7 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Irrigation: Weir and Barrage – Difference and Diversion Headworks",
+        "headline": "Irrigation: Weir, Barrage, Delta and Duty – Difference and Diversion Headworks",
         "description": "Subjective notes for PSC Irrigation Engineering covering weir and barrage, the difference between them, crest level, afflux, silt control and the components of diversion headworks.",
         "author": {
             "@type": "Person",
@@ -209,7 +209,7 @@
         <div class="page-divider">Water Requirements of Crops</div>
 
         <section>
-            <h2 class="section-title">Crop Period, Base Period and Delta</h2>
+            <h2 class="section-title">Crop Period, Base Period, Delta and Duty</h2>
 
             <h3 class="sub-title">Crop Period</h3>
             <p>Crop period is the total time period from the instant of <strong>sowing</strong> of the crop to the instant of <strong>harvesting</strong> of the crop.</p>
@@ -218,16 +218,55 @@
             <p>Base period is the total time period from the <strong>first watering</strong> done for the preparation of the land to the <strong>last watering</strong> done before its harvesting. Although the crop period is greater than the base period, for practical purposes they are taken as one, and both are generally expressed in <strong>days</strong>.</p>
 
             <h3 class="sub-title">Delta</h3>
-            <p>Delta is the total depth of water (generally in <strong>cm</strong>) required by a crop during the entire period the crop is in the field. It is denoted by the symbol <em>D</em>.</p>
+            <p>Delta is the total depth of water (generally in <strong>cm</strong>) required by a crop during the entire period the crop is in the field. It is denoted by the symbol <em>&Delta;</em>.</p>
             <p>It can also be defined as the depth of water which would stand on the irrigated area if the total quantity of water required by the crop during its base period <em>B</em> were to stand above the surface without percolation or evaporation.</p>
 
+            <h3 class="sub-title">Duty</h3>
+            <p>The <strong>duty</strong> of water is the relationship between the volume of water and the area of crop it can mature. It is defined as the <strong>area of land irrigated in hectares for the full growth of a given crop by a supply of 1 cumec of water running continuously throughout the entire base period <em>B</em></strong> of the crop. It is generally represented by <em>D</em> and expressed in hectares per cumec (ha/cumec).</p>
+
+            <h3 class="sub-title">Derivation of the Relation between Duty, Delta and Base Period</h3>
+            <p>Let a crop have a base period of <em>B</em> days, and let one cumec of water be supplied to it continuously for those <em>B</em> days so as to provide a delta of &Delta; metres of water depth.</p>
+
+            <p><strong>Step 1 — Volume of water supplied.</strong> The volume supplied by a unit discharge during the base period is</p>
+            <p class="formula">V = Q &times; t</p>
+            <p>Putting <em>Q</em> = 1 m<sup>3</sup>/s and <em>t</em> = <em>B</em> days = 24 &times; 60 &times; 60 &times; <em>B</em> seconds,</p>
+            <p class="formula">V = 1 &times; (24 &times; 60 &times; 60 <em>B</em>) = 86 400 <em>B</em> m<sup>3</sup></p>
+            <p>Writing 86 400 as 8.64 &times; 10<sup>4</sup>,</p>
+            <p class="formula">V = 8.64 &times; 10<sup>4</sup> <em>B</em> m<sup>3</sup>&hellip;&hellip;&hellip;(1)</p>
+
+            <p><strong>Step 2 — Volume of water applied to the field.</strong> The same volume can be expressed as the irrigated area multiplied by the depth of water applied:</p>
+            <p class="formula">V = (area in ha &times; 10<sup>4</sup>) &times; &Delta; = <em>D</em> &Delta; &times; 10<sup>4</sup> m<sup>3</sup>&hellip;&hellip;&hellip;(2)</p>
+            <p>where 1 hectare = 10<sup>4</sup> m<sup>2</sup>, <em>D</em> is the duty in ha/cumec and &Delta; is the delta in metres.</p>
+
+            <p><strong>Step 3 — Equating (1) and (2).</strong></p>
+            <p class="formula">8.64 &times; 10<sup>4</sup> <em>B</em> = <em>D</em> &Delta; &times; 10<sup>4</sup></p>
+            <p>The factor 10<sup>4</sup> cancels from both sides, leaving</p>
+            <p class="formula">8.64 <em>B</em> = <em>D</em> &Delta;</p>
+            <p>Hence the three quantities are related by</p>
+            <p class="formula"><em>D</em> = 8.64 <em>B</em> / &Delta; &nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp; &Delta; = 8.64 <em>B</em> / <em>D</em> &nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp; <em>B</em> = <em>D</em> &Delta; / 8.64</p>
+            <p>with <em>D</em> in ha/cumec, <em>B</em> in days and &Delta; in metres.</p>
+
             <div class="note-box">
-                <h3>Relation between Delta, Duty and Base Period</h3>
-                <p>The three terms are connected by the relation</p>
-                <p class="formula">Δ = 8.64 B / D</p>
-                <p>where Δ is the delta in m, B is the base period in days and D is the duty in hectares per cumec. Written the other way, the duty of the crop is</p>
-                <p class="formula">D = 8.64 B / Δ</p>
-                <p><strong>Example:</strong> for a base period of 120 days and a duty of 864 ha/cumec, Δ = 8.64 × 120 / 864 = <strong>1.20 m</strong>.</p>
+                <h3>Proportionality: How the Three Quantities Behave</h3>
+                <table class="compare-table">
+                    <caption>Table: Variation of duty, delta and base period</caption>
+                    <thead>
+                        <tr><th scope="col">If this increases</th><th scope="col">Then</th><th scope="col">Reason</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Base period <em>B</em></td><td>Duty <em>D</em> increases (for the same &Delta;)</td><td><em>D</em> &prop; <em>B</em> at constant &Delta;</td></tr>
+                        <tr><td>Delta &Delta;</td><td>Duty <em>D</em> decreases</td><td><em>D</em> &prop; 1/&Delta; at constant <em>B</em></td></tr>
+                        <tr><td>Delta &Delta;</td><td>Base period <em>B</em> increases (for the same <em>D</em>)</td><td><em>B</em> &prop; &Delta; at constant <em>D</em></td></tr>
+                    </tbody>
+                </table>
+                <p><strong>In words:</strong> the duty is <em>directly proportional</em> to the base period and <em>inversely proportional</em> to the delta. A crop that occupies the field longer, or needs a smaller depth of water, gives a higher duty; a crop needing a larger delta gives a lower duty.</p>
+            </div>
+
+            <div class="note-box">
+                <h3>Worked Example</h3>
+                <p>A crop has a base period of 120 days and a delta of 1.20 m. Its duty is</p>
+                <p class="formula"><em>D</em> = 8.64 <em>B</em> / &Delta; = (8.64 &times; 120) / 1.20 = <strong>864 ha/cumec</strong></p>
+                <p>Conversely, a duty of 864 ha/cumec with a base period of 120 days gives &Delta; = (8.64 &times; 120) / 864 = <strong>1.20 m</strong>.</p>
             </div>
         </section>
 
@@ -244,7 +283,9 @@
                     <li>Diversion headworks include the weir/barrage, divide wall, canal head regulator, silt excluder, scouring sluices, fish ladder and river training works.</li>
                     <li>Afflux is the rise of water level on the upstream side due to the construction of the headwork; a high afflux is responsible for more silting upstream.</li>
                     <li>Crop period = sowing to harvesting; base period = first watering for land preparation to the last watering before harvesting; both are expressed in days.</li>
-                    <li>Delta (Δ) is the total depth of water required by a crop over its base period, usually in cm. Δ = 8.64 B / D, with B in days and D in ha/cumec.</li>
+                    <li>Delta (Δ) is the total depth of water required by a crop over its base period, usually in cm.</li>
+                    <li>Duty (D) is the area in hectares matured by 1 cumec of water running continuously through the base period, in ha/cumec.</li>
+                    <li>The three are linked by 8.64 B = D Δ, i.e. D = 8.64 B / Δ and Δ = 8.64 B / D, with B in days, D in ha/cumec and Δ in m. Duty ∝ base period and duty ∝ 1/delta.</li>
                 </ul>
             </div>
 
@@ -280,6 +321,14 @@
                     </tbody>
                 </table>
             </div>
+
+            <h3 class="sub-title">Define Duty and Derive D = 8.64 B / Δ (5)</h3>
+            <p><strong>Duty</strong> is the area of land, in hectares, that can be irrigated for the full growth of a given crop by a continuous supply of 1 cumec of water throughout the base period <em>B</em> of the crop; it is expressed in ha/cumec and denoted by <em>D</em>.</p>
+            <p><strong>Derivation.</strong> One cumec supplied for <em>B</em> days delivers</p>
+            <p class="formula">V = 1 &times; 24 &times; 60 &times; 60 &times; <em>B</em> = 8.64 &times; 10<sup>4</sup> <em>B</em> m<sup>3</sup>&hellip;&hellip;(1)</p>
+            <p>The same water spread over <em>D</em> hectares to a depth &Delta; metres gives</p>
+            <p class="formula">V = <em>D</em> &Delta; &times; 10<sup>4</sup> m<sup>3</sup>&hellip;&hellip;(2)</p>
+            <p>Equating (1) and (2), 8.64 &times; 10<sup>4</sup> <em>B</em> = <em>D</em> &Delta; &times; 10<sup>4</sup>, so 8.64 <em>B</em> = <em>D</em> &Delta; and hence <em>D</em> = 8.64 <em>B</em> / &Delta;, with <em>B</em> in days, <em>D</em> in ha/cumec and &Delta; in metres.</p>
 
             <h3 class="sub-title">Define Crop Period, Base Period and Delta (5)</h3>
             <p><strong>Crop period:</strong> the total time from the sowing of the crop to its harvesting.<br>

@@ -28,6 +28,15 @@
         .note-figure img { width: 100%; max-width: 700px; height: auto; margin: 0 auto; }
         .note-figure figcaption { margin-top: 8px; font-size: 14px; font-weight: 700; }
         .formula { padding: 12px; margin: 12px 0; background: #f6fdf6; border-left: 3px solid #388e3c; overflow-x: auto; }
+        .road-class-table table { width: 100%; border-collapse: collapse; }
+        .road-class-table th, .road-class-table td { padding: 9px 11px; text-align: center; border: 1px solid #fff; }
+        .road-class-table--blue thead th, .road-class-table--blue tbody th { color: #fff; background: #4777c1; }
+        .road-class-table--blue tbody td { background: #e8edf7; }
+        .road-class-table--green thead th, .road-class-table--green tbody th { color: #fff; background: #70ad48; }
+        .road-class-table--green tbody td { background: #edf4e9; }
+        .brand-watermark { position: relative; isolation: isolate; overflow: hidden; }
+        .brand-watermark::before { content: ""; position: absolute; z-index: 0; inset: 0; background: url('/Photos/watermark.png') center / 190px auto no-repeat; opacity: .08; pointer-events: none; }
+        .brand-watermark > * { position: relative; z-index: 1; }
     </style>
     <link rel="stylesheet" href="/css/topic-navigation.css?v=20261110">
 </head>
@@ -65,6 +74,21 @@
 
             <h4 class="topic-title">4. Urban Roads</h4>
             <p>Urban Roads are the roads serving within urban municipalities.</p>
+            <h5 class="sub-topic">Urban Road Planning</h5>
+            <p>Important factors to consider when planning roads in urban areas include:</p>
+            <ul>
+                <li>High density of traffic and the other functions served by the road.</li>
+                <li>Integration of traffic into residential space.</li>
+                <li>Serving the needs of a wide range of road users travelling by different modes.</li>
+            </ul>
+            <h5 class="sub-topic">Classification of Urban Roads (NURS-2076)</h5>
+            <p>For geometric design, urban roads are classified into four categories according to their function and traffic level:</p>
+            <ol type="a">
+                <li>Arterial roads (<em>Path</em>)</li>
+                <li>Sub-arterial roads (<em>Sadak</em>)</li>
+                <li>Collector roads (<em>Marg</em>)</li>
+                <li>Local roads (<em>Upa-Marg</em>)</li>
+            </ol>
 
             <div class="note-box">
                 <p>Under the organizational arrangements described in NRS-2070, the overall management of National Highways and Feeder Roads comes within the responsibility of the Department of Roads (DOR). These roads are collectively called <strong>Strategic Roads Network (SRN)</strong> roads.</p>
@@ -85,6 +109,20 @@
 
             <h4 class="topic-title">Class IV</h4>
             <p>Class IV roads are those with an ADT of less than 2,000 PCU in a 20-year perspective period.</p>
+        </section>
+
+        <section>
+            <h2 class="section-title">Asian Highway Network</h2>
+            <div class="note-box brand-watermark">
+                <p><strong>The Asian Highway Network (AH)</strong>, also known as the Great Asian Highway, is a cooperative project among countries in Asia and Europe and the United Nations Economic and Social Commission for Asia and the Pacific (ESCAP), intended to improve highway systems across Asia.</p>
+                <ul>
+                    <li>It is one of the three pillars of the Asian Land Transport Infrastructure Development (ALTID) project, endorsed by the ESCAP Commission at its 48th session in 1992.</li>
+                    <li>The three ALTID pillars are the Asian Highway, Trans-Asian Railway (TAR), and facilitation of land transport projects.</li>
+                    <li>The network provides a regional transport cooperation platform to improve the efficiency and development of road infrastructure in Asia.</li>
+                    <li>It supports an integrated, intermodal transport and logistics system, with international highways, railways and dry ports as important components.</li>
+                    <li>The Asian Highway Network comprises more than 145,000 km of roads passing through 32 countries.</li>
+                </ul>
+            </div>
         </section>
 
         <section>
@@ -239,7 +277,7 @@
         <section>
             <h2 class="section-title">Design Speed</h2>
             <p>The overall geometric design of a road is a function of design speed. Design speed is decided based on the importance of the road (road class) and the type of terrain. The design speeds to be adopted for various classes of roads are given below.</p>
-            <div class="table-scroll" role="region" aria-label="Design speeds by road class and terrain" tabindex="0">
+            <div class="table-scroll road-class-table road-class-table--blue" role="region" aria-label="Design speeds by road class and terrain" tabindex="0">
                 <table>
                     <caption>Table 3: Design speeds by road class and terrain (km/h)</caption>
                     <thead><tr><th scope="col">Road class</th><th scope="col">Plain</th><th scope="col">Rolling</th><th scope="col">Mountainous</th><th scope="col">Steep</th></tr></thead>
@@ -252,6 +290,19 @@
                 </table>
             </div>
             <p>Design speed should be the guiding criterion for geometric design of the road. In very difficult terrain and unavoidable circumstances, design speed can be reduced to 75% of the values given in Table 3.</p>
+
+            <h3 class="sub-title">Road Class Selection by Terrain</h3>
+            <p>The following road classes are generally selected for National Highways and Feeder Roads according to terrain:</p>
+            <div class="table-scroll road-class-table road-class-table--green" role="region" aria-label="Road class selection by road category and terrain" tabindex="0">
+                <table>
+                    <caption>Road class selection by terrain</caption>
+                    <thead><tr><th scope="col">Road category</th><th scope="col">Plain and rolling terrain</th><th scope="col">Mountainous and steep terrain</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">National Highway</th><td>I, II</td><td>II, III</td></tr>
+                        <tr><th scope="row">Feeder Road</th><td>II, III</td><td>III, IV</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section>

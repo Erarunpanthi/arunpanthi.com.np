@@ -81,6 +81,7 @@
         <p style="color:#666;" id="results-set-name"></p>
         <div class="score-circle"><span class="score-num" id="results-score">0</span><span class="score-denom" id="results-denom">/ 0</span></div>
         <div class="percentage" id="results-percentage">0%</div>
+        <p id="results-unscored-note" style="display:none;margin:8px auto;color:#6b5b18;font-size:.9rem;max-width:700px"></p>
         <p style="margin-top:8px;color:#888;font-size:.9rem" id="results-time-taken"></p>
         <button class="btn-nav" id="btn-reset-test" type="button" style="display:none;margin:14px auto 0">↻ Try this practice test again</button>
       </div>
@@ -92,6 +93,8 @@
   <script src="/NEC-license-preparation/Test/subject-tests.js"></script>
   <script src="/NEC-license-preparation/Test/subject-tests-extra.js"></script>
   <script src="/NEC-license-preparation/Test/subject-tests-migrated.js"></script>
+  <script src="/NEC-license-preparation/Test/subject-tests-estimating.js"></script>
+  <script src="/NEC-license-preparation/Test/subject-tests-pdf-complete.js"></script>
   <script>
     (function () {
       var key = new URLSearchParams(window.location.search).get('subject');
@@ -103,9 +106,9 @@
       document.title = subject.name + ' Practice Test | NEC Civil Engineering';
       document.getElementById('chapter-label').textContent = subject.chapter;
       startTest({
-        id: 'nec-subject-v4-' + key,
+        id: 'nec-subject-v7-' + key,
         name: subject.name + ' · NEC Chapter Practice',
-        details: subject.details + ' Focus areas: ' + subject.topics.join(', ') + '.',
+        details: subject.details + ' Focus areas: ' + subject.topics.join(', ') + '. This chapter test also contains MCQs from all supplied PDF topic sections (parts 1–8), grouped into the closest existing chapter test. Some source items are unscored when the PDF answer marking is unclear.',
         questions: subject.questions
       });
       var note = document.getElementById('hero-note');

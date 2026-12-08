@@ -167,6 +167,7 @@
             deadline: null,
             SET_ID: null,
             TOTAL_QUESTIONS: 0,
+            SCORED_QUESTIONS: 0,
             TOTAL_TIME_SECONDS: 0,
             STORAGE_KEY_STATUS: '',
             STORAGE_KEY_ANSWERS: '',
@@ -186,7 +187,7 @@
             'btn-prev', 'btn-next', 'btn-submit-test',
             'sidebar-total', 'sidebar-answered-num', 'q-grid',
             'results-set-name', 'results-score', 'results-denom',
-            'results-percentage', 'results-time-taken', 'results-detail',
+            'results-percentage', 'results-time-taken', 'results-unscored-note', 'results-detail',
             'warning-modal', 'modal-unanswered-count', 'btn-modal-cancel', 'btn-modal-submit',
             
             'btn-reset-test'
@@ -194,6 +195,9 @@
         ids.forEach(function(id) { state.$[id] = getElement(id); });
 
         state.TOTAL_QUESTIONS = questionSet.questions.length;
+        state.SCORED_QUESTIONS = questionSet.questions.filter(function (q) {
+            return Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length;
+        }).length;
         state.TOTAL_TIME_SECONDS = Math.floor(state.TOTAL_QUESTIONS * 0.8 * 60);
         state.SET_ID = generateSetId(questionSet);
         state.STORAGE_KEY_STATUS = 'mcq_' + state.SET_ID + '_status';
@@ -308,11 +312,19 @@
         var ans = LSget(state.STORAGE_KEY_ANSWERS);
         if (ans) { try { state.userAnswers = JSON.parse(ans); } catch (_) { state.userAnswers = {}; } }
 
-        var percent = state.TOTAL_QUESTIONS > 0 ? Math.round((marks / state.TOTAL_QUESTIONS) * 100) : 0;
+        var scoredQuestions = state.SCORED_QUESTIONS;
+        var unscoredQuestions = state.TOTAL_QUESTIONS - scoredQuestions;
+        var percent = scoredQuestions > 0 ? Math.round((marks / scoredQuestions) * 100) : 0;
         if ($['results-set-name']) $['results-set-name'].textContent = state.questionSet.name;
         if ($['results-score']) $['results-score'].textContent = marks;
-        if ($['results-denom']) $['results-denom'].textContent = '/ ' + state.TOTAL_QUESTIONS;
+        if ($['results-denom']) $['results-denom'].textContent = '/ ' + scoredQuestions;
         if ($['results-percentage']) $['results-percentage'].textContent = percent + '%';
+        if ($['results-unscored-note']) {
+            $['results-unscored-note'].style.display = unscoredQuestions ? 'block' : 'none';
+            $['results-unscored-note'].textContent = unscoredQuestions
+                ? unscoredQuestions + ' question(s) were excluded from scoring because the source PDF answer marking or question/options were incomplete or ambiguous.'
+                : '';
+        }
         if ($['results-time-taken']) {
             $['results-time-taken'].textContent = '⏱️ Time taken: ' + formatTimeLong(timeTaken) + (auto ? ' (Auto-submitted)' : '');
         }
@@ -329,15 +341,18 @@
             state.questionSet.questions.forEach(function(q, idx) {
                 var userAns = state.userAnswers[idx];
                 var correctAns = q.correct;
-                var isCorrect = (userAns === correctAns);
+                var hasAnswerKey = Number.isInteger(correctAns) && correctAns >= 0 && correctAns < q.options.length;
+                var isCorrect = hasAnswerKey && userAns === correctAns;
                 var wasAnswered = (userAns !== undefined && userAns !== null);
 
                 var card = document.createElement('div');
                 card.className = 'result-card';
-                if (wasAnswered) card.classList.add(isCorrect ? 'correct' : 'incorrect');
+                if (wasAnswered && hasAnswerKey) card.classList.add(isCorrect ? 'correct' : 'incorrect');
 
                 var badge = '';
-                if (!wasAnswered) {
+                if (!hasAnswerKey) {
+                    badge = '<span class="r-badge" style="background:#eceff1;color:#455a64;">⚪ NOT SCORED</span>';
+                } else if (!wasAnswered) {
                     badge = '<span class="r-badge" style="background:#fff3e0;color:#E65100;">⚠️ NOT ANSWERED</span>';
                 } else if (isCorrect) {
                     badge = '<span class="r-badge correct-badge">✅ CORRECT</span>';
@@ -350,15 +365,15 @@
                 var optsHTML = '';
                 q.options.forEach(function(opt, optIdx) {
                     var liClass = '';
-                    if (optIdx === correctAns && optIdx === userAns) liClass = 'both-correct';
-                    else if (optIdx === correctAns) liClass = 'correct-answer';
-                    else if (optIdx === userAns && !isCorrect) liClass = 'user-answer';
+                    if (hasAnswerKey && optIdx === correctAns && optIdx === userAns) liClass = 'both-correct';
+                    else if (hasAnswerKey && optIdx === correctAns) liClass = 'correct-answer';
+                    else if (hasAnswerKey && optIdx === userAns && !isCorrect) liClass = 'user-answer';
 
                     var label = letters[optIdx] || (optIdx + 1);
                     var prefix = '';
-                    if (optIdx === correctAns && optIdx === userAns) prefix = '✅ ';
-                    else if (optIdx === correctAns) prefix = '✅ ';
-                    else if (optIdx === userAns && !isCorrect) prefix = '❌ ';
+                    if (hasAnswerKey && optIdx === correctAns && optIdx === userAns) prefix = '✅ ';
+                    else if (hasAnswerKey && optIdx === correctAns) prefix = '✅ ';
+                    else if (hasAnswerKey && optIdx === userAns && !isCorrect) prefix = '❌ ';
 
                     var optRendered = renderTextWithImages(opt, 'option-image');
                     optsHTML += '<li class="' + liClass + '"><strong>' + label + '.</strong> ' + prefix + optRendered + '</li>';
@@ -679,7 +694,8 @@
     function calcMarks(state) {
         var correct = 0;
         for (var i = 0; i < state.TOTAL_QUESTIONS; i++) {
-            if (state.userAnswers[i] === state.questionSet.questions[i].correct) correct++;
+            var question = state.questionSet.questions[i];
+            if (Number.isInteger(question.correct) && state.userAnswers[i] === question.correct) correct++;
         }
         return correct;
     }

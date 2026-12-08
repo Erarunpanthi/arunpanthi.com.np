@@ -112,7 +112,7 @@
       startTest({
         id: 'nec-subject-v8-' + key,
         name: subject.name,
-        details: subject.details + (legacy ? ' Legacy syllabus chapter practice set.' : ' Questions are grouped by PDF subject. Unclear or incomplete source items are shown but excluded from scoring.'),
+        details: subject.details + (legacy ? ' Legacy chapter practice.' : ' Unclear source items are not scored.'),
         questions: subject.questions
       });
       var note = document.getElementById('hero-note');

@@ -1,18 +1,6 @@
 /* Lightweight subject/test index; counts reflect the complete subject-wise bank. */
 window.NEC_SUBJECT_TEST_LIST = [
   {
-    "slug": "airport-engineering",
-    "name": "Airport Engineering",
-    "total": 41,
-    "tests": [
-      {
-        "key": "airport-engineering",
-        "name": "Airport Engineering",
-        "count": 41
-      }
-    ]
-  },
-  {
     "slug": "applied-mechanics",
     "name": "Applied Mechanics & Graphic Statics",
     "total": 112,
@@ -88,35 +76,6 @@ window.NEC_SUBJECT_TEST_LIST = [
     ]
   },
   {
-    "slug": "design-steel",
-    "name": "Design of Steel Structures",
-    "total": 115,
-    "tests": [
-      {
-        "key": "design-steel-part-1",
-        "name": "Design of Steel Structures — Test 1",
-        "count": 58
-      },
-      {
-        "key": "design-steel-part-2",
-        "name": "Design of Steel Structures — Test 2",
-        "count": 57
-      }
-    ]
-  },
-  {
-    "slug": "dock-harbor",
-    "name": "Dock & Harbor Engineering",
-    "total": 35,
-    "tests": [
-      {
-        "key": "dock-harbor",
-        "name": "Dock & Harbor Engineering",
-        "count": 35
-      }
-    ]
-  },
-  {
     "slug": "engineering-economy",
     "name": "Engineering Economy",
     "total": 202,
@@ -130,23 +89,6 @@ window.NEC_SUBJECT_TEST_LIST = [
         "key": "engineering-economy-part-2",
         "name": "Engineering Economy — Test 2",
         "count": 101
-      }
-    ]
-  },
-  {
-    "slug": "environmental-engineering",
-    "name": "Environmental Engineering",
-    "total": 148,
-    "tests": [
-      {
-        "key": "environmental-engineering-part-1",
-        "name": "Environmental Engineering — Test 1",
-        "count": 74
-      },
-      {
-        "key": "environmental-engineering-part-2",
-        "name": "Environmental Engineering — Test 2",
-        "count": 74
       }
     ]
   },
@@ -180,60 +122,19 @@ window.NEC_SUBJECT_TEST_LIST = [
     ]
   },
   {
-    "slug": "highway-engineering",
-    "name": "Highway Engineering",
-    "total": 141,
-    "tests": [
-      {
-        "key": "highway-engineering-part-1",
-        "name": "Highway Engineering — Test 1",
-        "count": 71
-      },
-      {
-        "key": "highway-engineering-part-2",
-        "name": "Highway Engineering — Test 2",
-        "count": 70
-      }
-    ]
-  },
-  {
-    "slug": "hydropower-engineering",
-    "name": "Hydropower Engineering",
-    "total": 11,
-    "tests": [
-      {
-        "key": "hydropower-engineering",
-        "name": "Hydropower Engineering",
-        "count": 11
-      }
-    ]
-  },
-  {
     "slug": "irrigation-water-resources",
-    "name": "Irrigation, Water Resources & Hydrology",
-    "total": 143,
+    "name": "Irrigation, Water Resources & Hydropower",
+    "total": 189,
     "tests": [
       {
         "key": "irrigation-water-resources-part-1",
-        "name": "Irrigation, Water Resources & Hydrology — Test 1",
-        "count": 72
+        "name": "Irrigation, Water Resources & Hydropower — Test 1",
+        "count": 95
       },
       {
         "key": "irrigation-water-resources-part-2",
-        "name": "Irrigation, Water Resources & Hydrology — Test 2",
-        "count": 71
-      }
-    ]
-  },
-  {
-    "slug": "railway-engineering",
-    "name": "Railway Engineering",
-    "total": 79,
-    "tests": [
-      {
-        "key": "railway-engineering",
-        "name": "Railway Engineering",
-        "count": 79
+        "name": "Irrigation, Water Resources & Hydropower — Test 2",
+        "count": 94
       }
     ]
   },
@@ -251,18 +152,6 @@ window.NEC_SUBJECT_TEST_LIST = [
         "key": "rcc-structures-part-2",
         "name": "RCC Structures Design — Test 2",
         "count": 113
-      }
-    ]
-  },
-  {
-    "slug": "remote-sensing",
-    "name": "Remote Sensing & GIS",
-    "total": 66,
-    "tests": [
-      {
-        "key": "remote-sensing",
-        "name": "Remote Sensing & GIS",
-        "count": 66
       }
     ]
   },
@@ -313,26 +202,70 @@ window.NEC_SUBJECT_TEST_LIST = [
     ]
   },
   {
-    "slug": "structural-design-specifications",
-    "name": "Structural Design Specifications",
-    "total": 10,
+    "slug": "structural-design",
+    "name": "Structural Design & Specifications",
+    "total": 125,
     "tests": [
       {
-        "key": "structural-design-specifications",
-        "name": "Structural Design Specifications",
-        "count": 10
+        "key": "structural-design-part-1",
+        "name": "Structural Design & Specifications — Test 1",
+        "count": 63
+      },
+      {
+        "key": "structural-design-part-2",
+        "name": "Structural Design & Specifications — Test 2",
+        "count": 62
       }
     ]
   },
   {
     "slug": "surveying-general-civil",
     "name": "Surveying & General Civil Engineering",
-    "total": 50,
+    "total": 116,
     "tests": [
       {
-        "key": "surveying-general-civil",
-        "name": "Surveying & General Civil Engineering",
-        "count": 50
+        "key": "surveying-general-civil-part-1",
+        "name": "Surveying & General Civil Engineering — Test 1",
+        "count": 58
+      },
+      {
+        "key": "surveying-general-civil-part-2",
+        "name": "Surveying & General Civil Engineering — Test 2",
+        "count": 58
+      }
+    ]
+  },
+  {
+    "slug": "transportation-engineering",
+    "name": "Transportation Engineering",
+    "total": 261,
+    "tests": [
+      {
+        "key": "transportation-engineering-part-1",
+        "name": "Transportation Engineering — Test 1",
+        "count": 131
+      },
+      {
+        "key": "transportation-engineering-part-2",
+        "name": "Transportation Engineering — Test 2",
+        "count": 130
+      }
+    ]
+  },
+  {
+    "slug": "environmental-engineering",
+    "name": "Water Supply, Sanitation & EIA",
+    "total": 148,
+    "tests": [
+      {
+        "key": "environmental-engineering-part-1",
+        "name": "Water Supply, Sanitation & EIA — Test 1",
+        "count": 74
+      },
+      {
+        "key": "environmental-engineering-part-2",
+        "name": "Water Supply, Sanitation & EIA — Test 2",
+        "count": 74
       }
     ]
   }

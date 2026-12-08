@@ -11,15 +11,12 @@
   <link rel="stylesheet" href="/css/Mock_Test.css">
   <link rel="stylesheet" href="/assets/fontawesome/css/all.min.css?v=20260924">
   <style>
-    .subject-test-back { display:inline-flex; align-items:center; gap:8px; margin:16px 20px; color:#1b5e20; font:700 .95rem/1.4 "Segoe UI",system-ui,sans-serif; text-decoration:none; }
-    .subject-test-back:hover { text-decoration:underline; }
     .subject-test-error { max-width:720px; margin:48px auto; padding:24px; border:1px solid #d6e4d8; border-radius:14px; background:#fff; text-align:center; }
     .subject-test-error h1 { margin-bottom:8px; color:#17451d; }
     .subject-test-error p { margin-bottom:16px; }
   </style>
 </head>
 <body>
-  <a class="subject-test-back" href="/NEC-license-preparation/Test/">← All NEC tests</a>
   <nav class="navbar" id="navbar">
     <span class="brand" id="navbar-brand">NEC Chapter Practice Test</span>
     <span class="timer-display" id="timer-display" style="display:none;">--:--</span>
@@ -46,11 +43,10 @@
       <p class="set-details" id="hero-details"></p>
       <div class="set-meta">
         <div class="meta-item"><span id="hero-q-count">0</span> Questions</div>
-        <div class="meta-item"><span id="hero-time">0:00</span> Time (min)</div>
+        <div class="meta-item"><span id="hero-time">0:00</span> Time (mm:ss)</div>
       </div>
       <button class="btn-start" id="btn-start-test">🚀 Start Test</button>
       <p style="margin-top:10px;font-size:.85rem;opacity:.9" id="hero-note">Practice questions are for revision and are not official NEC examination questions.</p>
-      <a id="syllabus-link" href="#" style="display:inline-block;margin-top:4px;color:#fff;font-weight:700">Review this chapter in the syllabus ↗</a>
     </div>
   </div>
 
@@ -94,6 +90,8 @@
 
   <script src="/js/Mock_Test.js"></script>
   <script src="/NEC-license-preparation/Test/subject-tests.js"></script>
+  <script src="/NEC-license-preparation/Test/subject-tests-extra.js"></script>
+  <script src="/NEC-license-preparation/Test/subject-tests-migrated.js"></script>
   <script>
     (function () {
       var key = new URLSearchParams(window.location.search).get('subject');
@@ -104,15 +102,14 @@
       }
       document.title = subject.name + ' Practice Test | NEC Civil Engineering';
       document.getElementById('chapter-label').textContent = subject.chapter;
-      document.getElementById('syllabus-link').href = subject.syllabus;
       startTest({
-        id: 'nec-subject-' + key,
+        id: 'nec-subject-v4-' + key,
         name: subject.name + ' · NEC Chapter Practice',
         details: subject.details + ' Focus areas: ' + subject.topics.join(', ') + '.',
         questions: subject.questions
       });
       var note = document.getElementById('hero-note');
-      if (note) note.textContent = 'Timed revision practice · 4 minutes. Submit to see your score and answer explanations; use the results screen to try again.';
+      if (note) note.textContent = 'Timed revision practice. Submit to see your score and answer explanations; use the results screen to try again.';
     })();
   </script>
   <script src="/js/text-protect.js" defer></script>

@@ -8,9 +8,7 @@
         // Base URL for exam files – set to '/Test/' or '/model-exam-sets/Set/'
         BASE_URL: '',
         // Auto‑detect base from script location
-        AUTO_DETECT_BASE: true,
-        // Show a "Reset Test" button on the exam page
-        SHOW_RESET_BUTTON: true
+        AUTO_DETECT_BASE: true
     };
 
     if (CONFIG.AUTO_DETECT_BASE && !CONFIG.BASE_URL) {
@@ -188,9 +186,7 @@
             'sidebar-total', 'sidebar-answered-num', 'q-grid',
             'results-set-name', 'results-score', 'results-denom',
             'results-percentage', 'results-time-taken', 'results-unscored-note', 'results-detail',
-            'warning-modal', 'modal-unanswered-count', 'btn-modal-cancel', 'btn-modal-submit',
-            
-            'btn-reset-test'
+            'warning-modal', 'modal-unanswered-count', 'btn-modal-cancel', 'btn-modal-submit'
         ];
         ids.forEach(function(id) { state.$[id] = getElement(id); });
 
@@ -234,17 +230,10 @@
         }
 
         
-        if (state.$['btn-reset-test']) {
-            state.$['btn-reset-test'].addEventListener('click', function() {
-                if (confirm('⚠️ Are you sure you want to reset this test? All progress will be lost.')) {
-                    resetTest(questionSet);
-                }
-            });
-        }
     };
 
     
-    //  showPreTest – now includes reset button
+    //  showPreTest – starts a single-attempt test
     
     function showPreTest(state) {
         var $ = state.$;
@@ -268,7 +257,7 @@
             '<li>3. Timer starts immediately after clicking "Start Test".</li>' +
             '<li>4. Time alerts appear at 10 and 5 minutes remaining.</li>' +
             '<li>5. Test will auto-submit when time ends.</li>' +
-            '<li>6. Timer cannot be paused or restarted.</li>' +
+            '<li>6. Timer cannot be paused. To clear an attempt, use the reset=1 link on the results page.</li>' +
             '<li>7. Refreshing or going back restores only attempted answers.</li>' +
             '<li>8. Copying text or images is not allowed and may block future exams.</li>' +
         '</ul>' +
@@ -278,19 +267,15 @@
 
         if ($['btn-start-test']) {
             $['btn-start-test'].disabled = false;
-            $['btn-start-test'].textContent = '🚀 Start Test';
+            $['btn-start-test'].textContent = 'Start Test';
         }
 
-        
-        if (CONFIG.SHOW_RESET_BUTTON && $['btn-reset-test']) {
-            $['btn-reset-test'].style.display = 'inline-block';
-        }
 
         disableTestRestrictions(state);
     }
 
     
-    //  showResults – now includes reset button
+    //  showResults – shows results and an explicit query-based reset link
     
     function showResults(state, marksOverride, timeOverride, auto) {
         var $ = state.$;
@@ -330,9 +315,20 @@
         }
 
         
-        if (CONFIG.SHOW_RESET_BUTTON && $['btn-reset-test']) {
-            $['btn-reset-test'].style.display = 'inline-block';
-            $['btn-reset-test'].textContent = '🔄 Reset Test';
+        var resetLink = getElement('reset-test-link');
+        if (!resetLink && $['results-time-taken']) {
+            resetLink = document.createElement('a');
+            resetLink.id = 'reset-test-link';
+            resetLink.className = 'reset-test-link';
+            resetLink.textContent = 'Reset this test (?reset=1)';
+            resetLink.title = 'Clear this saved attempt using the reset=1 URL parameter.';
+            $['results-time-taken'].insertAdjacentElement('afterend', resetLink);
+        }
+        if (resetLink) {
+            var resetUrl = new URL(window.location.href);
+            resetUrl.searchParams.set('reset', '1');
+            resetLink.href = resetUrl.toString();
+            resetLink.style.display = 'inline-block';
         }
 
         if ($['results-detail']) {
@@ -495,10 +491,6 @@
         }
 
         
-        if ($['btn-reset-test']) {
-            $['btn-reset-test'].style.display = 'none';
-        }
-
         document.addEventListener('keydown', function(e) {
             if (!state.testActive) return;
             if ($['warning-modal'] && $['warning-modal'].style.display === 'flex') return;

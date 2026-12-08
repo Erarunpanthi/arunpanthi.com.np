@@ -1110,6 +1110,9 @@
       return q.question.indexOf(text.replace(/:$/, '').replace(/\?$/, '')) === 0;
     });
   });
+  questions.forEach(function (q) {
+    q.pdfSource = 'civil-Engineering-MCQs_part_4.pdf · Estimating and Costing MCQs · question ' + q.sourceNumber;
+  });
   subject.questions = questions.concat(subject.questions);
-  subject.details = 'Chapter 1 includes 91 source-numbered Estimating and Costing entries from supplied PDF Part 4 alongside the other ACiE01 topics. Incomplete item 54 is joined to item 55; item 89 is retained but not scored because its stem is truncated in the PDF.';
+  subject.details = 'The Estimating and Costing bank contains 91 source-numbered entries from supplied PDF Part 4. Incomplete item 54 is joined to item 55; item 89 is retained but not scored because its stem is truncated in the PDF.';
 })();

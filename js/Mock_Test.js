@@ -252,8 +252,7 @@
         if ($['hero-set-name']) $['hero-set-name'].textContent = state.questionSet.name;
         if ($['hero-details']) $['hero-details'].textContent = state.questionSet.details || '';
         if ($['hero-q-count']) $['hero-q-count'].textContent = state.TOTAL_QUESTIONS;
-        var totalMinutes = state.TOTAL_TIME_SECONDS / 60;
-        if ($['hero-time']) $['hero-time'].textContent = totalMinutes + ':00';
+        if ($['hero-time']) $['hero-time'].textContent = formatTime(state.TOTAL_TIME_SECONDS);
 
         if ($['hero-note']) {
             $['hero-note'].innerHTML =

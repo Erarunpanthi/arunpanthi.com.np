@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Take a free NEC Civil Engineering practice test aligned to one of the ten ACiE syllabus chapters. Timed questions with instant answer review.">
+  <meta name="description" content="Take free NEC Civil Engineering practice tests organized by subject from the supplied MCQ PDFs, with large subjects divided into two tests.">
   <meta name="robots" content="index, follow">
   <title>NEC Civil Engineering Subject Practice Test | CivPrepMaster</title>
   <link rel="canonical" href="https://arunpanthi.com.np/NEC-license-preparation/Test/subject-test">
@@ -18,7 +18,7 @@
 </head>
 <body>
   <nav class="navbar" id="navbar">
-    <span class="brand" id="navbar-brand">NEC Chapter Practice Test</span>
+    <span class="brand" id="navbar-brand">NEC Subject Practice Test</span>
     <span class="timer-display" id="timer-display" style="display:none;">--:--</span>
   </nav>
 
@@ -95,24 +95,28 @@
   <script src="/NEC-license-preparation/Test/subject-tests-migrated.js"></script>
   <script src="/NEC-license-preparation/Test/subject-tests-estimating.js"></script>
   <script src="/NEC-license-preparation/Test/subject-tests-pdf-complete.js"></script>
+  <script src="/NEC-license-preparation/Test/subject-tests-by-subject.js"></script>
   <script>
     (function () {
-      var key = new URLSearchParams(window.location.search).get('subject');
-      var subject = window.NEC_SUBJECT_TESTS && window.NEC_SUBJECT_TESTS[key];
+      var params = new URLSearchParams(window.location.search);
+      var key = params.get('test') || params.get('subject');
+      var subject = window.NEC_SUBJECT_BANKS && window.NEC_SUBJECT_BANKS[key];
+      var legacy = !subject && window.NEC_SUBJECT_TESTS && window.NEC_SUBJECT_TESTS[key];
+      subject = subject || legacy;
       if (!subject) {
-        document.body.innerHTML = '<main class="subject-test-error"><h1>Choose a syllabus chapter</h1><p>Select one of the ten ACiE chapter tests to begin practice.</p><a href="/NEC-license-preparation/Test/">Browse NEC tests</a></main>';
+        document.body.innerHTML = '<main class="subject-test-error"><h1>Choose a subject test</h1><p>Select a subject test from the Model Tests page to begin practice.</p><a href="/NEC-license-preparation/Test/">Browse NEC tests</a></main>';
         return;
       }
-      document.title = subject.name + ' Practice Test | NEC Civil Engineering';
-      document.getElementById('chapter-label').textContent = subject.chapter;
+      document.title = subject.name + ' | NEC Civil Engineering Subject Test';
+      document.getElementById('chapter-label').textContent = subject.chapter || 'Subject-wise Practice';
       startTest({
-        id: 'nec-subject-v7-' + key,
-        name: subject.name + ' · NEC Chapter Practice',
-        details: subject.details + ' Focus areas: ' + subject.topics.join(', ') + '. This chapter test also contains MCQs from all supplied PDF topic sections (parts 1–8), grouped into the closest existing chapter test. Some source items are unscored when the PDF answer marking is unclear.',
+        id: 'nec-subject-v8-' + key,
+        name: subject.name,
+        details: subject.details + (legacy ? ' Legacy syllabus chapter practice set.' : ' Questions are grouped by PDF subject. Unclear or incomplete source items are shown but excluded from scoring.'),
         questions: subject.questions
       });
       var note = document.getElementById('hero-note');
-      if (note) note.textContent = 'Timed revision practice. Submit to see your score and answer explanations; use the results screen to try again.';
+      if (note) note.textContent = 'Timed subject-wise revision. Submit to review your score and see which source questions were not scored.';
     })();
   </script>
   <script src="/js/text-protect.js" defer></script>

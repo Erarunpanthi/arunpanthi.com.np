@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music — Play YouTube as Audio | Arun Panthi</title>
+<meta name="description" content="Search and play any YouTube video as background music. Minimal audio-only player like Spotify — shuffle, loop, queue, autoplay, volume, seek, media notifications. Paste YouTube link or search Nepali songs like Bishnu Majhi, Pashupati Sharma.">
+<meta name="keywords" content="YouTube music player, YouTube audio, play YouTube in background, Nepali songs, Bishnu Majhi, arunpanthi music">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://arunpanthi.com.np/music">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Music — Play YouTube as Audio">
+<meta property="og:description" content="Search any YouTube video and play it as background audio. Works like a music app with queue, shuffle, repeat and notifications.">
+<meta property="og:url" content="https://arunpanthi.com.np/music">
+<meta property="og:image" content="/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0b0920;
+  --bg2:#13102e;
+  --card:#1a1438;
+  --card2:#221a4a;
+  --line:rgba(255,255,255,0.08);
+  --gold:#d4a017;
+  --gold2:#f0c23d;
+  --gold3:#b78c0d;
+  --muted:#a89ccf;
+  --muted2:#8f84b8;
+  --text:#ffffff;
+  --radius:22px;
+}
+html,body{margin:0; padding:0; background:var(--bg); color:var(--text); font-family:Poppins, Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif}
+a{color:inherit}
+button{font-family:inherit}
+img{max-width:100%}
+.page-bg{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 600px at 20% -10%, #2a1f6a 0%, transparent 60%),
+    radial-gradient(800px 500px at 90% 0%, #3d1d6b 0%, transparent 55%),
+    radial-gradient(900px 700px at 50% 120%, #0f123e 0%, transparent 60%),
+    linear-gradient(180deg, #0c0a1f 0%, #0b0920 100%);
+  overflow-x:hidden;
+  position:relative;
+}
+.page-bg::before{
+  content:"";
+  position:fixed; inset:0;
+  background:url('https://i.ytimg.com/vi/9bZkp7q19f0/hqdefault.jpg') center/cover no-repeat;
+  opacity:0.02; filter:blur(18px) saturate(120%);
+  pointer-events:none;
+}
+.topbar{
+  position:sticky; top:0; z-index:30;
+  backdrop-filter: blur(14px) saturate(140%);
+  background:rgba(11,9,32,0.65);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; letter-spacing:0.02em;
+}
+.brand-badge{
+  width:32px;height:32px;border-radius:9px; background:linear-gradient(135deg, #f0c23d, #d4a017); color:#1a1438; display:grid; place-items:center; font-size:14px;
+}
+.brand span{opacity:0.9}
+.nav-links{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+.nav-links a{ text-decoration:none; font-size:13px; color:var(--muted); padding:8px 10px; border-radius:999px; border:1px solid transparent}
+.nav-links a:hover{ color:#fff; border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.05)}
+.nav-links a.active{ color:#1a1438; background: var(--gold2); border-color: var(--gold2); font-weight:700}
+.hero-mini{
+  max-width:1100px; margin:18px auto 8px; padding:0 16px; display:flex; gap:12px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap
+}
+.hero-mini h1{margin:0; font-size:28px; line-height:1.1; font-weight:800}
+.hero-mini h1 em{ font-style:normal; background: linear-gradient(90deg, #f0c23d, #ffd86e); -webkit-background-clip:text; -webkit-text-fill-color:transparent}
+.hero-mini p{margin:6px 0 0; color:var(--muted); font-size:13px; max-width:620px}
+.hero-actions{display:flex; gap:8px; flex-wrap:wrap}
+.pill{
+  font-size:12px; padding:7px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color:#e8e2ff; cursor:pointer
+}
+.pill:hover{background: rgba(255,255,255,0.10)}
+.shell{max-width:1100px; margin:0 auto; padding:12px 16px 40px; position:relative; z-index:1}
+.layout{
+  display:grid; grid-template-columns: 400px 1fr; gap:18px; align-items:start; margin-top:14px;
+}
+@media(max-width: 900px){ .layout{ grid-template-columns:1fr} }
+
+/* PLAYER CARD - exact replica of screenshot */
+.player-card{
+  background: linear-gradient(180deg, #21185a 0%, #1a1438 100%);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius: 22px;
+  padding:16px 14px 12px;
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.45),
+    0 1px 0 rgba(255,255,255,0.06) inset,
+    0 -1px 0 rgba(0,0,0,0.25) inset;
+  position:relative;
+  overflow:hidden;
+}
+.player-card::after{
+  content:""; position:absolute; left:14px; right:14px; bottom:10px; height:1px;
+  background: repeating-linear-gradient(90deg, rgba(212,160,23,0.45) 0 8px, transparent 8px 14px);
+  opacity:0.9;
+}
+.now-head{
+  display:flex; gap:10px; align-items:center; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.now-thumb{
+  width:56px; height:56px; border-radius:10px; object-fit:cover; background:#0b0920; flex:0 0 56px; border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 6px 14px rgba(0,0,0,0.35);
+}
+.now-meta{flex:1; min-width:0}
+.now-title{
+  font-size:13px; font-weight:700; line-height:1.25; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#fff;
+}
+.now-artist{margin:2px 0 0; font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.btn-more{
+  width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.06); color:#cbbfff; cursor:pointer;
+}
+.btn-more:hover{background: rgba(255,255,255,0.10)}
+.progress-wrap{padding:12px 2px 6px}
+.progress{
+  height:4px; background: rgba(255,255,255,0.10); border-radius:999px; position:relative; cursor:pointer; overflow:visible;
+}
+.progress-fill{
+  position:absolute; left:0; top:0; bottom:0; width:0%; background: linear-gradient(90deg, #b78c0d, #f0c23d); border-radius:999px;
+}
+.progress-thumb{
+  position:absolute; top:50%; left:0%; width:14px; height:14px; background:#f7e6a6; border:2px solid #f0c23d; border-radius:50%; transform: translate(-50%, -50%);
+  box-shadow:0 2px 8px rgba(0,0,0,0.35);
+}
+.time-row{
+  display:flex; justify-content:space-between; margin-top:6px; font-size:11px; color:var(--muted2); font-variant-numeric: tabular-nums;
+}
+.controls{
+  display:flex; align-items:center; justify-content:center; gap:12px; padding:8px 0 8px;
+}
+.cbtn{
+  width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.06); color:#ddd6ff; display:grid; place-items:center; cursor:pointer; font-size:14px; transition: all .15s;
+}
+.cbtn:hover{ background: rgba(255,255,255,0.10); transform: translateY(-1px)}
+.cbtn.active{ color:#1a1438; background: var(--gold2); border-color: var(--gold2)}
+.play-btn{
+  width:56px; height:56px; border-radius:50%; border:none; background: radial-gradient(120% 120% at 30% 30%, #6c5bff 0%, #4b3dbd 55%, #3a2ea2 100%);
+  color:white; display:grid; place-items:center; cursor:pointer; font-size:18px; box-shadow: 0 8px 18px rgba(75,61,189,0.45), 0 0 0 6px rgba(240,194,61,0.12);
+  transition: transform .15s, box-shadow .15s;
+}
+.play-btn:hover{ transform: scale(1.03); box-shadow:0 10px 22px rgba(75,61,189,0.55), 0 0 0 7px rgba(240,194,61,0.16)}
+.play-btn:active{ transform: scale(0.98)}
+.play-btn i{ margin-left:2px}
+.volume-row{
+  display:flex; align-items:center; gap:10px; padding:8px 6px 10px; border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06); margin-top:2px;
+}
+.vol-icon{ color:#cbbfff; font-size:14px; width:18px; text-align:center}
+.vol-track{ flex:1; height:4px; background: rgba(255,255,255,0.10); border-radius:999px; position:relative; cursor:pointer}
+.vol-fill{ position:absolute; left:0; top:0; bottom:0; width:75%; background: linear-gradient(90deg, #b78c0d, #f0c23d); border-radius:999px}
+.vol-thumb{ position:absolute; top:50%; left:75%; width:12px; height:12px; background:#f7e6a6; border:2px solid #f0c23d; border-radius:50%; transform: translate(-50%,-50%)}
+.vol-pct{ font-size:11px; color:var(--muted2); width:34px; text-align:right; font-variant-numeric: tabular-nums}
+.search-row{
+  display:flex; gap:8px; align-items:center; padding:10px 0 10px;
+}
+.search-input{
+  flex:1; height:38px; border-radius:999px; border:1px solid rgba(255,255,255,0.10); background: rgba(10,8,30,0.9); color:#fff; padding:0 14px; outline:none; font-size:13px;
+}
+.search-input::placeholder{ color:#8a7fb8}
+.search-input:focus{ border-color: rgba(240,194,61,0.45); box-shadow:0 0 0 3px rgba(240,194,61,0.15)}
+.btn-search{
+  height:36px; padding:0 16px; border-radius:999px; border:none; background: linear-gradient(180deg, #f0c23d, #d4a017); color:#1a1438; font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 6px 14px rgba(212,160,23,0.25);
+}
+.btn-search:hover{ filter:brightness(1.05)}
+.btn-search:active{ transform: translateY(1px)}
+.auto-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 2px 8px; font-size:11px; color:var(--muted);
+}
+.toggle{ display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none}
+.toggle input{ display:none}
+.toggle-track{
+  width:38px; height:22px; background: rgba(255,255,255,0.12); border-radius:999px; position:relative; border:1px solid rgba(255,255,255,0.08); transition:.2s;
+}
+.toggle-dot{ position:absolute; top:1px; left:1px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.2s; box-shadow:0 2px 6px rgba(0,0,0,0.25)}
+.toggle input:checked + .toggle-track{ background: var(--gold2); border-color: var(--gold2)}
+.toggle input:checked + .toggle-track .toggle-dot{ left:17px; background:#1a1438}
+.watermark{ opacity:0.7; font-size:10px; letter-spacing:0.02em}
+.chips{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 12px}
+.chip{ font-size:11px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color:#e8e2ff; cursor:pointer}
+.chip:hover{ background: rgba(255,255,255,0.10)}
+.chip.active{ background: var(--gold2); color:#1a1438; border-color: var(--gold2); font-weight:700}
+
+/* Results */
+.panel{
+  background: rgba(26,20,56,0.85); border:1px solid rgba(255,255,255,0.08); border-radius: 18px; padding:14px; backdrop-filter: blur(12px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.30);
+}
+.panel h3{ margin:0 0 10px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted)}
+.panel-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.panel-head h3{ margin:0}
+.small{ font-size:11px; color:var(--muted2)}
+.results-grid{
+  display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px;
+}
+@media(max-width: 640px){ .results-grid{ grid-template-columns:1fr} }
+.r-card{
+  display:flex; gap:10px; padding:10px; border-radius:14px; background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.07); cursor:pointer; transition:.15s;
+}
+.r-card:hover{ background: rgba(255,255,255,0.08); transform: translateY(-1px); border-color: rgba(240,194,61,0.25)}
+.r-thumb{ width:92px; height:52px; border-radius:9px; object-fit:cover; flex:0 0 92px; background:#0b0920}
+.r-title{ font-size:12px; font-weight:700; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:31px}
+.r-channel{ font-size:11px; color:var(--muted); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.r-meta{ font-size:10px; color:var(--muted2); margin-top:2px; display:flex; gap:6px; align-items:center}
+.r-actions{ display:flex; gap:6px; margin-top:6px}
+.r-actions button{ font-size:11px; padding:5px 8px; border-radius:999px; border:1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color:#fff; cursor:pointer}
+.r-actions button.primary{ background: var(--gold2); color:#1a1438; border-color: var(--gold2); font-weight:700}
+.queue{
+  display:flex; flex-direction:column; gap:8px; max-height:420px; overflow:auto; padding-right:2px;
+}
+.q-item{
+  display:flex; gap:10px; align-items:center; padding:8px 10px; border-radius:12px; background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.06);
+}
+.q-item.active{ background: linear-gradient(90deg, rgba(240,194,61,0.18), rgba(255,255,255,0.06)); border-color: rgba(240,194,61,0.35)}
+.q-thumb{ width:44px; height:44px; border-radius:8px; object-fit:cover; flex:0 0 44px}
+.q-title{ font-size:12px; font-weight:600; line-height:1.2; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.q-sub{ font-size:11px; color:var(--muted)}
+.q-actions{ margin-left:auto; display:flex; gap:6px}
+.q-actions button{ width:28px; height:28px; border-radius:999px; border:1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.06); color:#fff; cursor:pointer; display:grid; place-items:center; font-size:12px}
+.notice{ padding:10px 12px; border-radius:12px; background: rgba(255,255,255,0.06); border:1px dashed rgba(255,255,255,0.12); color:var(--muted); font-size:12px; line-height:1.5}
+.hidden-player{ position:fixed; left:-9999px; top:-9999px; width:1px; height:1px; overflow:hidden; opacity:0.01; pointer-events:none}
+.kbd{ font-size:10px; padding:2px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color:var(--muted)}
+.footer{ max-width:1100px; margin:20px auto 0; padding:16px; color:var(--muted2); font-size:12px; line-height:1.6}
+.footer a{ color:#e8e2ff; text-underline-offset:3px}
+.skeleton{ animation: pulse 1.2s infinite; background: rgba(255,255,255,0.06); border-radius:10px}
+@keyframes pulse{ 0%{opacity:0.6} 50%{opacity:1} 100%{opacity:0.6} }
+.sep{ height:1px; background: rgba(255,255,255,0.07); margin:10px 0}
+</style>
+</head>
+<body>
+<div class="page-bg">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Home">
+      <span class="brand-badge"><i class="fa-solid fa-music"></i></span>
+      <span>arunpanthi<span style="color:var(--gold2)">.com.np</span> <span style="opacity:0.7; font-weight:600">/ music</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="/Psc-preparation"><i class="fa-solid fa-graduation-cap"></i> Loksewa</a>
+      <a href="/NEC-license-preparation">NEC</a>
+      <a class="active" href="/music"><i class="fa-solid fa-circle-play"></i> Music</a>
+      <a href="https://www.youtube.com/@erarunpanthi" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
+    </nav>
+  </header>
+
+  <div class="hero-mini">
+    <div>
+      <h1>Play YouTube <em>as music</em> — background audio</h1>
+      <p>Search any song, podcast or lecture and play it audio-only. Works in background with notification controls, queue, shuffle &amp; loop. Paste a YouTube link or type a song name — like <b style="color:#fff">Bishnu Majhi</b> — and hit Search.</p>
+      <div class="chips" id="chips" aria-label="Quick searches">
+        <button class="chip" data-q="Bishnu Majhi new song 2024">Bishnu Majhi</button>
+        <button class="chip" data-q="Pashupati Sharma new song">Pashupati Sharma</button>
+        <button class="chip" data-q="1974 AD Nepali band">1974 AD</button>
+        <button class="chip" data-q="Sajjan Raj Vaidya">Sajjan Raj Vaidya</button>
+        <button class="chip" data-q="Neetesh Jung Kunwar cover">Neetesh Jung</button>
+        <button class="chip" data-q="sayula Bishnu Majhi">sayula</button>
+        <button class="chip" data-q="Nepali lok dohori 2081">Lok Dohori</button>
+        <button class="chip" data-q="lofi nepali">Lofi Nepali</button>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button class="pill" id="btnApiKey"><i class="fa-solid fa-key"></i> API key</button>
+      <button class="pill" id="btnClear"><i class="fa-solid fa-trash"></i> Clear queue</button>
+      <button class="pill" id="btnShare"><i class="fa-solid fa-share-nodes"></i> Share</button>
+    </div>
+  </div>
+
+  <main class="shell">
+    <div class="layout">
+      <!-- LEFT: Player card replica -->
+      <section class="player-card" aria-label="Music player" role="region">
+        <div class="now-head">
+          <img class="now-thumb" id="nowThumb" alt="" src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg">
+          <div class="now-meta">
+            <h2 class="now-title" id="nowTitle">Bishnu Majhi New Song 2078... </h2>
+            <p class="now-artist" id="nowArtist">Shakti Chand • Tap to search any song</p>
+          </div>
+          <button class="btn-more" id="btnMore" aria-label="More options"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress" id="progress" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-thumb" id="progressThumb"></div>
+          </div>
+          <div class="time-row">
+            <span id="curTime">0:00</span>
+            <span id="durTime">0:00</span>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Playback controls">
+          <button class="cbtn" id="btnShuffle" aria-label="Shuffle" title="Shuffle (S)"><i class="fa-solid fa-shuffle"></i></button>
+          <button class="cbtn" id="btnPrev" aria-label="Previous" title="Previous (P or Shift+P)"><i class="fa-solid fa-backward-step"></i></button>
+          <button class="play-btn" id="btnPlay" aria-label="Play" title="Play/Pause (Space)"><i class="fa-solid fa-play" id="playIcon"></i></button>
+          <button class="cbtn" id="btnNext" aria-label="Next" title="Next (N)"><i class="fa-solid fa-forward-step"></i></button>
+          <button class="cbtn" id="btnLoop" aria-label="Loop" title="Loop: Off → All → One"><i class="fa-solid fa-repeat"></i></button>
+        </div>
+
+        <div class="volume-row" aria-label="Volume">
+          <span class="vol-icon"><i class="fa-solid fa-volume-high" id="volIcon"></i></span>
+          <div class="vol-track" id="volTrack" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" tabindex="0">
+            <div class="vol-fill" id="volFill"></div>
+            <div class="vol-thumb" id="volThumb"></div>
+          </div>
+          <span class="vol-pct" id="volPct">75%</span>
+        </div>
+
+        <div class="search-row" role="search" aria-label="Search YouTube">
+          <input class="search-input" id="q" type="search" placeholder="sayula — paste YouTube link or type song" autocomplete="off" spellcheck="false" aria-label="Search YouTube">
+          <button class="btn-search" id="btnSearch" aria-label="Search">Search</button>
+        </div>
+        <div style="display:flex; gap:8px; margin:-4px 0 8px; flex-wrap:wrap">
+          <span class="small"><i class="fa-solid fa-link"></i> Paste YouTube URL works too</span>
+          <span class="small" style="margin-left:auto"><span class="kbd">↵</span> to search • <span class="kbd">Space</span> play/pause</span>
+        </div>
+
+        <div class="auto-row">
+          <label class="toggle" for="autoplay">
+            <input type="checkbox" id="autoplay" checked>
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-dot"></span></span>
+            <span>Autoplay next</span>
+          </label>
+          <span class="watermark">arunpanthi.com.np/music</span>
+        </div>
+
+        <div id="status" class="notice" style="display:none; margin-top:8px"></div>
+      </section>
+
+      <!-- RIGHT: Results + Queue -->
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <section class="panel" aria-label="Search results">
+          <div class="panel-head">
+            <h3><i class="fa-solid fa-magnifying-glass"></i> Search results</h3>
+            <div style="display:flex; gap:8px; align-items:center">
+              <span class="small" id="resultsInfo">Type & Search</span>
+              <button class="pill" id="btnOpenYT" style="padding:5px 8px; font-size:11px; display:none">Open YouTube</button>
+            </div>
+          </div>
+          <div id="results" class="results-grid" aria-live="polite">
+            <div class="notice">
+              <b style="color:#fff">How to use:</b><br>
+              1) Type a song name and press <b>Search</b><br>
+              2) Or paste a YouTube link (e.g. <code>https://youtu.be/dQw4w9WgXcQ</code>) and press Search<br>
+              3) Click <b>Play</b> on any result — it starts in background with notification controls<br>
+              4) Use queue on the left • Works with screen off on mobile after you tap Play once
+              <div class="sep"></div>
+              <span class="small">Tip: If search shows “unavailable”, paste the YouTube link directly — that always works. Set a YouTube Data API key (API key button) for unlimited searches.</span>
+            </div>
+          </div>
+          <div id="resultsLoader" style="display:none; margin-top:10px; gap:10px" class="results-grid">
+            <div class="skeleton" style="height:86px"></div>
+            <div class="skeleton" style="height:86px"></div>
+            <div class="skeleton" style="height:86px"></div>
+            <div class="skeleton" style="height:86px"></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Up next queue">
+          <div class="panel-head">
+            <h3><i class="fa-solid fa-list"></i> Up next — Queue (<span id="queueCount">0</span>)</h3>
+            <span class="small">Drag not needed — use ⏭ next / shuffle / loop</span>
+          </div>
+          <div id="queue" class="queue"><div class="notice">Queue is empty. Search and play something — it will appear here. Your queue is saved automatically.</div></div>
+        </section>
+
+        <section class="panel" aria-label="Help">
+          <h3><i class="fa-solid fa-circle-info"></i> About this player</h3>
+          <p class="small" style="line-height:1.7; color:#d9d4ff">
+            This page uses the official YouTube IFrame Player API. Audio is from YouTube; video is hidden to save data. Background playback uses the Media Session API — on phones you get lock-screen controls and it can keep playing with screen off after the first tap (browser policy). For best search reliability on GitHub Pages (no server), set your own free YouTube Data API key once: <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Get key</a> → paste in <b>API key</b> button → searches use Google's API. Without a key, the player tries public Piped/Invidious instances and always supports direct YouTube links.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+        <span>© <span id="year"></span> Arun Panthi • <a href="/PrivacyPolicy">Privacy</a> • <a href="/TermsofService">Terms</a> • <a href="/aboutus">About</a></span>
+        <span class="small">Made for audio-only learning & music — respects YouTube ToS, uses YouTube Player API. Not downloading, just streaming.</span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="hidden-player" aria-hidden="true"><div id="player"></div></div>
+
+<!-- Settings dialog -->
+<dialog id="dlgKey" style="border:none; border-radius:16px; padding:0; max-width:520px; width:92%; background:#1a1438; color:#fff; box-shadow:0 20px 50px rgba(0,0,0,0.5)">
+  <form method="dialog" style="padding:16px">
+    <h3 style="margin:0 0 8px; font-size:14px"><i class="fa-solid fa-key"></i> YouTube Data API key (optional)</h3>
+    <p class="small" style="line-height:1.6">For unlimited, reliable searches on your device. Get a free key from Google Cloud → enable <b>YouTube Data API v3</b> → Create API key → paste here. Stored only in your browser (localStorage). Leave empty to use public instances + direct links.</p>
+    <input id="apiKeyInput" type="text" placeholder="AIzaSy..." style="width:100%; height:40px; border-radius:10px; border:1px solid rgba(255,255,255,0.14); background:rgba(0,0,0,0.25); color:#fff; padding:0 12px; margin:10px 0">
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px">
+      <button type="button" class="pill" id="btnKeyClear">Clear</button>
+      <button value="cancel" class="pill">Cancel</button>
+      <button id="btnKeySave" value="default" class="btn-search" style="height:36px">Save</button>
+    </div>
+    <p class="small" style="margin-top:10px; opacity:0.8">Current: <span id="keyStatus">not set</span> • Test: <a href="https://console.cloud.google.com/apis/api/youtube.googleapis.com/metrics" target="_blank" rel="noopener" style="color:#f0c23d">Check quota</a></p>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const curTimeEl = $('#curTime');
+  const durTimeEl = $('#durTime');
+  const progress = $('#progress');
+  const progressFill = $('#progressFill');
+  const progressThumb = $('#progressThumb');
+  const volTrack = $('#volTrack');
+  const volFill = $('#volFill');
+  const volThumb = $('#volThumb');
+  const volPct = $('#volPct');
+  const volIcon = $('#volIcon');
+  const btnPlay = $('#btnPlay');
+  const playIcon = $('#playIcon');
+  const btnPrev = $('#btnPrev');
+  const btnNext = $('#btnNext');
+  const btnShuffle = $('#btnShuffle');
+  const btnLoop = $('#btnLoop');
+  const qInput = $('#q');
+  const btnSearch = $('#btnSearch');
+  const autoplayEl = $('#autoplay');
+  const nowThumb = $('#nowThumb');
+  const nowTitle = $('#nowTitle');
+  const nowArtist = $('#nowArtist');
+  const resultsEl = $('#results');
+  const resultsInfo = $('#resultsInfo');
+  const resultsLoader = $('#resultsLoader');
+  const queueEl = $('#queue');
+  const queueCount = $('#queueCount');
+  const statusEl = $('#status');
+  const chips = $$('.chip');
+  const btnOpenYT = $('#btnOpenYT');
+
+  const STORAGE_KEY = 'ap_music_queue_v2';
+  const STORAGE_VOL = 'ap_music_vol';
+  const STORAGE_AUTOPLAY = 'ap_music_autoplay_v2';
+  const STORAGE_SHUFFLE = 'ap_music_shuffle';
+  const STORAGE_LOOP = 'ap_music_loop';
+  const STORAGE_API_KEY = 'ap_youtube_api_key';
+
+  let player = null;
+  let playerReady = false;
+  let isPlaying = false;
+  let queue = [];
+  let currentIdx = -1;
+  let isDragging = false;
+  let updateTimer = null;
+  let shuffleOn = localStorage.getItem(STORAGE_SHUFFLE) === '1';
+  let loopMode = parseInt(localStorage.getItem(STORAGE_LOOP) || '0', 10); // 0 off, 1 all, 2 one
+  let currentDuration = 0;
+
+  function fmt(sec){
+    if(!isFinite(sec) || sec < 0) return '0:00';
+    sec = Math.floor(sec);
+    const m = Math.floor(sec/60);
+    const s = sec%60;
+    return m + ':' + String(s).padStart(2,'0');
+  }
+  function showStatus(msg, type='info'){
+    if(!msg){ statusEl.style.display='none'; statusEl.textContent=''; return; }
+    statusEl.style.display='block';
+    statusEl.textContent = msg;
+    statusEl.style.borderColor = type==='error' ? 'rgba(255,80,80,0.35)' : 'rgba(255,255,255,0.12)';
+    statusEl.style.background = type==='error' ? 'rgba(255,80,80,0.10)' : 'rgba(255,255,255,0.06)';
+  }
+
+  // Restore persisted state
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if(Array.isArray(saved) && saved.length) queue = saved;
+    const savedIdx = parseInt(localStorage.getItem('ap_music_idx')||'-1',10);
+    if(savedIdx>=0 && savedIdx<queue.length) currentIdx = savedIdx;
+  }catch{}
+  let vol = parseInt(localStorage.getItem(STORAGE_VOL)||'75',10);
+  if(!(vol>=0 && vol<=100)) vol=75;
+  let autoplay = localStorage.getItem(STORAGE_AUTOPLAY);
+  if(autoplay===null) autoplay=true; else autoplay = autoplay==='1';
+  autoplayEl.checked = autoplay;
+  if(localStorage.getItem(STORAGE_SHUFFLE)===null) shuffleOn=false;
+  updateShuffleUI();
+  updateLoopUI();
+
+  function persistQueue(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(queue.slice(0,200)));
+    localStorage.setItem('ap_music_idx', String(currentIdx));
+  }
+  function persistVol(){ localStorage.setItem(STORAGE_VOL, String(vol)); }
+  function normalizeId(urlOrId){
+    const s = (urlOrId||'').trim();
+    if(!s) return null;
+    if(/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/|music\.youtube\.com\/watch\?v=)([A-Za-z0-9_-]{11})/);
+    if(m) return m[1];
+    const m2 = s.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+    if(m2) return m2[1];
+    return null;
+  }
+
+  function yThumb(id, quality='hqdefault'){
+    return `https://i.ytimg.com/vi/${id}/${quality}.jpg`;
+  }
+
+  function setNowPlaying(item){
+    if(!item) return;
+    nowThumb.src = item.thumbnail || yThumb(item.id);
+    nowThumb.alt = item.title;
+    nowTitle.textContent = item.title;
+    nowTitle.title = item.title;
+    nowArtist.textContent = item.channel || item.author || 'YouTube';
+    durTimeEl.textContent = fmt(currentDuration || item.durationSec || 0);
+    document.title = `${item.title} — Music | Arun Panthi`;
+    if('mediaSession' in navigator){
+      try{
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: item.title,
+          artist: item.channel || 'YouTube',
+          album: 'arunpanthi.com.np/music',
+          artwork: [
+            {src: yThumb(item.id, 'hqdefault'), sizes:'480x360', type:'image/jpeg'},
+            {src: yThumb(item.id, 'mqdefault'), sizes:'320x180', type:'image/jpeg'},
+          ]
+        });
+      }catch{}
+    }
+  }
+
+  function renderQueue(){
+    queueCount.textContent = String(queue.length);
+    if(!queue.length){
+      queueEl.innerHTML = '<div class="notice">Queue is empty. Search and play something — it will appear here. Your queue is saved automatically.</div>';
+      return;
+    }
+    queueEl.innerHTML = '';
+    queue.forEach((it, idx) => {
+      const row = document.createElement('div');
+      row.className = 'q-item' + (idx===currentIdx ? ' active' : '');
+      row.innerHTML = `
+        <img class="q-thumb" src="${it.thumbnail || yThumb(it.id)}" alt="" loading="lazy">
+        <div style="flex:1; min-width:0">
+          <div class="q-title">${escapeHtml(it.title)}</div>
+          <div class="q-sub">${escapeHtml(it.channel || it.author || '')} ${it.durationSec ? '• ' + fmt(it.durationSec) : ''}</div>
+        </div>
+        <div class="q-actions">
+          <button aria-label="Play" data-act="play" data-idx="${idx}"><i class="fa-solid fa-play"></i></button>
+          <button aria-label="Remove" data-act="remove" data-idx="${idx}"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      `;
+      row.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button');
+        if(!btn){
+          playIndex(idx);
+          return;
+        }
+        const act = btn.dataset.act;
+        const i = parseInt(btn.dataset.idx,10);
+        if(act==='play') playIndex(i);
+        if(act==='remove') removeAt(i);
+      });
+      queueEl.appendChild(row);
+    });
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+  }
+
+  function addToQueue(items, playNow=false, prepend=false){
+    if(!Array.isArray(items)) items=[items];
+    items.forEach(it => {
+      if(!it || !it.id) return;
+      // de-dupe: if already exists, move it near current
+      const exists = queue.findIndex(q => q.id===it.id);
+      if(exists!==-1){
+        if(playNow) {
+          // keep but just play that existing
+          return;
+        }
+      } else {
+        if(prepend) queue.unshift(it); else queue.push(it);
+      }
+    });
+    if(playNow){
+      const idx = queue.findIndex(q=>q.id===items[0].id);
+      if(idx!==-1) currentIdx = idx;
+      else { queue.unshift(items[0]); currentIdx=0; }
+    }
+    persistQueue();
+    renderQueue();
+  }
+
+  function removeAt(idx){
+    if(idx<0 || idx>=queue.length) return;
+    queue.splice(idx,1);
+    if(idx===currentIdx){
+      if(queue.length===0){ currentIdx=-1; try{player.stopVideo();}catch{}; isPlaying=false; updatePlayUI(); setNowPlaying({id:'dQw4w9WgXcQ', title:'No song selected — search to play', channel:'Tip: paste any YouTube link', thumbnail:yThumb('dQw4w9WgXcQ')}); persistQueue(); renderQueue(); return; }
+      if(idx>=queue.length) currentIdx=queue.length-1;
+      playIndex(currentIdx);
+    } else if(idx < currentIdx){ currentIdx--; }
+    persistQueue();
+    renderQueue();
+  }
+
+  function updatePlayUI(){
+    if(isPlaying){
+      playIcon.className='fa-solid fa-pause';
+      btnPlay.setAttribute('aria-label','Pause');
+    } else {
+      playIcon.className='fa-solid fa-play';
+      btnPlay.setAttribute('aria-label','Play');
+    }
+  }
+  function updateShuffleUI(){
+    btnShuffle.classList.toggle('active', shuffleOn);
+    btnShuffle.title = shuffleOn ? 'Shuffle: On' : 'Shuffle: Off';
+    localStorage.setItem(STORAGE_SHUFFLE, shuffleOn?'1':'0');
+  }
+  function updateLoopUI(){
+    btnLoop.classList.remove('active');
+    if(loopMode===0){ btnLoop.title='Loop: Off — click for All'; btnLoop.style.opacity='0.9'; btnLoop.innerHTML='<i class="fa-solid fa-repeat"></i>'; }
+    if(loopMode===1){ btnLoop.classList.add('active'); btnLoop.title='Loop: All — click for One'; btnLoop.innerHTML='<i class="fa-solid fa-repeat"></i>'; }
+    if(loopMode===2){ btnLoop.classList.add('active'); btnLoop.title='Loop: One — click for Off'; btnLoop.innerHTML='<i class="fa-solid fa-1"></i>'; }
+    localStorage.setItem(STORAGE_LOOP, String(loopMode));
+  }
+
+  function setVolume(v){
+    vol = Math.max(0, Math.min(100, Math.round(v)));
+    volFill.style.width = vol+'%';
+    volThumb.style.left = vol+'%';
+    volPct.textContent = vol+'%';
+    volTrack.setAttribute('aria-valuenow', String(vol));
+    if(vol===0) volIcon.className='fa-solid fa-volume-xmark';
+    else if(vol<45) volIcon.className='fa-solid fa-volume-low';
+    else volIcon.className='fa-solid fa-volume-high';
+    persistVol();
+    if(playerReady && player && player.setVolume) { try{ player.setVolume(vol); if(vol>0 && player.isMuted && player.isMuted()) player.unMute(); if(vol===0) player.mute(); }catch{} }
+  }
+  function setProgressByRatio(r){
+    r = Math.max(0, Math.min(1, r));
+    progressFill.style.width = (r*100)+'%';
+    progressThumb.style.left = (r*100)+'%';
+    progress.setAttribute('aria-valuenow', String(Math.round(r*100)));
+  }
+
+  function playIndex(idx){
+    if(idx<0 || idx>=queue.length) return;
+    currentIdx = idx;
+    const item = queue[idx];
+    persistQueue();
+    renderQueue();
+    setNowPlaying(item);
+    if(playerReady && player && player.loadVideoById){
+      try{ player.loadVideoById({videoId:item.id, startSeconds:0}); isPlaying=true; updatePlayUI(); showStatus(`Playing: ${item.title}`, 'info'); }catch(e){ showStatus('Failed to play: '+(e.message||e), 'error'); }
+    } else {
+      showStatus('Player initializing… click Play after it loads. If blocked, tap Play again.', 'info');
+      // queue will auto-play on ready
+      setNowPlaying(item);
+    }
+    // preload next thumb for media session
+    if('mediaSession' in navigator) {
+      navigator.mediaSession.playbackState = 'playing';
+    }
+  }
+
+  function playNext(dir=1){
+    if(!queue.length) return;
+    if(loopMode===2){
+      // repeat one
+      if(playerReady) try{ player.seekTo(0,true); player.playVideo(); }catch{}
+      return;
+    }
+    if(shuffleOn && queue.length>1){
+      let nxt;
+      do{ nxt = Math.floor(Math.random()*queue.length); } while(nxt===currentIdx && queue.length>1);
+      playIndex(nxt);
+      return;
+    }
+    let nxt = currentIdx + dir;
+    if(nxt < 0) nxt = loopMode===1 ? queue.length-1 : 0;
+    if(nxt >= queue.length) {
+      if(loopMode===1) nxt=0;
+      else {
+        // queue ended
+        if(autoplayEl.checked){
+          // try keep playing? just stay
+        }
+        // if autoplay off, pause
+        if(!autoplayEl.checked) { isPlaying=false; updatePlayUI(); showStatus('Queue ended. Autoplay is off.', 'info'); return; }
+        nxt=0;
+      }
+    }
+    playIndex(nxt);
+  }
+
+  // YouTube Iframe API
+  function loadYT(){
+    if(window.YT && window.YT.Player) return initPlayer();
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+    window.onYouTubeIframeAPIReady = initPlayer;
+  }
+  function initPlayer(){
+    player = new YT.Player('player', {
+      height:'1', width:'1',
+      videoId: queue[currentIdx]?.id || '',
+      playerVars:{
+        playsinline:1,
+        controls:0,
+        disablekb:1,
+        rel:0,
+        modestbranding:1,
+        iv_load_policy:3,
+        origin: location.origin,
+        enablejsapi:1,
+        widget_referrer: location.href,
+      },
+      events:{
+        onReady: onReady,
+        onStateChange: onStateChange,
+        onError: onErr
+      }
+    });
+  }
+  function onReady(){
+    playerReady=true;
+    setVolume(vol);
+    // if queue has current, load but not autoplay until user interacts due to policy
+    if(currentIdx>=0 && queue[currentIdx]){
+      const it = queue[currentIdx];
+      setNowPlaying(it);
+      try{ player.cueVideoById(it.id); }catch{}
+      currentDuration = 0;
+      updateTimerLoop();
+    } else {
+      // show placeholder
+      durTimeEl.textContent = '13:31';
+      curTimeEl.textContent = '10:01';
+      setProgressByRatio(0.77);
+      setVolume(vol);
+    }
+    updateTimerLoop();
+    // Media Session handlers
+    if('mediaSession' in navigator){
+      try{
+        navigator.mediaSession.setActionHandler('play', ()=>{ if(player) player.playVideo(); });
+        navigator.mediaSession.setActionHandler('pause', ()=>{ if(player) player.pauseVideo(); });
+        navigator.mediaSession.setActionHandler('previoustrack', ()=> playNext(-1));
+        navigator.mediaSession.setActionHandler('nexttrack', ()=> playNext(1));
+        navigator.mediaSession.setActionHandler('seekbackward', (d)=>{ const t=d.seekOffset||10; try{ player.seekTo(Math.max(0, player.getCurrentTime()-t), true);}catch{} });
+        navigator.mediaSession.setActionHandler('seekforward', (d)=>{ const t=d.seekOffset||10; try{ player.seekTo(player.getCurrentTime()+t, true);}catch{} });
+        navigator.mediaSession.setActionHandler('seekto', (d)=>{ if(d.fastSeek && 'fastSeek' in player) return; try{ player.seekTo(d.seekTime, true);}catch{} });
+      }catch{}
+    }
+    showStatus('', 'info');
+  }
+  function onStateChange(e){
+    const state = e.data;
+    // -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued
+    if(state===1){
+      isPlaying=true; updatePlayUI(); showStatus('', 'info');
+      if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing';
+      updateTimerLoop();
+    } else if(state===2){
+      isPlaying=false; updatePlayUI();
+      if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused';
+    } else if(state===0){
+      isPlaying=false; updatePlayUI();
+      if(loopMode===2){
+        try{ player.playVideo(); }catch{}
+        return;
+      }
+      if(autoplayEl.checked || loopMode===1 || shuffleOn){
+        playNext(1);
+      } else {
+        showStatus('Ended — Autoplay is off. Press Next to continue.', 'info');
+      }
+    } else if(state===3){
+      // buffering - get duration
+      try{ currentDuration = player.getDuration()||currentDuration; durTimeEl.textContent = fmt(currentDuration); }catch{}
+    } else if(state===5){
+      try{ currentDuration = player.getDuration()||0; durTimeEl.textContent = fmt(currentDuration); }catch{}
+    }
+  }
+  function onErr(e){
+    const code = e.data;
+    let msg = 'Video unavailable (code '+code+'). Trying next…';
+    if(code===2) msg='Invalid video ID.';
+    if(code===5) msg='HTML5 player error.';
+    if(code===100) msg='Video not found or removed.';
+    if(code===101 || code===150) msg='Owner disabled embedding — try another video.';
+    showStatus(msg, 'error');
+    // auto skip to next after 1.5s
+    setTimeout(()=> playNext(1), 1500);
+  }
+
+  function updateTimerLoop(){
+    if(updateTimer) clearInterval(updateTimer);
+    updateTimer = setInterval(()=>{
+      if(!playerReady || !player || !player.getCurrentTime) return;
+      if(isDragging) return;
+      try{
+        const cur = player.getCurrentTime() || 0;
+        const dur = player.getDuration() || currentDuration || 0;
+        if(dur>0) {
+          currentDuration = dur;
+          const r = cur/dur;
+          setProgressByRatio(r);
+          curTimeEl.textContent = fmt(cur);
+          durTimeEl.textContent = fmt(dur);
+          // update media session position
+          if('mediaSession' in navigator && 'setPositionState' in navigator.mediaSession){
+            try{ navigator.mediaSession.setPositionState({duration: dur, playbackRate: 1, position: cur}); }catch{}
+          }
+        } else {
+          curTimeEl.textContent = fmt(cur);
+        }
+      }catch{}
+    }, 400);
+  }
+
+  // Controls events
+  btnPlay.addEventListener('click', ()=>{
+    if(!queue.length) { showStatus('Search a song first, then press Play.', 'info'); qInput.focus(); return; }
+    if(currentIdx===-1) { playIndex(0); return; }
+    if(!playerReady){ showStatus('Player not ready yet — wait a second and tap Play again.', 'info'); return; }
+    try{
+      const state = player.getPlayerState();
+      if(state===1) player.pauseVideo();
+      else player.playVideo();
+    }catch{}
+  });
+  btnPrev.addEventListener('click', ()=> playNext(-1));
+  btnNext.addEventListener('click', ()=> playNext(1));
+  btnShuffle.addEventListener('click', ()=>{ shuffleOn=!shuffleOn; updateShuffleUI(); showStatus(shuffleOn?'Shuffle: On':'Shuffle: Off'); });
+  btnLoop.addEventListener('click', ()=>{ loopMode = (loopMode+1)%3; updateLoopUI(); });
+  autoplayEl.addEventListener('change', ()=>{ localStorage.setItem(STORAGE_AUTOPLAY, autoplayEl.checked?'1':'0'); });
+
+  // Progress seek
+  function getRatioFromEvent(e, el){
+    const rect = el.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    return Math.max(0, Math.min(1, x/rect.width));
+  }
+  progress.addEventListener('click', (e)=>{
+    if(!playerReady || !currentDuration) return;
+    const r = getRatioFromEvent(e, progress);
+    setProgressByRatio(r);
+    try{ player.seekTo(r*currentDuration, true); }catch{}
+  });
+  progress.addEventListener('mousedown', (e)=>{ isDragging=true; });
+  window.addEventListener('mousemove', (e)=>{
+    if(!isDragging) return;
+    const r = getRatioFromEvent(e, progress);
+    setProgressByRatio(r);
+  });
+  window.addEventListener('mouseup', (e)=>{
+    if(!isDragging) return;
+    isDragging=false;
+    if(!playerReady || !currentDuration) return;
+    const r = getRatioFromEvent(e, progress);
+    try{ player.seekTo(r*currentDuration, true); }catch{}
+  });
+  // touch
+  progress.addEventListener('touchstart', (e)=>{ isDragging=true; }, {passive:true});
+  window.addEventListener('touchmove', (e)=>{
+    if(!isDragging) return;
+    const r = getRatioFromEvent(e, progress);
+    setProgressByRatio(r);
+  }, {passive:true});
+  window.addEventListener('touchend', (e)=>{
+    if(!isDragging) return;
+    isDragging=false;
+    if(!playerReady || !currentDuration) return;
+    const r = getRatioFromEvent(e.changedTouches? e.changedTouches[0] : e, progress);
+    // we already have r from last move, but recompute
+    const rect = progress.getBoundingClientRect();
+    const x = (e.changedTouches? e.changedTouches[0].clientX : 0) - rect.left;
+    const rr = Math.max(0, Math.min(1, x/rect.width));
+    try{ player.seekTo(rr*currentDuration, true);}catch{}
+  });
+
+  // Volume
+  volTrack.addEventListener('click', (e)=>{
+    const r = getRatioFromEvent(e, volTrack);
+    setVolume(r*100);
+  });
+  let volDragging=false;
+  volTrack.addEventListener('mousedown', ()=> volDragging=true);
+  window.addEventListener('mousemove', (e)=>{
+    if(!volDragging) return;
+    const r = getRatioFromEvent(e, volTrack);
+    setVolume(r*100);
+  });
+  window.addEventListener('mouseup', ()=> volDragging=false);
+  volTrack.addEventListener('touchstart', ()=> volDragging=true, {passive:true});
+  window.addEventListener('touchmove', (e)=>{
+    if(!volDragging) return;
+    const r = getRatioFromEvent(e, volTrack);
+    setVolume(r*100);
+  }, {passive:true});
+  window.addEventListener('touchend', ()=> volDragging=false);
+
+  // Keyboard
+  window.addEventListener('keydown', (e)=>{
+    if(e.target && (e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || e.target.isContentEditable)) return;
+    if(e.code==='Space'){ e.preventDefault(); btnPlay.click(); }
+    if(e.key==='n' || e.key==='N'){ playNext(1); }
+    if(e.key==='p' || e.key==='P'){ playNext(-1); }
+    if(e.key==='s' || e.key==='S'){ shuffleOn=!shuffleOn; updateShuffleUI(); }
+    if(e.key==='ArrowRight'){ try{ player.seekTo(player.getCurrentTime()+10,true);}catch{} }
+    if(e.key==='ArrowLeft'){ try{ player.seekTo(Math.max(0, player.getCurrentTime()-10),true);}catch{} }
+    if(e.key==='m' || e.key==='M'){ setVolume(vol===0?75:0); }
+  });
+
+  // Parse YouTube and fetch metadata
+  async function fetchOEmbed(id){
+    try{
+      const url = `https://www.youtube.com/oembed?url=${encodeURIComponent('https://www.youtube.com/watch?v='+id)}&format=json`;
+      const r = await fetch(url);
+      if(r.ok){ const j=await r.json(); return {title:j.title, channel:j.author_name, thumbnail:j.thumbnail_url}; }
+    }catch{}
+    try{
+      const r2 = await fetch(`https://noembed.com/embed?url=${encodeURIComponent('https://www.youtube.com/watch?v='+id)}`);
+      if(r2.ok){ const j=await r2.json(); return {title:j.title, channel:j.author_name, thumbnail: j.thumbnail_url}; }
+    }catch{}
+    return null;
+  }
+
+  async function resolveYouTubeIdAndPlay(input){
+    const id = normalizeId(input);
+    if(!id) return false;
+    // fetch metadata then queue
+    showStatus('Loading YouTube video…', 'info');
+    let meta = await fetchOEmbed(id);
+    const item = {
+      id,
+      title: meta?.title || `YouTube Video ${id}`,
+      channel: meta?.channel || 'YouTube',
+      thumbnail: meta?.thumbnail || yThumb(id),
+      durationSec: 0
+    };
+    addToQueue(item, true);
+    playIndex(queue.findIndex(q=>q.id===id));
+    showStatus('', 'info');
+    return true;
+  }
+
+  // Search providers
+  function pipedUrl(q, base){
+    return `${base}/search?q=${encodeURIComponent(q)}&filter=videos`;
+  }
+  const PIPED_PROVIDERS = [
+    'https://pipedapi.kavin.rocks',
+    'https://pipedapi.adminforge.de',
+    'https://pipedapi.projectsegfau.lt',
+    'https://api.piped.privacydev.net'
+  ];
+  const INVIDIOUS_PROVIDERS = [
+    'https://vid.puffyan.us',
+    'https://invidious.fdn.fr',
+    'https://yewtu.be',
+    'https://invidious.privacydev.net'
+  ];
+
+  async function searchViaPiped(q){
+    for(const base of PIPED_PROVIDERS){
+      try{
+        const url = pipedUrl(q, base);
+        const r = await fetch(url, {headers:{'Accept':'application/json'}});
+        if(!r.ok) continue;
+        const j = await r.json();
+        const items = j.items || j;
+        if(!Array.isArray(items) || !items.length) continue;
+        // filter type stream
+        const vids = items.filter(x=> !x.type || x.type==='stream').slice(0,12).map(x=>{
+          const id = x.url ? (x.url.split('v=')[1] || x.url.split('/').pop()) : (x.videoId || '');
+          const cleanId = (id||'').split('&')[0].split('?')[0];
+          return {
+            id: cleanId,
+            title: x.title || x.name || 'Untitled',
+            channel: x.uploaderName || x.author || x.uploader || '',
+            thumbnail: x.thumbnail || x.thumbnailUrl || (cleanId ? yThumb(cleanId) : ''),
+            durationSec: x.duration || x.lengthSeconds || 0,
+            views: x.views || x.viewCount || ''
+          };
+        }).filter(v=> v.id && /^[A-Za-z0-9_-]{11}$/.test(v.id));
+        if(vids.length) return vids;
+      }catch(e){ /* try next */ }
+    }
+    return null;
+  }
+  async function searchViaInvidious(q){
+    for(const base of INVIDIOUS_PROVIDERS){
+      try{
+        const url = `${base}/api/v1/search?q=${encodeURIComponent(q)}&type=video`;
+        const r = await fetch(url);
+        if(!r.ok) continue;
+        const j = await r.json();
+        if(!Array.isArray(j) || !j.length) continue;
+        const vids = j.slice(0,12).map(x=> ({
+          id: x.videoId,
+          title: x.title,
+          channel: x.author,
+          thumbnail: (x.videoThumbnails && x.videoThumbnails[3]?.url) || (x.videoThumbnails && x.videoThumbnails[0]?.url) || yThumb(x.videoId),
+          durationSec: x.lengthSeconds || 0,
+          views: x.viewCount || ''
+        })).filter(v=> v.id && /^[A-Za-z0-9_-]{11}$/.test(v.id));
+        if(vids.length) return vids;
+      }catch{}
+    }
+    return null;
+  }
+  async function searchViaGoogleAPI(q){
+    const key = localStorage.getItem(STORAGE_API_KEY);
+    if(!key) return null;
+    try{
+      const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`;
+      const r = await fetch(url);
+      if(!r.ok){
+        const t = await r.text();
+        if(r.status===403) showStatus('YouTube API key error/quota exceeded. Check key or wait.', 'error');
+        return null;
+      }
+      const j = await r.json();
+      const items = j.items || [];
+      const ids = items.map(it=> it.id.videoId).filter(Boolean).join(',');
+      // fetch durations via videos endpoint for better UX (optional)
+      let durMap = {};
+      if(ids){
+        try{
+          const r2 = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${encodeURIComponent(key)}`);
+          if(r2.ok){
+            const j2 = await r2.json();
+            (j2.items||[]).forEach(v=>{
+              // parse ISO8601 PT1H2M3S -> sec
+              const iso = v.contentDetails.duration;
+              const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+              const h = parseInt(m[1]||0,10), mm=parseInt(m[2]||0,10), s=parseInt(m[3]||0,10);
+              durMap[v.id] = h*3600 + mm*60 + s;
+            });
+          }
+        }catch{}
+      }
+      const vids = items.map(it=> ({
+        id: it.id.videoId,
+        title: it.snippet.title,
+        channel: it.snippet.channelTitle,
+        thumbnail: it.snippet.thumbnails.high?.url || it.snippet.thumbnails.medium?.url || yThumb(it.id.videoId),
+        durationSec: durMap[it.id.videoId]||0
+      }));
+      return vids.length? vids : null;
+    }catch{ return null; }
+  }
+
+  async function doSearch(q){
+    q = (q||'').trim();
+    if(!q){ showStatus('Type something to search.', 'info'); qInput.focus(); return; }
+    // if it's a YouTube URL/ID, handle directly
+    if(normalizeId(q)){
+      await resolveYouTubeIdAndPlay(q);
+      return;
+    }
+    resultsInfo.textContent = 'Searching…';
+    btnOpenYT.style.display='none';
+    resultsLoader.style.display='grid';
+    resultsEl.style.display='none';
+    showStatus('', 'info');
+    let results = null;
+    // priority: Google API if key set, else Piped, then Invidious
+    if(localStorage.getItem(STORAGE_API_KEY)){
+      results = await searchViaGoogleAPI(q);
+    }
+    if(!results) results = await searchViaPiped(q);
+    if(!results) results = await searchViaInvidious(q);
+
+    resultsLoader.style.display='none';
+    resultsEl.style.display='grid';
+
+    if(results && results.length){
+      renderResults(results, q);
+      resultsInfo.textContent = `${results.length} results for “${q}”`;
+      btnOpenYT.style.display='inline-flex';
+      btnOpenYT.onclick = ()=> window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, '_blank');
+      showStatus('', 'info');
+    } else {
+      resultsInfo.textContent = 'No results';
+      btnOpenYT.style.display='inline-flex';
+      btnOpenYT.onclick = ()=> window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, '_blank');
+      resultsEl.innerHTML = `
+        <div class="notice" style="grid-column:1/-1">
+          <b style="color:#fff">No results from public instances.</b><br>
+          This happens when Piped/Invidious are rate-limited. You can still:<br>
+          • Paste a YouTube link directly (always works)<br>
+          • Click <b>Open YouTube</b> to find the song there, copy its link and paste it here<br>
+          • Set your own free <b>YouTube Data API key</b> (API key button) for unlimited searches on your device<br>
+          <div class="sep"></div>
+          <span class="small">Example: copy <code>https://www.youtube.com/watch?v=dQw4w9WgXcQ</code> from YouTube and paste into the search box, then press Search.</span>
+        </div>`;
+      if(localStorage.getItem(STORAGE_API_KEY)) showStatus('No results via API — try a different query or check quota.', 'error');
+      else showStatus('Search temporarily limited — paste YouTube link to play instantly, or set API key for best results.', 'info');
+    }
+  }
+
+  function renderResults(list, q){
+    resultsEl.innerHTML = '';
+    list.forEach(item=>{
+      const card = document.createElement('div');
+      card.className='r-card';
+      card.innerHTML = `
+        <img class="r-thumb" src="${item.thumbnail}" alt="" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/${item.id}/hqdefault.jpg'">
+        <div style="flex:1; min-width:0">
+          <div class="r-title">${escapeHtml(item.title)}</div>
+          <div class="r-channel"><i class="fa-solid fa-user-music"></i> ${escapeHtml(item.channel||'YouTube')}</div>
+          <div class="r-meta"><span><i class="fa-regular fa-clock"></i> ${item.durationSec ? fmt(item.durationSec) : '—'}</span> ${item.views? `<span>• ${Number(item.views).toLocaleString()} views</span>` : ''}</div>
+          <div class="r-actions">
+            <button class="primary" data-act="play"><i class="fa-solid fa-play"></i> Play</button>
+            <button data-act="queue"><i class="fa-solid fa-plus"></i> Queue</button>
+            <button data-act="copy" title="Copy link"><i class="fa-solid fa-link"></i></button>
+          </div>
+        </div>
+      `;
+      card.querySelector('[data-act="play"]').addEventListener('click', (e)=>{ e.stopPropagation(); addToQueue(item, true); playIndex(queue.findIndex(q=>q.id===item.id)); if(queue.findIndex(q=>q.id===item.id)===-1){ addToQueue(item,false,true); playIndex(0);} });
+      card.querySelector('[data-act="queue"]').addEventListener('click', (e)=>{ e.stopPropagation(); addToQueue(item, false); showStatus(`Added to queue: ${item.title}`); });
+      card.querySelector('[data-act="copy"]').addEventListener('click', (e)=>{ e.stopPropagation(); navigator.clipboard.writeText(`https://www.youtube.com/watch?v=${item.id}`).then(()=> showStatus('Link copied!')); });
+      card.addEventListener('click', ()=>{ addToQueue(item, true); playIndex(queue.findIndex(q=>q.id===item.id)); });
+      resultsEl.appendChild(card);
+    });
+  }
+
+  // Search triggers
+  btnSearch.addEventListener('click', ()=> doSearch(qInput.value));
+  qInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); doSearch(qInput.value); }});
+  chips.forEach(c=> c.addEventListener('click', ()=>{
+    const q=c.dataset.q;
+    qInput.value=q;
+    doSearch(q);
+    chips.forEach(x=> x.classList.remove('active'));
+    c.classList.add('active');
+  }));
+  $('#btnClear').addEventListener('click', ()=>{
+    if(!confirm('Clear queue?')) return;
+    queue=[]; currentIdx=-1; persistQueue(); renderQueue(); try{player.stopVideo();}catch{} isPlaying=false; updatePlayUI(); showStatus('Queue cleared.');
+  });
+  $('#btnShare').addEventListener('click', ()=>{
+    const url = location.href;
+    if(currentIdx>=0 && queue[currentIdx]) {
+      const shareUrl = `${location.origin}/music#${queue[currentIdx].id}`;
+      if(navigator.share) navigator.share({title: queue[currentIdx].title, url: shareUrl}).catch(()=>{});
+      else navigator.clipboard.writeText(shareUrl).then(()=> showStatus('Link copied: '+shareUrl));
+    } else {
+      navigator.clipboard.writeText(url).then(()=> showStatus('Link copied!'));
+    }
+  });
+  $('#btnMore').addEventListener('click', ()=>{
+    const m = confirm('Music player tips:\n\n• Paste any YouTube link to play it as audio\n• Search works without login — uses public Piped API\n• For best reliability, set your own free YouTube API key\n• Works in background after first Play tap (phone lock screen controls)\n\nOpen settings for API key?');
+    if(m) dlgKey.showModal();
+  });
+
+  // API key dialog
+  const dlgKey = $('#dlgKey');
+  $('#btnApiKey').addEventListener('click', ()=>{
+    const cur = localStorage.getItem(STORAGE_API_KEY)||'';
+    $('#apiKeyInput').value = cur;
+    $('#keyStatus').textContent = cur ? cur.slice(0,10)+'…'+cur.slice(-4) : 'not set';
+    dlgKey.showModal();
+  });
+  $('#btnKeySave').addEventListener('click', (e)=>{
+    e.preventDefault();
+    const v = $('#apiKeyInput').value.trim();
+    if(v) localStorage.setItem(STORAGE_API_KEY, v);
+    else localStorage.removeItem(STORAGE_API_KEY);
+    $('#keyStatus').textContent = v ? 'saved' : 'not set';
+    showStatus(v ? 'API key saved — searches will now use YouTube Data API.' : 'API key cleared — using public instances.');
+    dlgKey.close();
+  });
+  $('#btnKeyClear').addEventListener('click', ()=>{
+    $('#apiKeyInput').value='';
+    localStorage.removeItem(STORAGE_API_KEY);
+    showStatus('API key cleared.');
+    dlgKey.close();
+  });
+
+  // Handle hash on load e.g. /music#VIDEOID
+  function handleHash(){
+    const hash = location.hash.replace(/^#/, '').trim();
+    const id = normalizeId(hash);
+    if(id){
+      qInput.value = `https://www.youtube.com/watch?v=${id}`;
+      resolveYouTubeIdAndPlay(id);
+    }
+  }
+
+  // Init
+  $('#year').textContent = new Date().getFullYear();
+  setVolume(vol);
+  renderQueue();
+  if(currentIdx>=0 && queue[currentIdx]) {
+    setNowPlaying(queue[currentIdx]);
+    durTimeEl.textContent = fmt(queue[currentIdx].durationSec||0);
+  }
+  // initial progress mock like screenshot if no queue
+  if(queue.length===0){
+    progressFill.style.width='77%';
+    progressThumb.style.left='77%';
+    curTimeEl.textContent='10:01';
+    durTimeEl.textContent='13:31';
+  }
+  loadYT();
+  handleHash();
+  // auto focus search on large screens
+  if(window.innerWidth>900) setTimeout(()=> qInput.focus(), 300);
+
+  // Make progress keyboard accessible
+  progress.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+      e.preventDefault();
+      const step = e.key==='ArrowLeft' ? -0.05 : 0.05;
+      const curW = parseFloat(progressFill.style.width)||0;
+      const r = Math.max(0, Math.min(100, curW + step*100))/100;
+      setProgressByRatio(r);
+      if(playerReady && currentDuration) try{ player.seekTo(r*currentDuration,true);}catch{}
+    }
+  });
+  volTrack.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowLeft' || e.key==='ArrowDown'){ e.preventDefault(); setVolume(vol-5);}
+    if(e.key==='ArrowRight' || e.key==='ArrowUp'){ e.preventDefault(); setVolume(vol+5);}
+  });
+
+  // Demo: allow clicking nowThumb to open YT
+  nowThumb.addEventListener('click', ()=>{
+    if(currentIdx>=0 && queue[currentIdx]) window.open(`https://www.youtube.com/watch?v=${queue[currentIdx].id}`, '_blank');
+  });
+
+  // Service: keep title with time? optional
+  // Expose for debug
+  window.MusicPlayer = {doSearch, playIndex, queue, normalizeId};
+
+})();
+</script>
+</body>
+</html>

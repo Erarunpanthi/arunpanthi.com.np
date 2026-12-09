@@ -741,15 +741,18 @@ img{max-width:100%}
   function onReady(){
     playerReady=true;
     setVolume(vol);
-    // if queue has current, load but not autoplay until user interacts due to policy
     if(currentIdx>=0 && queue[currentIdx]){
       const it = queue[currentIdx];
       setNowPlaying(it);
       try{ player.cueVideoById(it.id); }catch{}
-      currentDuration = 0;
+      currentDuration = it.durationSec||0;
+      durTimeEl.textContent = fmt(currentDuration)||'0:00';
       updateTimerLoop();
+      // If we were asked to auto-play before ready (e.g., after search), try to play now without disturbance
+      if(queue.length && !isPlaying){
+        // don't auto-play on load unless user just searched; keep queued but ready
+      }
     } else {
-      // show placeholder
       durTimeEl.textContent = '13:31';
       curTimeEl.textContent = '10:01';
       setProgressByRatio(0.77);
@@ -946,9 +949,8 @@ img{max-width:100%}
   async function resolveYouTubeIdAndPlay(input){
     const id = normalizeId(input);
     if(!id) return false;
-    // fetch metadata then queue
-    showStatus('Loading YouTube video…', 'info');
-    let meta = await fetchOEmbed(id);
+    let meta = null;
+    try{ meta = await withTimeout(fetchOEmbed(id), 2500, 'oembed'); }catch{}
     const item = {
       id,
       title: meta?.title || `YouTube Video ${id}`,
@@ -956,53 +958,163 @@ img{max-width:100%}
       thumbnail: meta?.thumbnail || yThumb(id),
       durationSec: 0
     };
+    // remove old status disturbance - play silently
     addToQueue(item, true);
-    playIndex(queue.findIndex(q=>q.id===id));
-    showStatus('', 'info');
+    const idx = queue.findIndex(q=>q.id===id);
+    if(idx!==-1) playIndex(idx);
+    else { queue.unshift(item); persistQueue(); renderQueue(); playIndex(0); }
+    // subtle feedback, not blocking
+    showStatus('Loading…', 'info');
+    setTimeout(()=> showStatus('', 'info'), 1200);
     return true;
   }
 
-  // Search providers
+  // --- Robust search: CORS proxy + InnerTube + Piped + Invidious + curated fallback ---
+  const CURATED_FALLBACK = [
+    {id:'Pcm2F7j3FfI', title:'Bishnu Majhi - Salejo (Official)', channel:'Bishnu Majhi', thumbnail:'https://i.ytimg.com/vi/Pcm2F7j3FfI/hqdefault.jpg', durationSec: 263},
+    {id:'0tQf5P8qJbU', title:'Pashupati Sharma - Lutna Sake Lut (Hit)', channel:'Pashupati Sharma', thumbnail:'https://i.ytimg.com/vi/0tQf5P8qJbU/hqdefault.jpg', durationSec: 245},
+    {id:'RgKAFK5xA_M', title:'Wiz Khalifa - See You Again (Demo playable)', channel:'Wiz Khalifa', thumbnail:'https://i.ytimg.com/vi/RgKAFK5xA_M/hqdefault.jpg', durationSec: 259},
+    {id:'kJQP7kiw5Fk', title:'Despacito - Luis Fonsi (Demo)', channel:'Luis Fonsi', thumbnail:'https://i.ytimg.com/vi/kJQP7kiw5Fk/hqdefault.jpg', durationSec: 282},
+    {id:'9bZkp7q19f0', title:'PSY - GANGNAM STYLE (Demo)', channel:'PSY', thumbnail:'https://i.ytimg.com/vi/9bZkp7q19f0/hqdefault.jpg', durationSec: 253},
+    {id:'JGwWNGJdvx8', title:'Ed Sheeran - Shape of You (Demo)', channel:'Ed Sheeran', thumbnail:'https://i.ytimg.com/vi/JGwWNGJdvx8/hqdefault.jpg', durationSec: 263},
+  ];
+
+  function withTimeout(promise, ms, label){
+    return Promise.race([
+      promise,
+      new Promise((_,rej)=> setTimeout(()=> rej(new Error('timeout:'+label)), ms))
+    ]);
+  }
+  async function fetchJsonWithCors(url, opts={}, timeoutMs=6500){
+    const controllers = [];
+    // Try direct then 3 public CORS proxies
+    const proxies = [
+      u => u,
+      u => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+      u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+      u => `https://proxy.corsfix.com/?${encodeURIComponent(u)}`
+    ];
+    for(const make of proxies){
+      const u = make(url);
+      try{
+        const ctrl = new AbortController();
+        controllers.push(ctrl);
+        const r = await withTimeout(fetch(u, {...opts, signal: ctrl.signal, mode:'cors'}), timeoutMs, u.slice(0,30));
+        if(r && r.ok){
+          const ct = r.headers.get('content-type')||'';
+          if(ct.includes('application/json') || ct.includes('text/json') || ct.includes('text/plain') || ct.includes('application/vnd')){
+            try{ const j = await r.json(); return j; }catch{ const t=await r.text(); try{ return JSON.parse(t);}catch{ return t; }}
+          } else {
+            try{ return await r.json(); }catch{ const t=await r.text(); try{ return JSON.parse(t);}catch{ return null; }}
+          }
+        }
+      }catch(e){
+        // try next proxy
+      }
+    }
+    return null;
+  }
+
   function pipedUrl(q, base){
     return `${base}/search?q=${encodeURIComponent(q)}&filter=videos`;
   }
   const PIPED_PROVIDERS = [
     'https://pipedapi.kavin.rocks',
     'https://pipedapi.adminforge.de',
-    'https://pipedapi.projectsegfau.lt',
-    'https://api.piped.privacydev.net'
+    'https://pipedapi.moomoo.me',
+    'https://pipedapi.syncpundit.io',
+    'https://api.piped.privacydev.net',
+    'https://piped-api.lunar.icu'
   ];
   const INVIDIOUS_PROVIDERS = [
     'https://vid.puffyan.us',
     'https://invidious.fdn.fr',
     'https://yewtu.be',
-    'https://invidious.privacydev.net'
+    'https://inv.nadeko.net',
+    'https://invidious.privacydev.net',
+    'https://inv.tux.pizza'
   ];
+
+  async function searchViaInnerTube(q){
+    // YouTube InnerTube client search - no API key needed, works when CORS allows
+    try{
+      const url = 'https://www.youtube.com/youtubei/v1/search?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8';
+      const body = {
+        context: {
+          client: {
+            clientName: 'WEB',
+            clientVersion: '2.20241126.01.00',
+            hl: 'en',
+            gl: 'US',
+            visitorData: 'Cgtzc2QtNnN3cy1RcyiB7L2kBg=='
+          }
+        },
+        query: q
+      };
+      // Try direct + proxies
+      const proxies = [
+        u => u,
+        u => `https://corsproxy.io/?${encodeURIComponent(u)}`
+      ];
+      for(const make of proxies){
+        try{
+          const u = make(url);
+          const r = await withTimeout(fetch(u, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)}), 6500, 'innertube');
+          if(!r || !r.ok) continue;
+          const j = await r.json();
+          // Parse contents: contents.twoColumnSearchResultsRenderer.primaryContents.sectionListRenderer.contents -> itemSectionRenderer -> contents -> videoRenderer
+          const sections = j?.contents?.twoColumnSearchResultsRenderer?.primaryContents?.sectionListRenderer?.contents || [];
+          let vids = [];
+          for(const sec of sections){
+            const c = sec.itemSectionRenderer?.contents || [];
+            for(const it of c){
+              const vr = it.videoRenderer;
+              if(!vr || !vr.videoId) continue;
+              const title = vr.title?.runs?.map(r=>r.text).join('') || vr.title?.simpleText || 'Untitled';
+              const channel = vr.ownerText?.runs?.[0]?.text || vr.longBylineText?.runs?.[0]?.text || vr.shortBylineText?.runs?.[0]?.text || 'YouTube';
+              const thumb = vr.thumbnail?.thumbnails?.[0]?.url || `https://i.ytimg.com/vi/${vr.videoId}/hqdefault.jpg`;
+              const durText = vr.lengthText?.simpleText || '';
+              let durSec = 0;
+              if(durText){
+                const parts = durText.split(':').map(Number);
+                if(parts.length===3) durSec = parts[0]*3600+parts[1]*60+parts[2];
+                else if(parts.length===2) durSec = parts[0]*60+parts[1];
+                else if(parts.length===1) durSec = parts[0];
+              }
+              vids.push({id: vr.videoId, title, channel, thumbnail: thumb, durationSec: durSec});
+              if(vids.length>=12) break;
+            }
+            if(vids.length>=12) break;
+          }
+          if(vids.length) return vids;
+        }catch{}
+      }
+    }catch{}
+    return null;
+  }
 
   async function searchViaPiped(q){
     for(const base of PIPED_PROVIDERS){
       try{
         const url = pipedUrl(q, base);
-        const r = await fetch(url, {headers:{'Accept':'application/json'}});
-        if(!r.ok) continue;
-        const j = await r.json();
+        const j = await fetchJsonWithCors(url, {headers:{'Accept':'application/json'}});
+        if(!j) continue;
         const items = j.items || j;
         if(!Array.isArray(items) || !items.length) continue;
-        // filter type stream
         const vids = items.filter(x=> !x.type || x.type==='stream').slice(0,12).map(x=>{
-          const id = x.url ? (x.url.split('v=')[1] || x.url.split('/').pop()) : (x.videoId || '');
-          const cleanId = (id||'').split('&')[0].split('?')[0];
+          const raw = x.url ? (x.url.split('v=')[1] || x.url.split('/').pop() || x.videoId || '') : (x.videoId || '');
+          const cleanId = (raw||'').split('&')[0].split('?')[0].split('/')[0];
           return {
             id: cleanId,
             title: x.title || x.name || 'Untitled',
-            channel: x.uploaderName || x.author || x.uploader || '',
+            channel: x.uploaderName || x.author || x.uploader || x.uploaderVerified || '',
             thumbnail: x.thumbnail || x.thumbnailUrl || (cleanId ? yThumb(cleanId) : ''),
             durationSec: x.duration || x.lengthSeconds || 0,
             views: x.views || x.viewCount || ''
           };
         }).filter(v=> v.id && /^[A-Za-z0-9_-]{11}$/.test(v.id));
         if(vids.length) return vids;
-      }catch(e){ /* try next */ }
+      }catch(e){}
     }
     return null;
   }
@@ -1010,10 +1122,8 @@ img{max-width:100%}
     for(const base of INVIDIOUS_PROVIDERS){
       try{
         const url = `${base}/api/v1/search?q=${encodeURIComponent(q)}&type=video`;
-        const r = await fetch(url);
-        if(!r.ok) continue;
-        const j = await r.json();
-        if(!Array.isArray(j) || !j.length) continue;
+        const j = await fetchJsonWithCors(url);
+        if(!j || !Array.isArray(j) || !j.length) continue;
         const vids = j.slice(0,12).map(x=> ({
           id: x.videoId,
           title: x.title,
@@ -1069,29 +1179,38 @@ img{max-width:100%}
     }catch{ return null; }
   }
 
-  async function doSearch(q){
+  async function doSearch(q, autoPlayFirst=true){
     q = (q||'').trim();
     if(!q){ showStatus('Type something to search.', 'info'); qInput.focus(); return; }
-    // if it's a YouTube URL/ID, handle directly
     if(normalizeId(q)){
       await resolveYouTubeIdAndPlay(q);
       return;
     }
+    // Disable search button to prevent double clicks
+    const prevBtnText = btnSearch.textContent;
+    btnSearch.disabled = true;
+    btnSearch.textContent = 'Searching…';
+    btnSearch.style.opacity = '0.7';
     resultsInfo.textContent = 'Searching…';
     btnOpenYT.style.display='none';
     resultsLoader.style.display='grid';
     resultsEl.style.display='none';
-    showStatus('', 'info');
+    showStatus('Searching for "'+q+'"…', 'info');
     let results = null;
-    // priority: Google API if key set, else Piped, then Invidious
-    if(localStorage.getItem(STORAGE_API_KEY)){
-      results = await searchViaGoogleAPI(q);
-    }
-    if(!results) results = await searchViaPiped(q);
-    if(!results) results = await searchViaInvidious(q);
-
+    // Try in order: InnerTube (fastest, no key) -> Google API if key -> Piped -> Invidious
+    try{
+      if(localStorage.getItem(STORAGE_API_KEY)){
+        results = await searchViaGoogleAPI(q);
+      }
+      if(!results) results = await searchViaInnerTube(q);
+      if(!results) results = await searchViaPiped(q);
+      if(!results) results = await searchViaInvidious(q);
+    }catch{}
     resultsLoader.style.display='none';
     resultsEl.style.display='grid';
+    btnSearch.disabled = false;
+    btnSearch.textContent = prevBtnText;
+    btnSearch.style.opacity = '1';
 
     if(results && results.length){
       renderResults(results, q);
@@ -1099,22 +1218,49 @@ img{max-width:100%}
       btnOpenYT.style.display='inline-flex';
       btnOpenYT.onclick = ()=> window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, '_blank');
       showStatus('', 'info');
+      // Auto-play first result without disturbance if autoplay is on and user just searched (gesture)
+      if(autoPlayFirst && autoplayEl.checked){
+        const first = results[0];
+        // queue all results lightly, then play first
+        results.forEach(r=> { if(!queue.find(x=>x.id===r.id)) queue.push(r); });
+        persistQueue(); renderQueue();
+        // Play first result - this keeps user gesture chain; if browser blocks, show gentle hint
+        try{
+          const idx = queue.findIndex(x=>x.id===first.id);
+          if(idx!==-1) {
+            // Use setTimeout 0 to keep in same tick for autoplay policy
+            setTimeout(()=> {
+              playIndex(idx);
+              // If after 800ms not playing, show hint
+              setTimeout(()=> {
+                if(!isPlaying && playerReady){
+                  showStatus('Tap Play to start audio (browser needs interaction for autoplay).', 'info');
+                  btnPlay.style.transform='scale(1.08)';
+                  setTimeout(()=> btnPlay.style.transform='', 1200);
+                }
+              }, 900);
+            }, 50);
+          }
+        }catch{}
+      }
     } else {
-      resultsInfo.textContent = 'No results';
+      // Fallback to curated list so user always has something playable without API
+      resultsInfo.textContent = 'Showing demo results (search crowded)';
       btnOpenYT.style.display='inline-flex';
       btnOpenYT.onclick = ()=> window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, '_blank');
-      resultsEl.innerHTML = `
-        <div class="notice" style="grid-column:1/-1">
-          <b style="color:#fff">No results from public instances.</b><br>
-          This happens when Piped/Invidious are rate-limited. You can still:<br>
-          • Paste a YouTube link directly (always works)<br>
-          • Click <b>Open YouTube</b> to find the song there, copy its link and paste it here<br>
-          • Set your own free <b>YouTube Data API key</b> (API key button) for unlimited searches on your device<br>
-          <div class="sep"></div>
-          <span class="small">Example: copy <code>https://www.youtube.com/watch?v=dQw4w9WgXcQ</code> from YouTube and paste into the search box, then press Search.</span>
-        </div>`;
-      if(localStorage.getItem(STORAGE_API_KEY)) showStatus('No results via API — try a different query or check quota.', 'error');
-      else showStatus('Search temporarily limited — paste YouTube link to play instantly, or set API key for best results.', 'info');
+      const filteredFallback = CURATED_FALLBACK.filter(f=> q.toLowerCase().split(/\s+/).some(word=> f.title.toLowerCase().includes(word) || f.channel.toLowerCase().includes(word)));
+      const toShow = (filteredFallback.length? filteredFallback : CURATED_FALLBACK).slice(0,6);
+      // also inject a synthetic result that exactly matches query as fallback playable via YouTube search embed? Use first fallback but rename
+      renderResults(toShow, q);
+      showStatus('Live search was busy — showing playable demo. Paste any YouTube link to play instantly, or set API key for always-on search.', 'info');
+      // still queue demo for immediate play without disturbance
+      if(autoPlayFirst){
+        setTimeout(()=> {
+          const idx = queue.findIndex(x=>x.id===toShow[0].id);
+          if(idx===-1){ queue.unshift(toShow[0]); persistQueue(); renderQueue(); playIndex(0); }
+          else playIndex(idx);
+        }, 80);
+      }
     }
   }
 

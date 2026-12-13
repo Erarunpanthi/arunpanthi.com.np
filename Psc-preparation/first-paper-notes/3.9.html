@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-NP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Engineering Economics | PSC First Paper Notes 3.9</title>
+    <meta name="description" content="PSC engineering economics notes on cash flow, time value of money, NPV, IRR, depreciation, taxes and comparing alternatives.">
+    <meta name="author" content="Arun Panthi">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arunpanthi.com.np/Psc-preparation/first-paper-notes/3.9">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/styles.css?v=20260924">
+    <link rel="stylesheet" href="/css/Text.css">
+    <link rel="stylesheet" href="/css/Notes.css">
+    <link rel="stylesheet" href="/css/note-pen.css?v=20261109-4">
+    <link rel="stylesheet" href="/css/topic-navigation.css?v=20261110">
+    <meta property="og:title" content="Engineering Economics | PSC First Paper Notes 3.9">
+    <meta property="og:description" content="Project cash flow, discounting, NPV, IRR, benefit-cost analysis, depreciation and taxation.">
+    <meta property="og:url" content="https://arunpanthi.com.np/Psc-preparation/first-paper-notes/3.9">
+    <meta property="og:type" content="article">
+    <style>
+        .book-page { line-height: 1.8; }
+        .book-page h1 { text-align: center; }
+        .book-subtitle { text-align: center; }
+        .equation { background: #f6fbf6; border-left: 3px solid #388e3c; padding: 12px 16px; margin: 14px 0; overflow-x: auto; font-family: Cambria, 'Times New Roman', serif; font-size: 1.15rem; }
+        .table-scroll { max-width: 100%; overflow-x: auto; }
+        .table-scroll table { min-width: 520px; }
+        .table-scroll caption { text-align: left; font-weight: 700; padding: 8px 0; }
+    </style>
+</head>
+<body>
+    <div id="navbar"></div>
+    <main class="syllabus-wrapper book-page">
+        <h1>Engineering Economics</h1>
+        <p class="book-subtitle">PSC First Paper · Topic 3.9</p>
+        <section>
+            <h2 class="section-title">1. Introduction and Principles</h2>
+            <p><strong>Economics</strong> studies choices made with limited resources. <strong>Engineering economics</strong> applies economic reasoning to compare the costs and benefits of engineering decisions over time.</p>
+            <ul>
+                <li>Identify feasible alternatives, including the do-nothing or base case where appropriate.</li>
+                <li>Consider relevant future cash flows and differences between alternatives; ignore unrecoverable sunk costs.</li>
+                <li>Account for the time value of money, use a consistent study period, and include residual value where relevant.</li>
+                <li>Assess uncertainty, constraints, environmental and social effects, and other non-monetary considerations.</li>
+                <li><strong>Economic life</strong> is the period for which retaining an asset is economically preferable; <strong>physical life</strong> ends when it can no longer perform its function. The <strong>study period</strong> is the chosen analysis horizon.</li>
+            </ul>
+        </section>
+        <section>
+            <h2 class="section-title">2. Project Cash Flow</h2>
+            <p>A cash flow is money received or paid at a particular time. Inflows may include revenue, savings and salvage value; outflows may include initial investment, operation, maintenance, replacement and disposal costs. Net cash flow is inflow minus outflow.</p>
+            <p>In a cash-flow diagram, time is shown on the horizontal axis; inflows are commonly shown by upward arrows and outflows by downward arrows. Amounts occurring at different times must first be brought to a common point in time before comparison.</p>
+            <h3 class="sub-title">Types of Cash-Flow Series</h3>
+            <ul><li><strong>Single payment:</strong> one amount at a specified time.</li><li><strong>Uniform series or annuity:</strong> equal payments at equal intervals. An ordinary annuity is paid at the end of each period; an annuity due is paid at the beginning.</li><li><strong>Gradient series:</strong> payments change by a constant amount each period. Cash flows can also be uneven.</li><li><strong>Perpetuity:</strong> a series of payments continuing indefinitely; a growing annuity or perpetuity changes at a specified growth rate.</li></ul>
+        </section>
+        <section>
+            <h2 class="section-title">3. Interest and Time Value of Money</h2>
+            <p>Money available today can earn a return, so a future amount is not generally equivalent to the same nominal amount today. <strong>Compounding</strong> moves a present amount forward; <strong>discounting</strong> converts a future amount to its present equivalent.</p>
+            <div class="equation"><i>F</i> = <i>P</i>(1 + <i>i</i>)<sup>n</sup> &nbsp; and &nbsp; <i>P</i> = <i>F</i> / (1 + <i>i</i>)<sup>n</sup></div>
+            <p><em>P</em> = present value, <em>F</em> = future value, <em>i</em> = interest rate per period, and <em>n</em> = number of periods. Simple interest on principal is <em>I</em> = <em>Pin</em>; compound interest earns interest on accumulated interest as well.</p>
+            <h3 class="sub-title">Nominal and Effective Interest</h3>
+            <p>If <em>r</em> is the nominal annual rate compounded <em>m</em> times per year, the effective annual rate is:</p>
+            <div class="equation"><i>i</i><sub>effective</sub> = (1 + <i>r</i> / <i>m</i>)<sup>m</sup> − 1</div>
+            <p><strong>Example:</strong> 12% nominal interest compounded quarterly gives (1 + 0.12 / 4)<sup>4</sup> − 1 = <strong>12.55%</strong> effective per year. With continuous compounding, <em>F</em> = <em>Pe</em><sup>rn</sup>, for a consistent annual rate and time in years.</p>
+            <h3 class="sub-title">Uniform-Series Factors</h3>
+            <p>For an ordinary annuity <em>A</em> paid at the end of each period:</p>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Engineering economics interest factors"><table><caption>Common interest factors</caption><thead><tr><th scope="col">Factor</th><th scope="col">Formula</th><th scope="col">Use</th></tr></thead><tbody>
+                <tr><td>F/P</td><td>(1 + i)<sup>n</sup></td><td>Present amount to future amount</td></tr>
+                <tr><td>P/F</td><td>1 / (1 + i)<sup>n</sup></td><td>Future amount to present amount</td></tr>
+                <tr><td>F/A</td><td>[(1 + i)<sup>n</sup> − 1] / i</td><td>Uniform series to future amount</td></tr>
+                <tr><td>A/F</td><td>i / [(1 + i)<sup>n</sup> − 1]</td><td>Sinking-fund deposit</td></tr>
+                <tr><td>P/A</td><td>[(1 + i)<sup>n</sup> − 1] / [i(1 + i)<sup>n</sup>]</td><td>Uniform series to present amount</td></tr>
+                <tr><td>A/P</td><td>i(1 + i)<sup>n</sup> / [(1 + i)<sup>n</sup> − 1]</td><td>Capital recovery</td></tr>
+            </tbody></table></div>
+            <p>These formulas assume a constant non-zero rate per period and end-of-period payments. At zero interest, the uniform-series present and future values are simply <em>nA</em>.</p>
+        </section>
+        <section>
+            <h2 class="section-title">4. Financial and Economic Analysis</h2>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Financial and economic analysis comparison"><table><caption>Two perspectives on a project</caption><thead><tr><th scope="col">Aspect</th><th scope="col">Financial</th><th scope="col">Economic</th></tr></thead><tbody><tr><td>Perspective</td><td>Investor or operating entity</td><td>Society or the economy</td></tr><tr><td>Values</td><td>Market prices and actual cash flows</td><td>Economic values or shadow prices where appropriate</td></tr><tr><td>Taxes and subsidies</td><td>Included where they affect the investor</td><td>Transfers are generally treated differently from resource costs</td></tr><tr><td>External effects</td><td>Included when they affect the entity's cash flows</td><td>Relevant social and environmental impacts are considered</td></tr></tbody></table></div>
+            <p>Financial viability and economic desirability answer different questions. Public projects can have substantial social benefits even when financial returns are limited.</p>
+        </section>
+        <section>
+            <h2 class="section-title">5. Economic Evaluation Methods</h2>
+            <h3 class="sub-title">Net Present Value (NPV)</h3>
+            <p>NPV is the sum of all net cash flows discounted to the same base date:</p>
+            <div class="equation">NPV = Σ<sub>t = 0</sub><sup>n</sup> CF<sub>t</sub> / (1 + i)<sup>t</sup></div>
+            <p>For an independent project, a positive NPV at the selected discount rate indicates value above the required return. For mutually exclusive alternatives with comparable services, horizon and assumptions, select the feasible alternative with the greatest NPV; for cost-only alternatives, select the lowest present cost.</p>
+            <h3 class="sub-title">Benefit–Cost Ratio (B/C)</h3>
+            <div class="equation">B/C = Present value of benefits / Present value of costs</div>
+            <p>Under a consistent definition of benefits and positive costs, B/C ≥ 1 indicates benefits at least equal costs. For mutually exclusive alternatives, ranking by the largest ratio alone can be misleading; compare incremental costs and benefits or use NPV.</p>
+            <h3 class="sub-title">Internal Rate of Return (IRR) and MARR</h3>
+            <p><strong>IRR</strong> is a discount rate at which a project's NPV equals zero. The <strong>minimum attractive rate of return (MARR)</strong> is the decision-maker's required return, reflecting the relevant cost of capital, opportunity cost and risk. It is project-specific, not automatically a fixed national rate.</p>
+            <p>For a conventional independent investment with a unique IRR, IRR ≥ MARR indicates acceptability. Non-conventional cash flows can have multiple or no IRRs. For mutually exclusive alternatives, compare incremental cash flows or NPV rather than choosing the highest standalone IRR.</p>
+            <h3 class="sub-title">Payback and Discounted Payback</h3>
+            <p><strong>Payback period</strong> measures how long cumulative undiscounted net inflows take to recover the initial outlay. <strong>Discounted payback</strong> performs the same calculation using discounted cash flows. Both ignore benefits after the payback point and should supplement, not replace, a full-life analysis.</p>
+            <h3 class="sub-title">Worked Example</h3>
+            <p>A project costs Rs. 1,000 today and returns Rs. 600 at the end of each of the next two years. At 10%, NPV = −1,000 + 600/1.10 + 600/1.10² = <strong>Rs. 41.32</strong>. Simple payback is 1 + 400/600 = <strong>1.67 years</strong>; discounted payback is about <strong>1.92 years</strong>, assuming inflows accrue evenly within year two.</p>
+        </section>
+        <section>
+            <h2 class="section-title">6. Sensitivity, Scenarios and Break-Even</h2>
+            <p><strong>Sensitivity analysis</strong> changes uncertain inputs such as costs, demand or discount rates to see how the result changes. <strong>Scenario analysis</strong> evaluates internally consistent combinations of assumptions. A break-even analysis finds where alternatives have equal worth or where revenue equals total cost.</p>
+            <div class="equation">Break-even quantity = Fixed cost / (Selling price per unit − Variable cost per unit)</div>
+            <p>The simple expression assumes constant unit price and variable cost, and a positive contribution margin. Above the break-even quantity, revenue exceeds these costs under those assumptions.</p>
+        </section>
+        <section>
+            <h2 class="section-title">7. Cost Classification</h2>
+            <ul><li><strong>Direct costs:</strong> costs traceable to a job, such as its labour, materials, equipment and subcontract work. <strong>Indirect costs:</strong> shared costs such as project administration and supervision.</li><li><strong>Fixed and variable costs:</strong> respectively do not change, or change, with activity within the relevant range. Overheads can be fixed or variable.</li><li><strong>Marginal cost:</strong> cost of an additional unit. <strong>Average cost:</strong> total cost divided by output.</li><li><strong>Opportunity cost:</strong> benefit forgone from the best available alternative. <strong>Sunk cost:</strong> a past cost that cannot be recovered or changed by the decision.</li><li><strong>Recurring and non-recurring costs:</strong> repeated costs and one-off or irregular costs. <strong>Life-cycle cost:</strong> costs over acquisition, use, maintenance and end-of-life stages.</li><li><strong>Job costing</strong> tracks a specific job; <strong>process costing</strong> accumulates costs by production process.</li></ul>
+            <p>A bid can be built from direct and indirect costs plus appropriate profit and risk allowances. Avoid counting overhead or contingency twice.</p>
+        </section>
+        <section>
+            <h2 class="section-title">8. Depreciation</h2>
+            <p>Depreciation allocates the depreciable cost of an asset over its useful life for accounting or tax purposes. Book depreciation and tax depreciation can follow different rules.</p>
+            <div class="equation">Straight-line annual depreciation = (Initial cost − Residual value) / Useful life</div>
+            <p>Under the <strong>declining-balance</strong> method, depreciation is based on a fixed percentage of the opening book value, subject to the applicable rules. A <strong>sinking fund</strong> accumulates periodic deposits for a future replacement or other obligation; it is not the same as depreciation.</p>
+            <p>The source describes historical Nepalese tax depreciation classes for structures, office equipment, vehicles, machinery and intangible assets. Rates, pooling rules and allowances can change: consult the applicable Income Tax Act, annual Finance Act and current Inland Revenue Department guidance for the relevant income year.</p>
+        </section>
+        <section>
+            <h2 class="section-title">9. Taxation in Nepal</h2>
+            <p><strong>Direct taxes</strong> include income taxes imposed on individuals or entities. <strong>Indirect taxes</strong> include value added tax (VAT), excise and customs duties on relevant transactions or goods. Government also collects non-tax revenue, such as fees; non-tax revenue is not itself a tax.</p>
+            <p>Nepal's tax treatment depends on the applicable fiscal year, taxpayer, transaction and exemptions. Verify current rates, registration thresholds, withholding and filing requirements with the <a href="https://ird.gov.np/" target="_blank" rel="noopener noreferrer">Inland Revenue Department</a> and applicable legislation before applying them. Do not assume the source document's tax brackets remain current.</p>
+        </section>
+        <section>
+            <h2 class="section-title">10. Inflation and Key Terms</h2>
+            <ul><li><strong>Inflation:</strong> a sustained increase in the general price level; purchasing power falls. <strong>Deflation:</strong> a sustained decrease in the general price level.</li><li><strong>Demand-pull inflation:</strong> demand pressures exceed available supply. <strong>Cost-push inflation:</strong> rising input costs contribute to price increases.</li><li><strong>Economic equivalence:</strong> amounts at different dates having the same value at a specified interest rate.</li><li><strong>Financial closure:</strong> financing arrangements and required conditions are completed so funds can become available under the agreements.</li><li><strong>Project appraisal:</strong> assessment of a proposal's feasibility, risks, costs and benefits before a decision.</li><li>Use a nominal discount rate with nominal cash flows and a real discount rate with real cash flows; avoid mixing the two.</li></ul>
+            <p><strong>Source:</strong> Adapted study notes based on <a href="https://www.scribd.com/document/793430216/10-2-Engineering-Economics-JRP" target="_blank" rel="noopener noreferrer">Engineering Economics Overview</a>. The source also contains objective questions; they are not reproduced here.</p>
+        </section>
+    </main>
+    <nav class="topic-navigation" aria-label="Available topic navigation">
+        <a class="topic-navigation-item" href="/Psc-preparation/first-paper-notes/1.14" aria-label="Previous available topic: 1.14 Management"><span>← Previous topic</span><span class="topic-label">1.14 Management</span></a>
+        <a class="topic-navigation-item" href="/Psc-preparation/first-paper-notes/">Back to Topics</a>
+        <span class="topic-navigation-item" aria-disabled="true"><span>Next topic →</span><span class="topic-label">Last topic</span></span>
+    </nav>
+    <div id="social-section"></div><div id="footer"></div>
+    <script src="/js/logo.js?v=20261101" defer></script>
+    <script src="/js/layout.js?v=20260924" defer></script>
+    <script src="/js/lazy-load.js" defer></script>
+    <script src="/js/text-protect.js" defer></script>
+    <script src="/js/note-pen.js?v=20261109-4" defer></script>
+</body>
+</html>

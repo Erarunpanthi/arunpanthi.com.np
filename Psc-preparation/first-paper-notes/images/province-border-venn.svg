@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 570" role="img" aria-labelledby="title desc">
+<title id="title">भारत र चीनसँग सीमा जोडिएका नेपालका प्रदेशहरू</title>
+<desc id="desc">भारतसँग मात्र मधेश र लुम्बिनी, चीनसँग मात्र कर्णाली, र दुवैसँग कोशी, बागमती, गण्डकी र सुदूरपश्चिम प्रदेशको सीमा जोडिएको देखाउने वेन चित्र।</desc>
+<rect width="1100" height="570" rx="20" fill="#f8fbf9"/>
+<text x="550" y="55" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="30" fill="#1e463e">छिमेकी मुलुकसँग जोडिएका प्रदेश</text>
+<circle cx="395" cy="280" r="210" fill="#f0b2a3" fill-opacity=".7" stroke="#b5584e" stroke-width="3"/>
+<circle cx="705" cy="280" r="210" fill="#a6cde6" fill-opacity=".7" stroke="#4a83a7" stroke-width="3"/>
+<g text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" fill="#233e3a">
+<text x="280" y="165" font-size="27" font-weight="700">भारत मात्र</text><text x="280" y="225" font-size="25">मधेश</text><text x="280" y="265" font-size="25">लुम्बिनी</text><text x="280" y="315" font-size="19">२ प्रदेश</text>
+<text x="550" y="165" font-size="27" font-weight="700">दुवै</text><text x="550" y="215" font-size="24">कोशी</text><text x="550" y="250" font-size="24">बागमती</text><text x="550" y="285" font-size="24">गण्डकी</text><text x="550" y="320" font-size="24">सुदूरपश्चिम</text><text x="550" y="365" font-size="19">४ प्रदेश</text>
+<text x="820" y="165" font-size="27" font-weight="700">चीन मात्र</text><text x="820" y="225" font-size="25">कर्णाली</text><text x="820" y="275" font-size="19">१ प्रदेश</text>
+<text x="550" y="525" font-size="21" font-weight="700" fill="#668f80">arunpanthi.com.np</text>
+</g></svg>

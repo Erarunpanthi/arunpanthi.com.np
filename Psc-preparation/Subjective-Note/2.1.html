@@ -36,6 +36,8 @@
         .frac .frac > .num { font-size: 0.85em; padding: 0 3px 1px; }
         .frac .frac > .den { font-size: 0.85em; padding: 1px 3px 0; }
         .math-inline { font-family: Georgia, "Times New Roman", serif; }
+        .eq-boxed { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px; border: 1.8px solid #1b5e20; background: #ffffff; border-radius: 6px; padding: 8px 14px; margin: 2px auto; }
+        .eq-step { margin: 8px 0; }
         .table-scroll { max-width: 100%; overflow-x: auto; }
         .table-scroll table { min-width: 460px; }
         .table-scroll caption { font-weight: 700; text-align: left; padding: 8px 0; }
@@ -569,6 +571,92 @@
                 <img src="/Psc-preparation/Subjective-Note/images/terzaghi-wedge-resolution.svg" alt="Three diagrams for Terzaghi soil wedge derivation: left fig (ii) showing triangular soil wedge abc with width B, load q_ult times B, weight W, adhesion forces C_a, passive resistance P_p, and angle phi; top-right showing resolution of C_a into vertical C_a sin phi and horizontal C_a cos phi; bottom-right boxed geometry diagram showing triangle abc bisected at d with B, B/2, angle phi, cos phi = (B/2)/ac, ac = B/(2 cos phi), and tan phi = cd/(B/2). Watermark: arunpanthi.com.np." width="680" height="398" loading="lazy">
                 <figcaption>Figure 3: Soil wedge free-body diagram (fig: ii), resolution of adhesion force <i>C</i><sub>a</sub>, and wedge geometry</figcaption>
             </figure>
+
+            <h4 class="topic-title">Vertical Equilibrium Equation of Soil Wedge <span class="math-inline"><i>abc</i></span></h4>
+            <div class="formula">
+                <div class="math-eq eq-step" aria-label="q ult times B equals 2 P p plus 2 times C a times a c times sin phi minus W">
+                    <span><i>q</i><sub>ult</sub> &times; <i>B</i></span>
+                    <span>=</span>
+                    <span>2<i>P</i><sub>p</sub> + 2 &times; <i>C</i><sub>a</sub> &times; <i>ac</i> &times; sin <i>&phi;</i> &minus; <i>W</i></span>
+                </div>
+                <div class="math-eq eq-step" aria-label="or q ult times B equals 2 P p plus 2 times C a times (B divided by 2 cos phi) times sin phi minus one half times a b times c d times gamma">
+                    <span>or,&nbsp;</span>
+                    <span><i>q</i><sub>ult</sub> &times; <i>B</i></span>
+                    <span>=</span>
+                    <span>2<i>P</i><sub>p</sub> + 2 &times; <i>C</i><sub>a</sub> &times;</span>
+                    <span class="frac">
+                        <span class="num"><i>B</i></span>
+                        <span class="den">2 cos <i>&phi;</i></span>
+                    </span>
+                    <span>&times; sin <i>&phi;</i> &minus;</span>
+                    <span class="frac">
+                        <span class="num">1</span>
+                        <span class="den">2</span>
+                    </span>
+                    <span>&times; <i>ab</i> &times; <i>cd</i> &times; <i>&gamma;</i></span>
+                </div>
+                <div class="math-eq eq-step" aria-label="or q ult times B equals 2 P p plus C a times B times tan phi minus one half times B times B over 2 times tan phi times gamma">
+                    <span>or,&nbsp;</span>
+                    <span><i>q</i><sub>ult</sub> &times; <i>B</i></span>
+                    <span>=</span>
+                    <span>2<i>P</i><sub>p</sub> + <i>C</i><sub>a</sub> &times; <i>B</i> &times; tan <i>&phi;</i> &minus;</span>
+                    <span class="frac">
+                        <span class="num">1</span>
+                        <span class="den">2</span>
+                    </span>
+                    <span>&times; <i>B</i> &times;</span>
+                    <span class="frac">
+                        <span class="num"><i>B</i></span>
+                        <span class="den">2</span>
+                    </span>
+                    <span>&times; tan <i>&phi;</i> &times; <i>&gamma;</i></span>
+                </div>
+                <div class="math-eq eq-step" aria-label="or q ult times B equals 2 P p plus C a times B times tan phi minus (gamma B squared divided by 4) times tan phi">
+                    <span>or,&nbsp;</span>
+                    <span><i>q</i><sub>ult</sub> &times; <i>B</i></span>
+                    <span>=</span>
+                    <span>2<i>P</i><sub>p</sub> + <i>C</i><sub>a</sub> &times; <i>B</i> &times; tan <i>&phi;</i> &minus;</span>
+                    <span class="frac">
+                        <span class="num"><i>&gamma;</i><i>B</i><sup>2</sup></span>
+                        <span class="den">4</span>
+                    </span>
+                    <span>&times; tan <i>&phi;</i></span>
+                </div>
+                <div class="math-eq eq-step" aria-label="or q ult equals (2 P p divided by B) plus C a times tan phi minus (gamma B divided by 4) times tan phi">
+                    <span>or,&nbsp;</span>
+                    <span class="eq-boxed">
+                        <span><i>q</i><sub>ult</sub></span>
+                        <span>=</span>
+                        <span class="frac">
+                            <span class="num">2<i>P</i><sub>p</sub></span>
+                            <span class="den"><i>B</i></span>
+                        </span>
+                        <span>+ <i>C</i><sub>a</sub> &times; tan <i>&phi;</i> &minus;</span>
+                        <span class="frac">
+                            <span class="num"><i>&gamma;</i> &middot; <i>B</i></span>
+                            <span class="den">4</span>
+                        </span>
+                        <span>tan <i>&phi;</i></span>
+                    </span>
+                </div>
+            </div>
+
+            <h4 class="topic-title">Determination of Passive Force <span class="math-inline"><i>P</i><sub>p</sub></span></h4>
+            <p>The passive force <span class="math-inline"><i>P</i><sub>p</sub></span> is determined by considering the equilibrium of passive force per unit length. This is obtained by carrying out three independent operations:</p>
+            <ol type="a">
+                <li>Soil is assumed to have <strong>weight only</strong> and possesses no cohesion and surcharge, i.e., <span class="math-inline"><i>&gamma;</i> &ne; 0, <i>c</i> = 0 &amp; <i>q</i> = 0</span>.</li>
+                <li>Soil is assumed to have <strong>surcharge only</strong> and possesses no weight and cohesion, i.e., <span class="math-inline"><i>q</i> &ne; 0</span> (surcharge), <span class="math-inline"><i>c</i> = 0</span> (cohesion) &amp; <span class="math-inline"><i>&gamma;</i> = 0</span> (weight).</li>
+                <li>Soil is assumed to have <strong>cohesion only</strong> and possesses no surcharge and weight, i.e., <span class="math-inline"><i>c</i> &ne; 0, <i>&gamma;</i> = 0 &amp; <i>q</i> = 0</span>.</li>
+            </ol>
+
+            <p>Hence, <span class="math-inline"><i>P</i><sub>p</sub></span> can be written as:</p>
+            <div class="formula">
+                <div class="math-eq" aria-label="P p equals (P p) gamma plus (P p) q plus (P p) c">
+                    <span><i>P</i><sub>p</sub></span>
+                    <span>=</span>
+                    <span>(<i>P</i><sub>p</sub>)<sub><i>&gamma;</i></sub> + (<i>P</i><sub>p</sub>)<sub><i>q</i></sub> + (<i>P</i><sub>p</sub>)<sub><i>c</i></sub></span>
+                </div>
+            </div>
         </section>
 
         <div class="page-divider">Summary</div>

@@ -29,6 +29,13 @@
     <style>
         .formula { text-align: center; font-size: 15px; margin: 10px 0; padding: 12px; background: #f6fdf6; border-left: 3px solid #388e3c; overflow-x: auto; }
         .formula em { font-style: normal; font-weight: 600; }
+        .math-eq { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-family: Georgia, "Times New Roman", serif; font-size: 1.06rem; line-height: 1.3; padding: 3px 0; }
+        .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.2; }
+        .frac > .num { padding: 0 5px 2px; border-bottom: 1.4px solid #1f2937; }
+        .frac > .den { padding: 2px 5px 0; }
+        .frac .frac > .num { font-size: 0.85em; padding: 0 3px 1px; }
+        .frac .frac > .den { font-size: 0.85em; padding: 1px 3px 0; }
+        .math-inline { font-family: Georgia, "Times New Roman", serif; }
         .table-scroll { max-width: 100%; overflow-x: auto; }
         .table-scroll table { min-width: 460px; }
         .table-scroll caption { font-weight: 700; text-align: left; padding: 8px 0; }
@@ -501,6 +508,62 @@
                 <img src="/Psc-preparation/Subjective-Note/images/terzaghi-bearing-capacity.svg" alt="Combined color-coded diagram showing (a) Terzaghi's bearing capacity general shear failure zones I (soil wedge), II (plastic zone), and III (passive zone) beneath a strip footing of width B carrying load P with surcharge q, and (b) free-body diagram of triangular soil wedge ABC with load q_f B, cohesion forces C_c, angle phi, and vertical passive pressure forces P_p. Watermark: arunpanthi.com.np." width="680" height="546" loading="lazy">
                 <figcaption>Figure 2: Terzaghi&#8217;s bearing capacity failure zones and free-body diagram of soil wedge ABC</figcaption>
             </figure>
+
+            <h4 class="topic-title">Forces Acting on Soil Wedge <span class="math-inline"><i>abc</i></span></h4>
+            <ul>
+                <li><strong><span class="math-inline"><i>q</i><sub>ult</sub> &times; <i>B</i></span></strong> = ultimate downward load per unit length acting on the footing base <span class="math-inline"><i>ab</i></span> (width <span class="math-inline"><i>B</i></span>).</li>
+                <li><strong><span class="math-inline"><i>W</i></span></strong> = self-weight of the triangular soil wedge <span class="math-inline"><i>abc</i></span> acting vertically downward.</li>
+                <li><strong><span class="math-inline"><i>P</i><sub>p</sub></span></strong> = resultant passive earth resistance at failure, acting vertically upward on inclined faces <span class="math-inline"><i>ac</i></span> and <span class="math-inline"><i>bc</i></span>.</li>
+                <li><strong><span class="math-inline"><i>C</i><sub>a</sub></span></strong> = adhesion force acting upward along inclined faces <span class="math-inline"><i>ac</i></span> and <span class="math-inline"><i>bc</i></span> (shown as <span class="math-inline"><i>C</i><sub>c</sub></span> in Figure 2b).</li>
+            </ul>
+
+            <h4 class="topic-title">Resolution of Adhesion Force <span class="math-inline"><i>C</i><sub>a</sub></span></h4>
+            <p>Since each inclined face (<span class="math-inline"><i>ac</i></span> and <span class="math-inline"><i>bc</i></span>) makes an angle <span class="math-inline"><i>&phi;</i></span> with the horizontal, the adhesion force <span class="math-inline"><i>C</i><sub>a</sub></span> resolves into two rectangular components:</p>
+            <div class="formula">
+                <div class="math-eq" aria-label="Vertical component equals C a sin phi; Horizontal component equals C a cos phi">
+                    <span>Vertical component = <i>C</i><sub>a</sub> sin <i>&phi;</i></span>
+                    <span>&nbsp;&nbsp;,&nbsp;&nbsp;</span>
+                    <span>Horizontal component = <i>C</i><sub>a</sub> cos <i>&phi;</i></span>
+                </div>
+            </div>
+
+            <h4 class="topic-title">Geometry of Soil Wedge <span class="math-inline"><i>abc</i></span></h4>
+            <p>Dropping a perpendicular <span class="math-inline"><i>cd</i></span> from apex <span class="math-inline"><i>c</i></span> to the base <span class="math-inline"><i>ab</i></span> of length <span class="math-inline"><i>B</i></span> bisects the base at <span class="math-inline"><i>d</i></span>, so <span class="math-inline"><i>ad</i> = <i>B</i>/2</span>. From the right-angled triangle <span class="math-inline"><i>acd</i></span> with angle <span class="math-inline"><i>&phi;</i></span> at <span class="math-inline"><i>a</i></span>:</p>
+            <div class="formula">
+                <div class="math-eq" aria-label="cos phi equals (B over 2) divided by a c, therefore a c equals B divided by (2 cos phi)">
+                    <span>cos <i>&phi;</i></span>
+                    <span>=</span>
+                    <span class="frac">
+                        <span class="num"><span class="frac"><span class="num"><i>B</i></span><span class="den">2</span></span></span>
+                        <span class="den"><i>ac</i></span>
+                    </span>
+                    <span>&rArr;</span>
+                    <span><i>ac</i></span>
+                    <span>=</span>
+                    <span class="frac">
+                        <span class="num"><i>B</i></span>
+                        <span class="den">2 cos <i>&phi;</i></span>
+                    </span>
+                </div>
+            </div>
+            <div class="formula">
+                <div class="math-eq" aria-label="tan phi equals c d divided by (B over 2), therefore c d equals (B over 2) tan phi">
+                    <span>tan <i>&phi;</i></span>
+                    <span>=</span>
+                    <span class="frac">
+                        <span class="num"><i>cd</i></span>
+                        <span class="den"><span class="frac"><span class="num"><i>B</i></span><span class="den">2</span></span></span>
+                    </span>
+                    <span>&rArr;</span>
+                    <span><i>cd</i></span>
+                    <span>=</span>
+                    <span class="frac">
+                        <span class="num"><i>B</i></span>
+                        <span class="den">2</span>
+                    </span>
+                    <span>tan <i>&phi;</i></span>
+                </div>
+            </div>
         </section>
 
         <div class="page-divider">Summary</div>

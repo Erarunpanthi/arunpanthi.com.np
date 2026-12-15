@@ -1,99 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 754" width="540" height="754" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 466" width="1040" height="466" role="img" aria-labelledby="title desc">
   <title id="title">Types of Foundation Flowchart</title>
-  <desc id="desc">Vertical flowchart classifying foundations into Shallow Foundation Types (Isolated spread footing / Column footing, Spread footing of wall, Strap footing / Cantilever footing, Combined footing subdivided into Rectangular and Trapezoidal, and Raft / Mat foundation) and Deep Foundation Types (Pile foundation, Pier foundation, and Well foundation).</desc>
+  <desc id="desc">Hierarchy flowchart showing Foundation System branching into Shallow Foundation (Isolated Spread Footing, Wall Footing, Combined Footing divided into Rectangular and Trapezoidal, Cantilever or Strap Footing, and Raft or Mat Foundation) and Deep Foundation (Pile Foundation, Pier Foundation, and Caisson / Well Foundation).</desc>
 
   <defs>
-    <marker id="arrow-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1b5e20"/>
+    <linearGradient id="blue-oval-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3eeff"/>
+      <stop offset="55%" stop-color="#aecbfb"/>
+      <stop offset="100%" stop-color="#8bb3f6"/>
+    </linearGradient>
+    <linearGradient id="blue-box-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f1ff"/>
+      <stop offset="55%" stop-color="#b8d3fb"/>
+      <stop offset="100%" stop-color="#96bcf6"/>
+    </linearGradient>
+    <linearGradient id="green-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef9e6"/>
+      <stop offset="55%" stop-color="#c9e9b3"/>
+      <stop offset="100%" stop-color="#aad98d"/>
+    </linearGradient>
+    <linearGradient id="mint-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5fcf0"/>
+      <stop offset="100%" stop-color="#dcf1cd"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-10%" y="-10%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#1e3a5f" flood-opacity="0.14"/>
+    </filter>
+    <filter id="shadow-sm" x="-10%" y="-10%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#1e3a20" flood-opacity="0.12"/>
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 z" fill="#5a7fb0"/>
     </marker>
-    <marker id="arrow-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2e7d32"/>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 z" fill="#5c9c44"/>
     </marker>
   </defs>
 
-  <!-- Canvas background -->
-  <rect x="1" y="1" width="538" height="752" rx="10" fill="#ffffff" stroke="#d8e5da" stroke-width="1.5"/>
+  <!-- Clean white background card -->
+  <rect x="1" y="1" width="1038" height="464" rx="12" fill="#ffffff" stroke="#dde6ee" stroke-width="1.5"/>
 
-  <!-- Connectors: Level 0 to Level 1 -->
-  <g fill="none" stroke="#1b5e20" stroke-width="2.2" stroke-linejoin="round">
-    <line x1="50" y1="74" x2="50" y2="543" stroke-linecap="square"/>
-    <line x1="50" y1="121" x2="74" y2="121" stroke-linecap="butt" marker-end="url(#arrow-main)"/>
-    <line x1="50" y1="543" x2="74" y2="543" stroke-linecap="butt" marker-end="url(#arrow-main)"/>
+  <!-- Subtle vertical divider between shallow and deep groups -->
+  <line x1="643" y1="268" x2="643" y2="368" stroke="#dce4ee" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Connecting arrows -->
+  <g stroke-linecap="butt">
+    <line x1="498.0" y1="91.1" x2="329.1" y2="149.9" stroke="#5a7fb0" stroke-width="2.8" marker-end="url(#arrow)"/>
+    <line x1="665.0" y1="91.1" x2="833.9" y2="149.9" stroke="#5a7fb0" stroke-width="2.8" marker-end="url(#arrow)"/>
+    <line x1="281.1" y1="216.6" x2="82.7" y2="280.2" stroke="#5a7fb0" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <line x1="301.3" y1="217.1" x2="205.1" y2="278.8" stroke="#5a7fb0" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <line x1="323.0" y1="218.0" x2="323.0" y2="276.0" stroke="#5a7fb0" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <line x1="344.7" y1="217.1" x2="440.9" y2="278.8" stroke="#5a7fb0" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <line x1="364.9" y1="216.6" x2="563.3" y2="280.2" stroke="#5a7fb0" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <line x1="812.3" y1="217.1" x2="722.0" y2="278.6" stroke="#5a7fb0" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <line x1="840.0" y1="218.0" x2="840.0" y2="276.0" stroke="#5a7fb0" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <line x1="867.7" y1="217.1" x2="958.0" y2="278.6" stroke="#5a7fb0" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <line x1="303.6" y1="355.4" x2="264.8" y2="396.0" stroke="#5c9c44" stroke-width="2.0" marker-end="url(#arrow-sub)"/>
+    <line x1="342.4" y1="355.4" x2="381.2" y2="396.0" stroke="#5c9c44" stroke-width="2.0" marker-end="url(#arrow-sub)"/>
   </g>
 
-  <!-- Connectors: Shallow Foundation Types to children -->
-  <g fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round">
-    <line x1="102" y1="144" x2="102" y2="474" stroke-linecap="square"/>
-    <line x1="102" y1="182" x2="126" y2="182" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
-    <line x1="102" y1="234" x2="126" y2="234" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
-    <line x1="102" y1="286" x2="126" y2="286" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
-    <line x1="102" y1="338" x2="126" y2="338" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
-    <line x1="102" y1="474" x2="126" y2="474" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
+  <!-- Level 0: Root oval -->
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <ellipse cx="581.5" cy="62" rx="112" ry="41" fill="url(#blue-oval-grad)" stroke="#4f7bb8" stroke-width="2.5" filter="url(#shadow)"/>
+    <text x="581.5" y="58.1" font-size="17" font-weight="700" fill="#0f2544">Foundation</text>
+    <text x="581.5" y="78.1" font-size="17" font-weight="700" fill="#0f2544">System</text>
   </g>
 
-  <!-- Connectors: Combined footing to sub-types -->
-  <g fill="none" stroke="#388e3c" stroke-width="1.8" stroke-linejoin="round">
-    <line x1="156" y1="358" x2="156" y2="424" stroke-linecap="square"/>
-    <line x1="156" y1="384" x2="180" y2="384" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
-    <line x1="156" y1="424" x2="180" y2="424" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
+  <!-- Level 1: Category boxes -->
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <rect x="233" y="152" width="180" height="64" rx="10" fill="url(#blue-box-grad)" stroke="#4f7bb8" stroke-width="2.2" filter="url(#shadow)"/>
+    <text x="323.0" y="180.0" font-size="16" font-weight="700" fill="#0f2544">Shallow</text>
+    <text x="323.0" y="199.5" font-size="16" font-weight="700" fill="#0f2544">Foundation</text>
+
+    <rect x="750" y="152" width="180" height="64" rx="10" fill="url(#blue-box-grad)" stroke="#4f7bb8" stroke-width="2.2" filter="url(#shadow)"/>
+    <text x="840.0" y="180.0" font-size="16" font-weight="700" fill="#0f2544">Deep</text>
+    <text x="840.0" y="199.5" font-size="16" font-weight="700" fill="#0f2544">Foundation</text>
   </g>
 
-  <!-- Connectors: Deep Foundation Types to children -->
-  <g fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round">
-    <line x1="102" y1="566" x2="102" y2="708" stroke-linecap="square"/>
-    <line x1="102" y1="604" x2="126" y2="604" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
-    <line x1="102" y1="656" x2="126" y2="656" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
-    <line x1="102" y1="708" x2="126" y2="708" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
+  <!-- Level 2: Foundation type boxes -->
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <rect x="20" y="282" width="114" height="72" rx="9" fill="url(#green-grad)" stroke="#5b9a43" stroke-width="2" filter="url(#shadow)"/>
+    <text x="77.0" y="306.0" font-size="12.5" font-weight="600" fill="#193314">Isolated</text>
+    <text x="77.0" y="322.5" font-size="12.5" font-weight="600" fill="#193314">Spread</text>
+    <text x="77.0" y="339.0" font-size="12.5" font-weight="600" fill="#193314">Footing</text>
+    <rect x="143" y="282" width="114" height="72" rx="9" fill="url(#green-grad)" stroke="#5b9a43" stroke-width="2" filter="url(#shadow)"/>
+    <text x="200.0" y="314.2" font-size="12.5" font-weight="600" fill="#193314">Wall</text>
+    <text x="200.0" y="330.8" font-size="12.5" font-weight="600" fill="#193314">Footing</text>
+    <rect x="266" y="282" width="114" height="72" rx="9" fill="url(#green-grad)" stroke="#5b9a43" stroke-width="2" filter="url(#shadow)"/>
+    <text x="323.0" y="314.2" font-size="12.5" font-weight="600" fill="#193314">Combined</text>
+    <text x="323.0" y="330.8" font-size="12.5" font-weight="600" fill="#193314">Footing</text>
+    <rect x="389" y="282" width="114" height="72" rx="9" fill="url(#green-grad)" stroke="#5b9a43" stroke-width="2" filter="url(#shadow)"/>
+    <text x="446.0" y="314.2" font-size="12.5" font-weight="600" fill="#193314">Cantilever or</text>
+    <text x="446.0" y="330.8" font-size="12.5" font-weight="600" fill="#193314">Strap Footing</text>
+    <rect x="512" y="282" width="114" height="72" rx="9" fill="url(#green-grad)" stroke="#5b9a43" stroke-width="2" filter="url(#shadow)"/>
+    <text x="569.0" y="314.2" font-size="12.5" font-weight="600" fill="#193314">Raft or Mat</text>
+    <text x="569.0" y="330.8" font-size="12.5" font-weight="600" fill="#193314">Foundation</text>
+    <rect x="660" y="282" width="114" height="72" rx="9" fill="url(#green-grad)" stroke="#5b9a43" stroke-width="2" filter="url(#shadow)"/>
+    <text x="717.0" y="314.2" font-size="12.5" font-weight="600" fill="#193314">Pile</text>
+    <text x="717.0" y="330.8" font-size="12.5" font-weight="600" fill="#193314">Foundation</text>
+    <rect x="783" y="282" width="114" height="72" rx="9" fill="url(#green-grad)" stroke="#5b9a43" stroke-width="2" filter="url(#shadow)"/>
+    <text x="840.0" y="314.2" font-size="12.5" font-weight="600" fill="#193314">Pier</text>
+    <text x="840.0" y="330.8" font-size="12.5" font-weight="600" fill="#193314">Foundation</text>
+    <rect x="906" y="282" width="114" height="72" rx="9" fill="url(#green-grad)" stroke="#5b9a43" stroke-width="2" filter="url(#shadow)"/>
+    <text x="963.0" y="306.0" font-size="12.5" font-weight="600" fill="#193314">Caisson /</text>
+    <text x="963.0" y="322.5" font-size="12.5" font-weight="600" fill="#193314">Well</text>
+    <text x="963.0" y="339.0" font-size="12.5" font-weight="600" fill="#193314">Foundation</text>
   </g>
 
-  <!-- Level 0: Root box -->
-  <rect x="28" y="24" width="484" height="50" rx="7" fill="#1b5e20"/>
-  <text x="270" y="55" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="700" fill="#ffffff" text-anchor="middle">Types of Foundation</text>
-
-  <!-- Level 1A: Shallow Foundation Types -->
-  <rect x="78" y="98" width="434" height="46" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-  <text x="295" y="126.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1b5e20" text-anchor="middle">Shallow Foundation Types</text>
-
-  <!-- Level 2A: Shallow Foundation child boxes -->
-  <g font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#1c2a21" text-anchor="middle">
-    <rect x="130" y="162" width="382" height="40" rx="6" fill="#ffffff" stroke="#388e3c" stroke-width="1.6"/>
-    <text x="321" y="187">Isolated spread footing / Column footing</text>
-
-    <rect x="130" y="214" width="382" height="40" rx="6" fill="#ffffff" stroke="#388e3c" stroke-width="1.6"/>
-    <text x="321" y="239">Spread footing of wall</text>
-
-    <rect x="130" y="266" width="382" height="40" rx="6" fill="#ffffff" stroke="#388e3c" stroke-width="1.6"/>
-    <text x="321" y="291">Strap footing / Cantilever footing</text>
-
-    <rect x="130" y="318" width="382" height="40" rx="6" fill="#f6fdf6" stroke="#2e7d32" stroke-width="1.8"/>
-    <text x="321" y="343" font-weight="700" fill="#18341e">Combined footing</text>
-
-    <rect x="130" y="454" width="382" height="40" rx="6" fill="#ffffff" stroke="#388e3c" stroke-width="1.6"/>
-    <text x="321" y="479">Raft / Mat foundation</text>
-  </g>
-
-  <!-- Level 3A: Combined footing sub-types -->
-  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f3324" text-anchor="middle">
-    <rect x="184" y="368" width="328" height="32" rx="5" fill="#f4faf5" stroke="#43a047" stroke-width="1.5"/>
-    <text x="348" y="389">Rectangular</text>
-
-    <rect x="184" y="408" width="328" height="32" rx="5" fill="#f4faf5" stroke="#43a047" stroke-width="1.5"/>
-    <text x="348" y="429">Trapezoidal</text>
-  </g>
-
-  <!-- Level 1B: Deep Foundation Types -->
-  <rect x="78" y="520" width="434" height="46" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-  <text x="295" y="548.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1b5e20" text-anchor="middle">Deep Foundation Types</text>
-
-  <!-- Level 2B: Deep Foundation child boxes -->
-  <g font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#1c2a21" text-anchor="middle">
-    <rect x="130" y="584" width="382" height="40" rx="6" fill="#ffffff" stroke="#388e3c" stroke-width="1.6"/>
-    <text x="321" y="609">Pile foundation</text>
-
-    <rect x="130" y="636" width="382" height="40" rx="6" fill="#ffffff" stroke="#388e3c" stroke-width="1.6"/>
-    <text x="321" y="661">Pier foundation</text>
-
-    <rect x="130" y="688" width="382" height="40" rx="6" fill="#ffffff" stroke="#388e3c" stroke-width="1.6"/>
-    <text x="321" y="713">Well foundation</text>
+  <!-- Level 3: Combined footing sub-types -->
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <rect x="207" y="400" width="108" height="40" rx="7" fill="url(#mint-grad)" stroke="#6ea856" stroke-width="1.7" filter="url(#shadow-sm)"/>
+    <text x="261.0" y="424.5" font-size="12.5" font-weight="600" fill="#1e3d18">Rectangular</text>
+    <rect x="331" y="400" width="108" height="40" rx="7" fill="url(#mint-grad)" stroke="#6ea856" stroke-width="1.7" filter="url(#shadow-sm)"/>
+    <text x="385.0" y="424.5" font-size="12.5" font-weight="600" fill="#1e3d18">Trapezoidal</text>
   </g>
 </svg>

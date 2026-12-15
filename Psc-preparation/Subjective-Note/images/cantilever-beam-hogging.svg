@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">Cantilever Beam Showing Hogging Moment</title>
+  <desc id="desc">Cantilever concrete beam fixed at the left wall under uniformly distributed load deflecting downward in hogging bending. The top fiber is in tension and the bottom fiber is in compression, with main tension reinforcement steel placed near the top face.</desc>
+  <defs>
+    <marker id="load-arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1565c0"/>
+    </marker>
+    <pattern id="wall-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="678" height="308" rx="8" fill="#ffffff" stroke="#d8e5da" stroke-width="1.5"/>
+
+  <text x="340" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1b5e20">Cantilever Beam – Hogging Moment (−)</text>
+
+  <!-- UDL bar & arrows -->
+  <line x1="150" y1="62" x2="560" y2="62" stroke="#1565c0" stroke-width="1.8"/>
+  <text x="355" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1565c0">Uniformly Distributed Load (w)</text>
+  <line x1="150" y1="62" x2="150" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="191" y1="62" x2="191" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="232" y1="62" x2="232" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="273" y1="62" x2="273" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="314" y1="62" x2="314" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="355" y1="62" x2="355" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="396" y1="62" x2="396" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="437" y1="62" x2="437" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="478" y1="62" x2="478" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="519" y1="62" x2="519" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+  <line x1="560" y1="62" x2="560" y2="96" stroke="#1565c0" stroke-width="1.7" marker-end="url(#load-arrow)"/>
+
+  <!-- Fixed wall on left -->
+  <rect x="86" y="66" width="38" height="126" fill="url(#wall-hatch)" stroke="#1e293b" stroke-width="2"/>
+  <line x1="124" y1="66" x2="124" y2="192" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="105" y="208" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#334155">Fixed Support</text>
+
+  <!-- Beam body -->
+  <rect x="124" y="100" width="440" height="58" fill="#eef2f6" stroke="#1e293b" stroke-width="2"/>
+  <!-- Tension (top) / Compression (bottom) strips -->
+  <rect x="125" y="101" width="438" height="27" fill="#fee2e2" opacity="0.55"/>
+  <rect x="125" y="130" width="438" height="27" fill="#dbeafe" opacity="0.55"/>
+  <line x1="124" y1="129" x2="564" y2="129" stroke="#64748b" stroke-width="1.2" stroke-dasharray="6 4"/>
+
+  <!-- Tension reinforcement at TOP extending into wall -->
+  <line x1="98" y1="109" x2="554" y2="109" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>
+  <line x1="98" y1="109" x2="98" y2="144" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>
+
+  <text x="344" y="124" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Tension Zone (Top)</text>
+  <text x="344" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1e40af">Compression Zone (Bottom)</text>
+
+  <!-- Main steel callout -->
+  <line x1="556" y1="109" x2="576" y2="102" stroke="#c62828" stroke-width="1.4"/>
+  <text x="580" y="99" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#c62828">Main steel</text>
+  <text x="580" y="113" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#c62828">(top fiber)</text>
+
+  <!-- Hogging deflected curve -->
+  <line x1="124" y1="220" x2="564" y2="220" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <path d="M 124 220 C 260 220 420 236 564 268" fill="none" stroke="#2e7d32" stroke-width="2.6"/>
+  <rect x="112" y="206" width="12" height="28" fill="url(#wall-hatch)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="344" y="264" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Hogging Deflection (− Moment, convex upward)</text>
+
+  <!-- Subtle watermark -->
+  <text x="340" y="175" text-anchor="middle" transform="rotate(-14 340 175)" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#64748b" opacity="0.11">arunpanthi.com.np</text>
+  <!-- Footer bar -->
+  <line x1="20" y1="280" x2="660" y2="280" stroke="#d8e5da" stroke-width="1.2"/>
+  <text x="656" y="299" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1b5e20">arunpanthi.com.np</text>
+</svg>

@@ -38,6 +38,7 @@
         .math-inline { font-family: Georgia, "Times New Roman", serif; }
         .eq-boxed { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px; border: 1.8px solid #1b5e20; background: #ffffff; border-radius: 6px; padding: 8px 14px; margin: 2px auto; }
         .eq-step { margin: 8px 0; }
+        .bracket { font-size: 2.15em; font-weight: 300; line-height: 0.9; font-family: Georgia, "Times New Roman", serif; }
         .table-scroll { max-width: 100%; overflow-x: auto; }
         .table-scroll table { min-width: 460px; }
         .table-scroll caption { font-weight: 700; text-align: left; padding: 8px 0; }
@@ -655,6 +656,117 @@
                     <span><i>P</i><sub>p</sub></span>
                     <span>=</span>
                     <span>(<i>P</i><sub>p</sub>)<sub><i>&gamma;</i></sub> + (<i>P</i><sub>p</sub>)<sub><i>q</i></sub> + (<i>P</i><sub>p</sub>)<sub><i>c</i></sub></span>
+                </div>
+            </div>
+
+            <h4 class="topic-title">Substituting <span class="math-inline"><i>P</i><sub>p</sub></span> into <span class="math-inline"><i>q</i><sub>ult</sub></span> and Separating Terms</h4>
+            <p>Putting the value of <span class="math-inline"><i>P</i><sub>p</sub> = (<i>P</i><sub>p</sub>)<sub><i>&gamma;</i></sub> + (<i>P</i><sub>p</sub>)<sub><i>q</i></sub> + (<i>P</i><sub>p</sub>)<sub><i>c</i></sub></span> into the equation <span class="math-inline"><i>q</i><sub>ult</sub> = (2<i>P</i><sub>p</sub> / <i>B</i>) + <i>C</i><sub>a</sub> &times; tan <i>&phi;</i> &minus; (<i>&gamma;</i> &middot; <i>B</i> / 4) tan <i>&phi;</i></span>:</p>
+            <div class="formula">
+                <div class="math-eq eq-step" aria-label="q ult equals 2 times [(P p) gamma plus (P p) q plus (P p) c] divided by B plus C a times tan phi minus (gamma dot B divided by 4) tan phi">
+                    <span><i>q</i><sub>ult</sub></span>
+                    <span>=</span>
+                    <span class="frac">
+                        <span class="num">2[(<i>P</i><sub>p</sub>)<sub><i>&gamma;</i></sub> + (<i>P</i><sub>p</sub>)<sub><i>q</i></sub> + (<i>P</i><sub>p</sub>)<sub><i>c</i></sub>]</span>
+                        <span class="den"><i>B</i></span>
+                    </span>
+                    <span>+ <i>C</i><sub>a</sub> &times; tan <i>&phi;</i> &minus;</span>
+                    <span class="frac">
+                        <span class="num"><i>&gamma;</i> &middot; <i>B</i></span>
+                        <span class="den">4</span>
+                    </span>
+                    <span>tan <i>&phi;</i></span>
+                </div>
+                <div class="math-eq eq-step" aria-label="or q ult equals 2 (P p) gamma divided by B plus 2 (P p) q divided by B plus 2 (P p) c divided by B plus C a times tan phi minus (gamma dot B divided by 4) tan phi">
+                    <span>or,&nbsp;</span>
+                    <span><i>q</i><sub>ult</sub></span>
+                    <span>=</span>
+                    <span class="frac">
+                        <span class="num">2(<i>P</i><sub>p</sub>)<sub><i>&gamma;</i></sub></span>
+                        <span class="den"><i>B</i></span>
+                    </span>
+                    <span>+</span>
+                    <span class="frac">
+                        <span class="num">2(<i>P</i><sub>p</sub>)<sub><i>q</i></sub></span>
+                        <span class="den"><i>B</i></span>
+                    </span>
+                    <span>+</span>
+                    <span class="frac">
+                        <span class="num">2(<i>P</i><sub>p</sub>)<sub><i>c</i></sub></span>
+                        <span class="den"><i>B</i></span>
+                    </span>
+                    <span>+ <i>C</i><sub>a</sub> &times; tan <i>&phi;</i> &minus;</span>
+                    <span class="frac">
+                        <span class="num"><i>&gamma;</i> &middot; <i>B</i></span>
+                        <span class="den">4</span>
+                    </span>
+                    <span>tan <i>&phi;</i></span>
+                </div>
+            </div>
+
+            <p>Separating the cohesion (<span class="math-inline"><i>c</i></span>), surcharge (<span class="math-inline"><i>q</i></span>), and unit weight (<span class="math-inline"><i>&gamma;</i></span>) terms (taking adhesion <span class="math-inline"><i>C</i><sub>a</sub> = <i>c</i></span>):</p>
+            <div class="formula">
+                <div class="math-eq eq-step" aria-label="q ult equals [2 (P p) c divided by B plus c times tan phi] plus [2 (P p) q divided by B] plus [2 (P p) gamma divided by B minus (gamma dot B divided by 4) tan phi]">
+                    <span><i>q</i><sub>ult</sub></span>
+                    <span>=</span>
+                    <span class="bracket">[</span>
+                    <span class="frac">
+                        <span class="num">2(<i>P</i><sub>p</sub>)<sub><i>c</i></sub></span>
+                        <span class="den"><i>B</i></span>
+                    </span>
+                    <span>+ <i>c</i> &times; tan <i>&phi;</i></span>
+                    <span class="bracket">]</span>
+                    <span>+</span>
+                    <span class="bracket">[</span>
+                    <span class="frac">
+                        <span class="num">2(<i>P</i><sub>p</sub>)<sub><i>q</i></sub></span>
+                        <span class="den"><i>B</i></span>
+                    </span>
+                    <span class="bracket">]</span>
+                    <span>+</span>
+                    <span class="bracket">[</span>
+                    <span class="frac">
+                        <span class="num">2(<i>P</i><sub>p</sub>)<sub><i>&gamma;</i></sub></span>
+                        <span class="den"><i>B</i></span>
+                    </span>
+                    <span>&minus;</span>
+                    <span class="frac">
+                        <span class="num"><i>&gamma;</i> &middot; <i>B</i></span>
+                        <span class="den">4</span>
+                    </span>
+                    <span>tan <i>&phi;</i></span>
+                    <span class="bracket">]</span>
+                </div>
+                <div class="math-eq eq-step" aria-label="or q ult equals c times [2 times (P p) c divided by (B times c) plus tan phi] plus q times [2 (P p) q divided by (q times B)] plus 0.5 B gamma times [4 (P p) gamma divided by (gamma times B squared) minus tan phi divided by 2]">
+                    <span>or,&nbsp;</span>
+                    <span><i>q</i><sub>ult</sub></span>
+                    <span>=</span>
+                    <span><i>c</i></span>
+                    <span class="bracket">[</span>
+                    <span class="frac">
+                        <span class="num">2 &times; (<i>P</i><sub>p</sub>)<sub><i>c</i></sub></span>
+                        <span class="den"><i>B</i> &times; <i>c</i></span>
+                    </span>
+                    <span>+ tan <i>&phi;</i></span>
+                    <span class="bracket">]</span>
+                    <span>+ <i>q</i></span>
+                    <span class="bracket">[</span>
+                    <span class="frac">
+                        <span class="num">2(<i>P</i><sub>p</sub>)<sub><i>q</i></sub></span>
+                        <span class="den"><i>q</i> &times; <i>B</i></span>
+                    </span>
+                    <span class="bracket">]</span>
+                    <span>+ 0.5 <i>B</i><i>&gamma;</i></span>
+                    <span class="bracket">[</span>
+                    <span class="frac">
+                        <span class="num">4(<i>P</i><sub>p</sub>)<sub><i>&gamma;</i></sub></span>
+                        <span class="den"><i>&gamma;</i> &times; <i>B</i><sup>2</sup></span>
+                    </span>
+                    <span>&minus;</span>
+                    <span class="frac">
+                        <span class="num">tan <i>&phi;</i></span>
+                        <span class="den">2</span>
+                    </span>
+                    <span class="bracket">]</span>
                 </div>
             </div>
 

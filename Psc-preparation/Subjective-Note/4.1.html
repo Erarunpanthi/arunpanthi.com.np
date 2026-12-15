@@ -335,6 +335,34 @@
 
             <h4 class="topic-title">2. Braking Distance</h4>
             <p>Braking distance is the distance travelled by the vehicle after the application of the brake until the instant of its stopping. It is dependent on the coefficient of longitudinal friction, the gradient of the road, and the efficiency of the brake.</p>
+            <p>Braking distance (<em>L</em><sub>brake</sub>) on a levelled road is found by equating the kinetic energy of the vehicle with the frictional resistance offered by the road:</p>
+            <div class="formula">
+                <div class="math-eq" aria-label="One half m v squared equals F f times L brake">
+                    <span class="frac"><span class="num">1</span><span class="den">2</span></span>
+                    <span>&times; <em>m</em> &times; <em>v</em><sup>2</sup></span>
+                    <span>=</span>
+                    <span><em>F</em><sub>f</sub> &times; <em>L</em><sub>brake</sub></span>
+                </div>
+                <div class="math-eq" aria-label="One half m v squared equals f times m times g times L">
+                    <span class="frac"><span class="num">1</span><span class="den">2</span></span>
+                    <span>&times; <em>m</em> &times; <em>v</em><sup>2</sup></span>
+                    <span>=</span>
+                    <span><em>f</em> &times; <em>m</em> &times; <em>g</em> &times; <em>L</em></span>
+                </div>
+                <div class="math-eq" aria-label="L equals v squared divided by 2 g f">
+                    <strong><em>L</em></strong>
+                    <strong>=</strong>
+                    <span class="frac"><span class="num"><strong><em>v</em><sup>2</sup></strong></span><span class="den"><strong>2 &times; <em>g</em> &times; <em>f</em></strong></span></span>
+                </div>
+            </div>
+            <p>For road surfaces with gradients:</p>
+            <div class="formula">
+                <div class="math-eq" aria-label="L equals v squared divided by 2 g times (f plus or minus n)">
+                    <strong><em>L</em></strong>
+                    <strong>=</strong>
+                    <span class="frac"><span class="num"><strong><em>v</em><sup>2</sup></strong></span><span class="den"><strong>2 &times; <em>g</em> &times; (<em>f</em> &plusmn; <em>n</em>)</strong></span></span>
+                </div>
+            </div>
 
             <h4 class="topic-title">Formula for Stopping Sight Distance (SSD)</h4>
             <div class="formula">
@@ -351,11 +379,19 @@
             </div>
             <p>Where:</p>
             <ul>
-                <li><strong>V</strong> = design speed (km/h).</li>
+                <li><strong>v</strong> = speed of the vehicle (m/s) in the derivation above; <strong>V</strong> = design speed (km/h) in the SSD formula.</li>
                 <li><strong>t</strong> = reaction time of the driver (s), generally taken as 2.5 s.</li>
                 <li><strong>f</strong> = coefficient of longitudinal friction.</li>
                 <li><strong>n</strong> = longitudinal gradient of the road (in decimal; <strong>+</strong> for ascending and <strong>&minus;</strong> for descending).</li>
             </ul>
+
+            <div class="note-box">
+                <p><strong>SSD for Different Lane Conditions:</strong></p>
+                <ol type="i">
+                    <li>Stopping sight distance when there are two lanes = <strong>SSD</strong></li>
+                    <li>Stopping sight distance for two-way traffic with a single lane = <strong>2 &times; SSD</strong></li>
+                </ol>
+            </div>
         </section>
 
         <section>

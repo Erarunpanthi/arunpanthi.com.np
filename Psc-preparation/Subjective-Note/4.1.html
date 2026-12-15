@@ -28,6 +28,10 @@
         .note-figure img { width: 100%; max-width: 700px; height: auto; margin: 0 auto; }
         .note-figure figcaption { margin-top: 8px; font-size: 14px; font-weight: 700; }
         .formula { padding: 12px; margin: 12px 0; background: #f6fdf6; border-left: 3px solid #388e3c; overflow-x: auto; }
+        .math-eq { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; padding: 6px 0; }
+        .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.25; }
+        .frac > .num { padding: 0 6px 3px; border-bottom: 1.5px solid #1f2937; }
+        .frac > .den { padding: 3px 6px 0; }
         .road-class-table table { width: 100%; border-collapse: collapse; }
         .road-class-table th, .road-class-table td { padding: 9px 11px; text-align: center; border: 1px solid #fff; }
         .road-class-table--blue thead th, .road-class-table--blue tbody th { color: #fff; background: #4777c1; }
@@ -327,7 +331,31 @@
             <div class="formula">
                 <p><strong>Lag distance = Design speed &times; Reaction time</strong></p>
             </div>
-            <p>The reaction time of the driver is the time required by the driver to analyse the situation and apply the brake.</p>
+            <p>The reaction time of the driver is the time required by the driver to analyse the situation and apply the brake. It is generally taken as <strong>2.5 seconds</strong>.</p>
+
+            <h4 class="topic-title">2. Braking Distance</h4>
+            <p>Braking distance is the distance travelled by the vehicle after the application of the brake until the instant of its stopping. It is dependent on the coefficient of longitudinal friction, the gradient of the road, and the efficiency of the brake.</p>
+
+            <h4 class="topic-title">Formula for Stopping Sight Distance (SSD)</h4>
+            <div class="formula">
+                <div class="math-eq" aria-label="SSD equals 0.278 times V times t plus V squared divided by 254 times (f plus or minus n)">
+                    <em>SSD</em>
+                    <span>=</span>
+                    <span>0.278 &times; <em>V</em> &times; <em>t</em></span>
+                    <span>+</span>
+                    <span class="frac">
+                        <span class="num"><em>V</em><sup>2</sup></span>
+                        <span class="den">254 &times; (<em>f</em> &plusmn; <em>n</em>)</span>
+                    </span>
+                </div>
+            </div>
+            <p>Where:</p>
+            <ul>
+                <li><strong>V</strong> = design speed (km/h).</li>
+                <li><strong>t</strong> = reaction time of the driver (s), generally taken as 2.5 s.</li>
+                <li><strong>f</strong> = coefficient of longitudinal friction.</li>
+                <li><strong>n</strong> = longitudinal gradient of the road (in decimal; <strong>+</strong> for ascending and <strong>&minus;</strong> for descending).</li>
+            </ul>
         </section>
 
         <section>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://arunpanthi.com.np/Psc-preparation/Test/1.1-5">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepal Census 2021 Practice Questions | PSC Exam</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="/css/Mock_Test.css">
+<link rel="stylesheet" href="/assets/fontawesome/css/all.min.css?v=20260924">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+<span class="brand" id="navbar-brand">Nepal Census 2021 Practice Questions </span>
+<span class="timer-display" id="timer-display" style="display:none;">--:--</span>
+</nav>
+
+
+<div id="warning-modal" class="modal-overlay" style="display: none;">
+<div class="modal-dialog">
+<div class="warning-icon">⚠️</div>
+<h3>Unanswered Questions</h3>
+<p>You haven't answered all the questions.</p>
+<span class="unanswered-count" id="modal-unanswered-count">0 unanswered</span>
+<p style="margin-top:8px;"><strong>⚠ This test cannot be retaken once submitted!</strong></p>
+<div class="modal-buttons">
+<button class="btn-cancel" id="btn-modal-cancel">Cancel</button>
+<button class="btn-submit-warning" id="btn-modal-submit">Submit Anyway</button>
+</div>
+</div>
+</div>
+
+<div id="pre-test-section">
+<div class="hero" id="hero-card">
+<h1 id="hero-set-name">Loading...</h1>
+<p class="set-details" id="hero-details"></p>
+<div class="set-meta">
+<div class="meta-item"><span id="hero-q-count">0</span> Questions</div>
+<div class="meta-item"><span id="hero-time">0:00</span> Time (min)</div>
+</div>
+<button class="btn-start" id="btn-start-test">🚀 Start Test</button>
+<p style="margin-top:10px;font-size:0.85rem;opacity:0.8;" id="hero-note"></p>
+</div>
+</div>
+
+<div id="test-section" style="display:none;">
+<div class="test-container">
+<div class="question-area">
+<div class="question-card">
+<div class="q-number" id="q-number-label">QUESTION 1</div>
+<div class="q-text" id="q-text">Loading question...</div>
+<ul class="options-list" id="options-list"></ul>
+</div>
+<div class="nav-buttons">
+<div class="nav-left"><button class="btn-nav" id="btn-prev">◀ Previous</button></div>
+<div class="nav-center"><button class="btn-submit" id="btn-submit-test">✅ Submit Test</button></div>
+<div class="nav-right"><button class="btn-nav" id="btn-next">Next ▶</button></div>
+</div>
+</div>
+<aside class="sidebar">
+<h3>📋 Question </h3>
+<div class="total-questions" id="sidebar-total">Total: 0</div>
+<div class="answered-count">Answered: <strong id="sidebar-answered-num">0</strong></div>
+<div class="q-grid" id="q-grid"></div>
+<div class="legend">
+<span><span class="dot-sample blue"></span> Answered</span>
+<span><span class="dot-sample gray"></span> Unanswered</span>
+</div>
+</aside>
+</div>
+</div>
+
+<div id="results-section" style="display:none;">
+<div class="results-container">
+<div class="results-header">
+<h2 style="color:#2E7D32;">📊 Test Results</h2>
+<p style="color:#666;" id="results-set-name"></p>
+<div class="score-circle">
+<span class="score-num" id="results-score">0</span>
+<span class="score-denom" id="results-denom">/ 0</span>
+</div>
+<div class="percentage" id="results-percentage">0%</div>
+<p style="margin-top:8px;color:#888;font-size:0.9rem;" id="results-time-taken"></p>
+</div>
+<div id="results-detail"></div>
+</div>
+</div>
+<script src="/js/Mock_Test.js"></script>
+<script>
+(function() {
+    console.log('Inline script running');
+    const questionSet = {
+        name: 'Nepal Census 2021 (National Report) - Practice Questions',
+        details: '40 important multiple choice questions from the National Population and Housing Census 2021 National Report covering population size and structure, households, housing and living conditions, migration, education and fertility, and employment in Nepal.',
+        questions: [
+            { question: 'What was the total population of Nepal as per the census day (25 November 2021)?', options: ['26,494,504', '28,164,578', '29,164,578', '30,164,578'], correct: 2 },
+            { question: 'What was the sex ratio in Nepal as per the 2021 Census?', options: ['94.16 males per 100 females', '95.59 males per 100 females', '96.15 males per 100 females', '97.59 males per 100 females'], correct: 1 },
+            { question: 'Which of the following pairs correctly shows the number of males and females in Nepal in 2021?', options: ['Males: 14,253,551; Females: 14,911,027', 'Males: 14,911,027; Females: 14,253,551', 'Males: 14,153,551; Females: 14,912,027', 'Males: 14,553,251; Females: 14,511,092'], correct: 0 },
+            { question: "How many individuals were reported as 'other gender' in the 2021 Census?", options: ['2,298 (0.01 percent)', '2,928 (0.01 percent)', '2,982 (0.01 percent)', '3,928 (0.01 percent)'], correct: 1 },
+            { question: "The highest share of 'other gender' population was recorded in which province?", options: ['Karnali (32.7%)', 'Bagmati (32.7%)', 'Lumbini (32.7%)', 'Madhesh (32.7%)'], correct: 1 },
+            { question: "What was Nepal's annual average population growth rate in 2021?", options: ['1.35 percent', '0.92 percent', '1.02 percent', '0.95 percent'], correct: 1 },
+            { question: 'Which district recorded the highest annual average population growth rate in 2021?', options: ['Ramechhap (3.35%)', 'Bhaktapur (3.35%)', 'Manang (3.35%)', 'Kathmandu (3.35%)'], correct: 1 },
+            { question: "What was Nepal's population density in 2021 (persons per square kilometre)?", options: ['180', '198', '218', '208'], correct: 1 },
+            { question: 'Which ecological belt had the highest population density in 2021?', options: ['Hill region (460)', 'Mountain region (460)', 'Tarai region (460)', 'Tarai region (34)'], correct: 2 },
+            { question: 'Which district had the highest population density in 2021?', options: ['Manang (5,169)', 'Kathmandu (5,169)', 'Morang (5,169)', 'Rupandehi (5,169)'], correct: 1 },
+            { question: "What percentage of Nepal's total population was in the 15–59 age group in 2021?", options: ['56.96 percent', '61.96 percent', '60.96 percent', '62.96 percent'], correct: 1 },
+            { question: 'Which pair shows the share of population aged below 14 years and 60 years or above in 2021?', options: ['Below 14: 27.83%; 60+: 10.21%', 'Below 14: 10.21%; 60+: 27.83%', 'Below 14: 27.83%; 60+: 11.21%', 'Below 14: 28.83%; 60+: 10.21%'], correct: 0 },
+            { question: 'What was the total number of households in Nepal in 2021?', options: ['5,427,302', '6,466,937', '6,666,937', '6,669,937'], correct: 2 },
+            { question: 'What was the average household size in Nepal in 2021?', options: ['4.88 persons', '4.37 persons', '4.73 persons', '4.47 persons'], correct: 1 },
+            { question: 'Which ecological belt recorded the highest average household size in 2021?', options: ['Mountain (4.33)', 'Hill (3.99)', 'Tarai (4.73)', 'Tarai (3.99)'], correct: 2 },
+            { question: 'What was the population in urban municipalities in 2021?', options: ['63.19 percent', '66.17 percent', '61.17 percent', '68.17 percent'], correct: 1 },
+            { question: 'Which district had the highest total population in 2021?', options: ['Manang (2,041,587)', 'Rupandehi (2,041,587)', 'Kathmandu (2,041,587)', 'Morang (2,041,587)'], correct: 2 },
+            { question: 'What was the lowest population recorded in any district of Nepal in 2021?', options: ['5,658 (Manang)', '6,558 (Manang)', '5,658 (Mustang)', '5,658 (Dolpa)'], correct: 0 },
+            { question: 'Which province had the highest share of population in 2021?', options: ['Madhesh (20.97%)', 'Bagmati (20.97%)', 'Karnali (20.97%)', 'Koshi (20.97%)'], correct: 1 },
+            { question: 'What was the share of population in the Tarai region in 2021?', options: ['53.61 percent (15,634,006)', '40.31 percent (15,634,006)', '60.31 percent (15,634,006)', '53.61 percent (11,757,624)'], correct: 0 },
+            { question: 'What percentage of households resided in their own housing units in 2021?', options: ['86.0 percent', '82.0 percent', '88.0 percent', '85.3 percent'], correct: 0 },
+            { question: 'Tap/piped water was the main source of drinking water for what percentage of households in 2021?', options: ['47.8 percent', '57.0 percent', '57.8 percent', '47.0 percent'], correct: 1 },
+            { question: 'Which was the second main source of drinking water in 2021?', options: ['Well/hand pump (29.8%)', 'Jar/bottled water (4.6%)', 'Spout (3.9%)', 'River/stream (0.4%)'], correct: 0 },
+            { question: 'What percentage of households usually used wood/firewood as the main cooking fuel in 2021?', options: ['44.3 percent', '51 percent', '64.0 percent', '41.0 percent'], correct: 1 },
+            { question: 'What percentage of households used electricity as the main source of lighting in 2021?', options: ['67.3 percent', '82.2 percent', '92.2 percent', '97.2 percent'], correct: 2 },
+            { question: 'What percentage of households had no toilet facility in 2021?', options: ['38.2 percent', '4.5 percent', '5.5 percent', '9.5 percent'], correct: 1 },
+            { question: 'What percentage of total households had ownership of land/housing unit in the name of a female member in 2021?', options: ['11.8 percent', '23.8 percent', '31.55 percent', '22.8 percent'], correct: 1 },
+            { question: 'What percentage of households had at least one household asset/amenity in 2021?', options: ['3.88 percent', '96.12 percent', '73.15 percent', '92.12 percent'], correct: 1 },
+            { question: 'Which asset was owned by the highest percentage of households in 2021?', options: ['Ordinary mobile phone (73.15%)', 'Smart mobile phone (72.94%)', 'Electric fan (53.1%)', 'Television (49.37%)'], correct: 0 },
+            { question: 'What was the main reason for current migration in Nepal in 2021?', options: ['Work/job (15.2%)', 'Marriage (38.2%)', 'Study/training (7.8%)', 'Natural disaster (0.7%)'], correct: 1 },
+            { question: "What was Nepal's literacy rate for the population aged 5 years and above in 2021?", options: ['65.9 percent', '76.2 percent', '69.4 percent', '83.6 percent'], correct: 1 },
+            { question: 'What was the female literacy rate in 2021?', options: ['57.4 percent', '69.4 percent', '73.4 percent', '75.1 percent'], correct: 1 },
+            { question: 'What percentage of the ever-married population aged 10+ had their first marriage between ages 18–20?', options: ['22.3 percent', '7.0 percent', '34.4 percent', '33.0 percent'], correct: 2 },
+            { question: 'What was the median age at first marriage in Nepal as per the 2021 Census?', options: ['19 years (Male: 21; Female: 18)', '20 years (Male: 21; Female: 19)', '19 years (Male: 18; Female: 21)', '21 years (Male: 21; Female: 20)'], correct: 0 },
+            { question: 'What percentage of the population had one or more types of disability in 2021?', options: ['1.94 percent', '2.2 percent', '2.4 percent', '3.2 percent'], correct: 1 },
+            { question: 'What percentage of the ever-married women aged 15–49 had no children ever born in 2021?', options: ['12.0 percent', '23.1 percent', '33.0 percent', '0.1 percent'], correct: 0 },
+            { question: 'What was the Maternal Mortality Ratio in Nepal as per the 2021 Census?', options: ['121 per 100,000 live births', '151 per 100,000 live births', '151 per 1,000 live births', '191 per 100,000 live births'], correct: 1 },
+            { question: 'What percentage of children below 18 years lived with both parents in 2021?', options: ['77.9 percent', '17.1 percent', '1.0 percent', '3.0 percent'], correct: 0 },
+            { question: 'What was the share of the economically active population (aged 10+) in Nepal in 2021?', options: ['55.5 percent', '65.5 percent', '75.5 percent', '65.3 percent'], correct: 1 },
+            { question: 'Among those engaged in economic activities, which occupation group had the highest share?', options: ['Elementary workers (23.0%)', 'Service and sales workers (5.8%)', 'Agriculture, forestry and fishery skilled workers (50.1%)', 'Managers (5.1%)'], correct: 2 },
+        ]
+    };
+
+
+console.log('questionSet defined');
+    startTest(questionSet);
+    console.log('startTest called');
+})(); 
+</script>
+<script src="/js/text-protect.js" defer></script>
+<script src="/js/logo.js?v=20261101"></script>
+</body>
+</html>

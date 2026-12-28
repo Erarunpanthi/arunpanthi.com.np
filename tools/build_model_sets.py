@@ -19,8 +19,10 @@ from pathlib import Path
 from model_sets_figures import figure_content_key, make_figure
 from model_sets_bank import (
     general_knowledge,
-    mirror_real,
+    indiabix_reasoning,
+    real_figures,
     reasoning_math,
+    testbook_civil,
     tech_geotech,
     tech_highway,
     tech_hydraulics,
@@ -33,17 +35,28 @@ ROOT = Path(__file__).resolve().parents[1]
 SET_DIR = ROOT / "Psc-preparation" / "model-exam-sets" / "Set"
 
 # topic -> (bank, label)
+# Testbook civil MCQs supplement the existing technical banks.
+# Indiabix reasoning replaces the generated reasoning questions.
 TECH_TOPICS = [
-    ("structural", tech_structural.Q),
+    ("structural", testbook_civil.TECH_STRUCTURAL + tech_structural.Q),
     ("geotech", tech_geotech.Q),
-    ("survey", tech_survey.Q),
-    ("hydraulics", tech_hydraulics.Q),
+    ("survey", testbook_civil.TECH_SURVEYING + tech_survey.Q),
+    ("hydraulics", testbook_civil.TECH_HYDRAULICS + tech_hydraulics.Q),
     ("highway", tech_highway.Q),
-    ("management", tech_management.Q),
+    ("management", testbook_civil.TECH_MANAGEMENT + tech_management.Q),
 ]
 
+# Extra testbook civil banks (concrete, environment) — add to structural topic
+TECH_TOPICS[0] = (
+    "structural",
+    testbook_civil.TECH_STRUCTURAL
+    + testbook_civil.TECH_CONCRETE
+    + testbook_civil.TECH_ENVIRONMENT
+    + tech_structural.Q,
+)
+
 GENERAL = general_knowledge.Q
-REASONING_ALL = reasoning_math.Q
+REASONING_ALL = indiabix_reasoning.REASONING + reasoning_math.Q
 
 # Classify reasoning_math questions by content type. The bank is ordered
 # reasoning-first then math, so we split on a content-based regex that matches
@@ -62,10 +75,20 @@ MATH_PAT = _re.compile(
     r'If \d+%|The number is|\d+/\d+ of|A boat moves)'
 )
 
+# Also filter out trivially-guessable series/number-pattern questions where the
+# answer is always the first option — these are the "easy second answer" IQ
+# questions the user asked to remove.
+SERIES_PAT = _re.compile(
+    r'^(Find the next term:|Find the missing number:)'
+)
+
 def is_math(q_text):
     return bool(MATH_PAT.match(q_text))
 
-REASONING = [q for q in REASONING_ALL if not is_math(q[0])]
+def is_easy_series(q_text):
+    return bool(SERIES_PAT.match(q_text))
+
+REASONING = [q for q in REASONING_ALL if not is_math(q[0]) and not is_easy_series(q[0])]
 MATH = [q for q in REASONING_ALL if is_math(q[0])]
 REASONING_RANGE = slice(0, None)
 MATH_RANGE = slice(0, None)
@@ -114,11 +137,15 @@ def pick_unique(pool, count, used):
             continue
         if any(c[0] == q[0] for c in chosen):
             continue
+        # Skip questions whose correct index is out of range for 4 options
+        correct = q[2] if len(q) == 3 else q[3]
+        if not (0 <= correct <= 3):
+            continue
         chosen.append(q)
     return chosen[:count]
 
 
-def build_set(index, used_global, used_fig_content, real_mirror_pool):
+def build_set(index, used_global, used_fig_content, real_figure_pools):
     used = used_global
 
     # --- Technical: 40 questions, spread across the 6 topics ---
@@ -144,31 +171,29 @@ def build_set(index, used_global, used_fig_content, real_mirror_pool):
     for q in math_questions:
         used.add(q[0])
 
-    # --- Figure questions: 10 spatial reasoning with watermarked figures ---
-    # Mirror kinds use real sourced images (mirror_real.Q); other kinds
-    # use PIL-generated figures from model_sets_figures.
-    mirror_kinds = ("mirror", "mirror_combo", "mirror_word", "mirror_line")
+    # --- Figure questions: 10 spatial reasoning with real sourced figures ---
+    # All figure kinds use real sourced images from real_figures.FIGURES.
+    # When the real pool for a kind is exhausted, fall back to PIL-generated.
     figure_questions = []
     for i in range(10):
         kind = FIG_KINDS[(index * 10 + i) % len(FIG_KINDS)]
         seed = index * 1000 + i * 37 + 17
-        if kind in mirror_kinds:
-            # Try to use a real sourced mirror image first.
-            if real_mirror_pool:
-                rq_text, rq_opts, rq_correct, rq_figure = real_mirror_pool.pop(0)
-                figure_questions.append(
-                    {
-                        "question": rq_text,
-                        "options": list(rq_opts),
-                        "correct": rq_correct,
-                        "figure": rq_figure,
-                    }
-                )
-                continue
-            # Fall back to PIL-generated if real images are exhausted.
-            while figure_content_key(kind, seed) in used_fig_content:
-                seed += 1
-            used_fig_content.add(figure_content_key(kind, seed))
+        real_pool = real_figure_pools.get(kind, [])
+        if real_pool:
+            rq_text, rq_opts, rq_correct, rq_figure = real_pool.pop(0)
+            figure_questions.append(
+                {
+                    "question": rq_text,
+                    "options": list(rq_opts),
+                    "correct": rq_correct,
+                    "figure": rq_figure,
+                }
+            )
+            continue
+        # Fall back to PIL-generated if real images are exhausted.
+        while figure_content_key(kind, seed) in used_fig_content:
+            seed += 1
+        used_fig_content.add(figure_content_key(kind, seed))
         url, correct = make_figure(kind, seed)
         q_text = FIG_STEMS[kind] + url
         figure_questions.append(
@@ -306,9 +331,10 @@ def main():
     SET_DIR.mkdir(parents=True, exist_ok=True)
     used_global = set()
     used_fig_content = set()
-    real_mirror_pool = list(mirror_real.Q)
+    # Build per-kind pools of real sourced figures
+    real_figure_pools = {kind: list(entries) for kind, entries in real_figures.FIGURES.items()}
     for idx in range(6, 26):
-        questions = build_set(idx, used_global, used_fig_content, real_mirror_pool)
+        questions = build_set(idx, used_global, used_fig_content, real_figure_pools)
         assert len(questions) == 100, f"Set {idx} has {len(questions)} questions"
         qs_json = json.dumps(questions, ensure_ascii=False)
         html = HTML_TEMPLATE.replace("{num}", str(idx)).replace("{questions_json}", qs_json)

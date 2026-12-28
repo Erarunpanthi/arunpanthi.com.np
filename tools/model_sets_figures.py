@@ -253,72 +253,186 @@ def fig_embedded(seed):
 
 
 # ----------------------------------------------------------------- mirror ----
+# Mirror-image questions in the style of Examveda / IndiaBIX / Examsbook:
+# alphanumeric combinations, words, and figures with a mirror line. Every
+# candidate is rendered from the same base image so the true mirror
+# (horizontal flip) is guaranteed to be visually distinct from the
+# distractors (reversed order, 180-rotation, vertical flip).
+
+OBJECT_KINDS = ["L-shape", "flag"]
+COMBO_POOL = [
+    "K2A9", "3P7M", "B4D7", "N5Q2", "R8T1", "J6L3",
+    "G9K4", "S2W5", "X7Z1", "C3F8", "D5H6", "M8N2",
+]
+WORD_POOL = ["KITE", "BOOK", "LAMP", "BIRD", "ROSE", "GIFT", "JUMP", "FISH", "TEST", "CAMP"]
+
 
 def _draw_object(draw, cx, cy, kind, fill, outline):
-    if kind == "arrow":
-        pts = [(cx - 40, cy), (cx + 30, cy - 25), (cx + 30, cy + 25)]
-        draw.polygon(pts, fill=fill, outline=outline)
-        draw.rectangle([cx - 40, cy - 10, cx + 30, cy + 10], fill=fill, outline=outline)
-    elif kind == "L-shape":
+    """Draw an asymmetric object. Mirror questions need asymmetry so that
+    mirror, original, vertical-flip and 180-rotation all look different."""
+    if kind == "L-shape":
         draw.rectangle([cx - 40, cy - 40, cx + 10, cy + 40], fill=fill, outline=outline)
         draw.rectangle([cx - 40, cy + 10, cx + 40, cy + 40], fill=fill, outline=outline)
-    elif kind == "T-shape":
-        draw.rectangle([cx - 45, cy - 40, cx + 45, cy - 10], fill=fill, outline=outline)
-        draw.rectangle([cx - 10, cy - 40, cx + 10, cy + 40], fill=fill, outline=outline)
+    elif kind == "flag":
+        # pole + right-pointing flag + base: breaks both symmetries
+        draw.rectangle([cx - 6, cy - 40, cx + 6, cy + 28], fill=fill, outline=outline)
+        draw.polygon([(cx + 6, cy - 40), (cx + 34, cy - 29), (cx + 6, cy - 18)],
+                     fill=fill, outline=outline)
+        draw.rectangle([cx - 14, cy + 24, cx + 14, cy + 40], fill=fill, outline=outline)
     else:
         _shape(draw, cx, cy, 40, kind, fill, outline, rot=25)
 
 
-def _mirror_pts(pts, cx):
-    return [(2 * cx - x, y) for x, y in pts]
+def _render_object(kind, fill, outline, size=100):
+    """Render an object onto its own white square so it can be flipped."""
+    im = Image.new("RGB", (size, size), "white")
+    d = ImageDraw.Draw(im)
+    _draw_object(d, size // 2, size // 2, kind, fill, outline)
+    return im
+
+
+def _object_variants(im):
+    return {
+        "mirror": im.transpose(Image.FLIP_LEFT_RIGHT),
+        "same": im,
+        "flipv": im.transpose(Image.FLIP_TOP_BOTTOM),
+        "rot180": im.transpose(Image.ROTATE_180),
+    }
+
+
+def _render_text(text, size=44):
+    """Render text on a white tile, cropped to the glyph bounding box."""
+    font = _font(size)
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    bbox = probe.textbbox((0, 0), text, font=font)
+    w = bbox[2] - bbox[0] + 24
+    h = bbox[3] - bbox[1] + 24
+    im = Image.new("RGB", (w, h), "white")
+    d = ImageDraw.Draw(im)
+    d.text((12 - bbox[0], 12 - bbox[1]), text, fill="#111111", font=font)
+    return im
 
 
 def fig_mirror(seed):
     """Original asymmetric object; find its mirror image among candidates."""
     rng = _rng(seed)
     img, draw = _new_canvas()
-    kind = rng.choice(["arrow", "L-shape", "T-shape", "star", "triangle"])
+    kind = rng.choice(OBJECT_KINDS)
     fill = rng.choice(FILLS)
     outline = rng.choice(OUTLINES)
-    _draw_object(draw, 150, 140, kind, fill, outline)
-    _label(draw, 70, 200, "Original", 20)
-    variants = ["mirror", "same", "updown", "random"]
+    obj = _render_object(kind, fill, outline)
+    img.paste(obj, (60, 110))
+    _label(draw, 70, 215, "Original", 20)
+    _label(draw, 30, 30, "Which numbered figure is the mirror image", 22)
+    _label(draw, 30, 60, "of the object on the left?", 22)
+    variants = ["mirror", "same", "flipv", "rot180"]
     rng.shuffle(variants)
     correct = variants.index("mirror")
     for j in range(4):
         cx = 110 + j * 140
         cy = 330
-        v = variants[j]
-        if v == "mirror":
-            # draw mirrored object around cx
-            if kind == "arrow":
-                pts = [(cx - 40, cy), (cx + 30, cy - 25), (cx + 30, cy + 25)]
-                mpts = _mirror_pts(pts, cx)
-                draw.polygon(mpts, fill=fill, outline=outline)
-                draw.rectangle([cx + 10, cy - 10, cx + 40, cy + 10], fill=fill, outline=outline)
-            elif kind == "L-shape":
-                draw.rectangle([cx + 10, cy - 40, cx + 40, cy + 40], fill=fill, outline=outline)
-                draw.rectangle([cx - 40, cy + 10, cx + 40, cy + 40], fill=fill, outline=outline)
-            elif kind == "T-shape":
-                draw.rectangle([cx - 45, cy - 40, cx + 45, cy - 10], fill=fill, outline=outline)
-                draw.rectangle([cx - 10, cy - 40, cx + 10, cy + 40], fill=fill, outline=outline)
-            else:
-                _shape(draw, cx, cy, 40, kind, fill, outline, rot=-25)
-        elif v == "same":
-            _draw_object(draw, cx, cy, kind, fill, outline)
-        elif v == "updown":
-            img2 = Image.new("RGB", (120, 120), "white")
-            d2 = ImageDraw.Draw(img2)
-            _draw_object(d2, 60, 60, kind, fill, outline)
-            img2 = img2.transpose(Image.FLIP_TOP_BOTTOM)
-            img.paste(img2, (cx - 60, cy - 60))
-        else:
-            _shape(draw, cx, cy, 38, rng.choice(KINDS), rng.choice(FILLS), rng.choice(OUTLINES), rot=35)
-        _label(draw, cx - 8, cy + 55, str(j + 1), 22)
-    _label(draw, 30, 250, "Which numbered figure is the mirror image", 22)
-    _label(draw, 30, 285, "of the object on the left?", 22)
+        v = _object_variants(obj)[variants[j]]
+        img.paste(v, (cx - 50, cy - 50))
+        _label(draw, cx - 8, cy + 60, str(j + 1), 22)
+    _label(draw, 30, 425, "A. 1    B. 2    C. 3    D. 4", 20)
     _paste_watermark(img)
     return _save(img, f"mirror_{seed}.png"), correct
+
+
+def fig_mirror_combo(seed):
+    """Mirror image of an alphanumeric combination (Examveda/IndiaBIX style)."""
+    rng = _rng(seed)
+    img, draw = _new_canvas()
+    combo = rng.choice(COMBO_POOL)
+    base = _render_text(combo)
+    img.paste(base, (40, 70))
+    _label(draw, 40, 30, "Given combination:", 20)
+    _label(draw, 30, 165, "Choose the alternative which closely resembles", 22)
+    _label(draw, 30, 195, "the mirror image of the given combination:", 22)
+    variants = ["mirror", "rev", "rot180", "flipv"]
+    rng.shuffle(variants)
+    correct = variants.index("mirror")
+    for j in range(4):
+        cx = 80 + j * 140
+        draw.rectangle([cx - 55, 250, cx + 55, 340], outline="#555555", width=2)
+        v = variants[j]
+        if v == "mirror":
+            cand = base.transpose(Image.FLIP_LEFT_RIGHT)
+        elif v == "rev":
+            cand = _render_text(combo[::-1])
+        elif v == "rot180":
+            cand = base.transpose(Image.ROTATE_180)
+        else:
+            cand = base.transpose(Image.FLIP_TOP_BOTTOM)
+        img.paste(cand, (cx - cand.width // 2, 258))
+        _label(draw, cx - 8, 350, str(j + 1), 22)
+    _label(draw, 30, 400, "A. 1    B. 2    C. 3    D. 4", 20)
+    _paste_watermark(img)
+    return _save(img, f"mirror_combo_{seed}.png"), correct
+
+
+def fig_mirror_word(seed):
+    """Mirror image of a word (Examsbook style)."""
+    rng = _rng(seed)
+    img, draw = _new_canvas()
+    word = rng.choice(WORD_POOL)
+    base = _render_text(word, 52)
+    img.paste(base, (150, 60))
+    _label(draw, 30, 25, "Given word:", 20)
+    _label(draw, 30, 165, "Which numbered figure is the mirror image", 22)
+    _label(draw, 30, 195, "of the given word?", 22)
+    variants = ["mirror", "rev", "rot180", "flipv"]
+    rng.shuffle(variants)
+    correct = variants.index("mirror")
+    for j in range(4):
+        cx = 80 + j * 140
+        draw.rectangle([cx - 55, 250, cx + 55, 340], outline="#555555", width=2)
+        v = variants[j]
+        if v == "mirror":
+            cand = base.transpose(Image.FLIP_LEFT_RIGHT)
+        elif v == "rev":
+            cand = _render_text(word[::-1], 52)
+        elif v == "rot180":
+            cand = base.transpose(Image.ROTATE_180)
+        else:
+            cand = base.transpose(Image.FLIP_TOP_BOTTOM)
+        img.paste(cand, (cx - cand.width // 2, 258))
+        _label(draw, cx - 8, 350, str(j + 1), 22)
+    _label(draw, 30, 400, "A. 1    B. 2    C. 3    D. 4", 20)
+    _paste_watermark(img)
+    return _save(img, f"mirror_word_{seed}.png"), correct
+
+
+def fig_mirror_line(seed):
+    """Object with a mirror placed on a vertical line; pick the mirror image."""
+    rng = _rng(seed)
+    img, draw = _new_canvas()
+    kind = rng.choice(OBJECT_KINDS)
+    fill = rng.choice(FILLS)
+    outline = rng.choice(OUTLINES)
+    obj = _render_object(kind, fill, outline)
+    img.paste(obj, (40, 70))
+    _label(draw, 40, 180, "Original", 20)
+    line_x = 330
+    for y in range(50, 190, 14):
+        draw.line([line_x, y, line_x, y + 8], fill="#444444", width=3)
+    _label(draw, line_x - 32, 195, "Mirror", 18)
+    _label(draw, 30, 30, "A mirror is placed on the vertical line.", 22)
+    _label(draw, 30, 225, "Which numbered figure is the mirror image", 22)
+    _label(draw, 30, 255, "of the object?", 22)
+    variants = ["mirror", "same", "flipv", "rot180"]
+    rng.shuffle(variants)
+    correct = variants.index("mirror")
+    for j in range(4):
+        cx = 90 + j * 140
+        cy = 340
+        draw.rectangle([cx - 55, cy - 50, cx + 55, cy + 50], outline="#555555", width=2)
+        v = _object_variants(obj)[variants[j]]
+        img.paste(v, (cx - 50, cy - 50))
+        _label(draw, cx - 8, cy + 60, str(j + 1), 22)
+    _label(draw, 30, 440, "A. 1    B. 2    C. 3    D. 4", 20)
+    _paste_watermark(img)
+    return _save(img, f"mirror_line_{seed}.png"), correct
 
 
 # ----------------------------------------------------------------- matrix ----
@@ -354,6 +468,9 @@ GENERATORS = {
     "classification": fig_classification,
     "embedded": fig_embedded,
     "mirror": fig_mirror,
+    "mirror_combo": fig_mirror_combo,
+    "mirror_word": fig_mirror_word,
+    "mirror_line": fig_mirror_line,
     "matrix": fig_matrix,
 }
 

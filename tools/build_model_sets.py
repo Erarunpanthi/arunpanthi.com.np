@@ -16,7 +16,7 @@ import json
 import random
 from pathlib import Path
 
-from model_sets_figures import make_figure
+from model_sets_figures import figure_content_key, make_figure
 from model_sets_bank import (
     general_knowledge,
     reasoning_math,
@@ -117,7 +117,7 @@ def pick_unique(pool, count, used):
     return chosen[:count]
 
 
-def build_set(index, used_global):
+def build_set(index, used_global, used_fig_content):
     used = used_global
 
     # --- Technical: 40 questions, spread across the 6 topics ---
@@ -148,6 +148,12 @@ def build_set(index, used_global):
     for i in range(10):
         kind = FIG_KINDS[(index * 10 + i) % len(FIG_KINDS)]
         seed = index * 1000 + i * 37 + 17
+        # Mirror questions must never repeat content (combo/word/object)
+        # across the whole exam; advance the seed until the content is fresh.
+        if kind in ("mirror", "mirror_combo", "mirror_word", "mirror_line"):
+            while figure_content_key(kind, seed) in used_fig_content:
+                seed += 1
+            used_fig_content.add(figure_content_key(kind, seed))
         url, correct = make_figure(kind, seed)
         q_text = FIG_STEMS[kind] + url
         figure_questions.append(
@@ -284,8 +290,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 def main():
     SET_DIR.mkdir(parents=True, exist_ok=True)
     used_global = set()
+    used_fig_content = set()
     for idx in range(6, 26):
-        questions = build_set(idx, used_global)
+        questions = build_set(idx, used_global, used_fig_content)
         assert len(questions) == 100, f"Set {idx} has {len(questions)} questions"
         qs_json = json.dumps(questions, ensure_ascii=False)
         html = HTML_TEMPLATE.replace("{num}", str(idx)).replace("{questions_json}", qs_json)

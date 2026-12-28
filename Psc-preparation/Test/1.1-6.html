@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://arunpanthi.com.np/Psc-preparation/Test/1.1-6">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Current Affairs Practice Questions | PSC Exam</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="/css/Mock_Test.css">
+<link rel="stylesheet" href="/assets/fontawesome/css/all.min.css?v=20260924">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+<span class="brand" id="navbar-brand">Current Affairs Practice Questions </span>
+<span class="timer-display" id="timer-display" style="display:none;">--:--</span>
+</nav>
+
+
+<div id="warning-modal" class="modal-overlay" style="display: none;">
+<div class="modal-dialog">
+<div class="warning-icon">⚠️</div>
+<h3>Unanswered Questions</h3>
+<p>You haven't answered all the questions.</p>
+<span class="unanswered-count" id="modal-unanswered-count">0 unanswered</span>
+<p style="margin-top:8px;"><strong>⚠ This test cannot be retaken once submitted!</strong></p>
+<div class="modal-buttons">
+<button class="btn-cancel" id="btn-modal-cancel">Cancel</button>
+<button class="btn-submit-warning" id="btn-modal-submit">Submit Anyway</button>
+</div>
+</div>
+</div>
+
+<div id="pre-test-section">
+<div class="hero" id="hero-card">
+<h1 id="hero-set-name">Loading...</h1>
+<p class="set-details" id="hero-details"></p>
+<div class="set-meta">
+<div class="meta-item"><span id="hero-q-count">0</span> Questions</div>
+<div class="meta-item"><span id="hero-time">0:00</span> Time (min)</div>
+</div>
+<button class="btn-start" id="btn-start-test">🚀 Start Test</button>
+<p style="margin-top:10px;font-size:0.85rem;opacity:0.8;" id="hero-note"></p>
+</div>
+</div>
+
+<div id="test-section" style="display:none;">
+<div class="test-container">
+<div class="question-area">
+<div class="question-card">
+<div class="q-number" id="q-number-label">QUESTION 1</div>
+<div class="q-text" id="q-text">Loading question...</div>
+<ul class="options-list" id="options-list"></ul>
+</div>
+<div class="nav-buttons">
+<div class="nav-left"><button class="btn-nav" id="btn-prev">◀ Previous</button></div>
+<div class="nav-center"><button class="btn-submit" id="btn-submit-test">✅ Submit Test</button></div>
+<div class="nav-right"><button class="btn-nav" id="btn-next">Next ▶</button></div>
+</div>
+</div>
+<aside class="sidebar">
+<h3>📋 Question </h3>
+<div class="total-questions" id="sidebar-total">Total: 0</div>
+<div class="answered-count">Answered: <strong id="sidebar-answered-num">0</strong></div>
+<div class="q-grid" id="q-grid"></div>
+<div class="legend">
+<span><span class="dot-sample blue"></span> Answered</span>
+<span><span class="dot-sample gray"></span> Unanswered</span>
+</div>
+</aside>
+</div>
+</div>
+
+<div id="results-section" style="display:none;">
+<div class="results-container">
+<div class="results-header">
+<h2 style="color:#2E7D32;">📊 Test Results</h2>
+<p style="color:#666;" id="results-set-name"></p>
+<div class="score-circle">
+<span class="score-num" id="results-score">0</span>
+<span class="score-denom" id="results-denom">/ 0</span>
+</div>
+<div class="percentage" id="results-percentage">0%</div>
+<p style="margin-top:8px;color:#888;font-size:0.9rem;" id="results-time-taken"></p>
+</div>
+<div id="results-detail"></div>
+</div>
+</div>
+<script src="/js/Mock_Test.js"></script>
+<script>
+(function() {
+    console.log('Inline script running');
+    const questionSet = {
+        name: 'Current Affairs Practice Questions (December 2026)',
+        details: '17 important current affairs multiple choice questions covering national events, international affairs, observances and personalities from the December 2026 current affairs test.',
+        questions: [
+            { question: 'दसौँ राष्ट्रिय खेलकुद प्रतियोगितामा पहिलो स्थान हालिस गर्न सफल टोली कुन हो ?', options: ['त्रिभुवन आर्मी क्लब', 'नेपाल पुलिस क्लब', 'नेपाल एपीएफ क्लब', 'कर्णाली प्रदेश'], correct: 0 },
+            { question: 'टाइम पर्सन अफ दी इयर २०२६ घोषित हुन सफल व्यक्ति को हुन् ?', options: ['स्याम अल्टम्यान', 'डारियो अमोडेई', 'इलोन मस्क', 'जेन्सेन हुआङ'], correct: 1 },
+            { question: 'विसं २०८३ मङ्सिरमा सार्वजनिक आर्थिक वर्ष २०८१/८२ को स्थानीय तहको कार्यसम्पादन मूल्याङ्कन नतिजा अनुसार देशभरका ७५३ स्थानीय तहमध्ये पहिलो स्थान हासिल गर्ने स्थानीय तह कुन हो ?', options: ['धनकुटा नगरपालिका, धनकुटा (८१.७० अङ्क)', 'वालिङ नगरपालिका, स्याङ्जा (८०.७० अङ्क)', 'सूर्योदय नगरपालिका, इलाम (८२.७० अङ्क)', 'तिलोत्तमा नगरपालिका, रुपन्देही (७९.७० अङ्क)'], correct: 2 },
+            { question: '२१ औँ जी–२० सम्मेलन कहिले र कहाँ सम्पन्न भएको हो ?', options: ['सन् २०२६ डिसेम्बर १२–१३, न्यूयोर्क, अमेरिका', 'सन् २०२६ डिसेम्बर १४–१५, रियो दि जेनेरियो, ब्राजिल', 'सन् २०२६ डिसेम्बर १६–१७, जोहानेसबर्ग, दक्षिण अफ्रिका', 'सन् २०२६ डिसेम्बर १४–१५, मायामी, अमेरिका'], correct: 3 },
+            { question: 'मानव अधिकारको विश्वव्यापी घोषणापत्र कहिले जारी भएको हो ?', options: ['सन् १९४८ डिसेम्बर १०', 'सन् १९४५ अक्टोबर २४', 'सन् १९४८ डिसेम्बर ९', 'सन् १९५० डिसेम्बर १०'], correct: 0 },
+            { question: 'हालै इजरायलको नयाँ प्रधानमन्त्रीमा चयन हुन सफल राजनीतिज्ञ को हुन् ?', options: ['बेन्जामिन नेतान्याहु', 'गादी आइजेनकोट', 'याइर लापिड', 'नफ्ताली बेनेट'], correct: 1 },
+            { question: '“खराबलाई दण्ड नदिनु भनेको त्यसलाई अधिकार दिनु बराबर हो” भन्ने व्यक्तित्व को हुन् ?', options: ['अरस्तु', 'कन्फ्युसियस', 'लियोनार्दो दा भिन्ची', 'सुकरात'], correct: 2 },
+            { question: 'अन्तर्राष्ट्रिय अपाङ्गता दिवस कहिले मनाउने गरिन्छ ?', options: ['डिसेम्बर १', 'डिसेम्बर ५', 'डिसेम्बर १०', 'डिसेम्बर ३'], correct: 3 },
+            { question: 'नेपाल पर्यटन बोर्डको प्रमुख कार्यकारी अधिकृत (सिइओ) मा कसलाई नियुक्त गरियो ?', options: ['श्रद्धा श्रेष्ठ', 'दीपकराज जोशी', 'धनञ्जय रेग्मी', 'प्रचण्डमान श्रेष्ठ'], correct: 0 },
+            { question: 'विश्व माटो दिवस कहिले मनाइन्छ ?', options: ['डिसेम्बर ३', 'डिसेम्बर ५', 'डिसेम्बर ७', 'डिसेम्बर ९'], correct: 1 },
+            { question: 'विश्व एड्स दिवस कहिले मनाइन्छ ?', options: ['डिसेम्बर २', 'डिसेम्बर ३', 'डिसेम्बर १', 'डिसेम्बर ५'], correct: 2 },
+            { question: 'अन्तरिक्षमा पुग्ने पहिलो पाकिस्तानी यात्री तथा चीनको तियानगोङ अन्तरिक्ष स्टेसनमा पाइला टेक्ने पहिलो विदेशी यात्री को हुन् ?', options: ['नामिरा सलीम', 'झाङ झियुआन', 'लाई का–यिङ', 'जिसान अली'], correct: 3 },
+            { question: 'अमेरिकी म्यागजिन फोब्र्सको ‘३० अन्डर ३०’ सूचीको आर्टिफिसियल इन्टेलिजेन्स (एआई) विधामा पर्न सफल १९ वर्षीय नेपाली आइटी उद्यमी को हुन् ?', options: ['आदित्य सुवेदी', 'इब्राहिम हुसेन', 'दिवेश पराजुली', 'सुमन पाण्डे'], correct: 0 },
+            { question: ' ऐतिहासिक वास्तुकलाको संरक्षण र नवीन निर्माण प्रविधिबारे छलफल गर्न नेपालमा पहिलो पटक आयोजित अन्तर्राष्ट्रिय आर्किटेक्चर सिम्पोजियमको नाम के हो ?', options: ['आर्किटेक्चर फोरम, २०२६', 'पाथफाइन्डर, २०२६', 'डिजाइन कन्क्लेभ, २०२६', 'बिल्ड नेपाल, २०२६'], correct: 1 },
+            { question: 'लैङ्गिक हिंसाविरुद्धको १६ दिने अभियान कहिले मनाइन्छ ?', options: ['नोभेम्बर २० देखि डिसेम्बर ५', 'नोभेम्बर २४ देखि डिसेम्बर ९', 'नोभेम्बर २५ देखि डिसेम्बर १०', 'डिसेम्बर १ देखि डिसेम्बर १६'], correct: 2 },
+            { question: 'उत्तर एटलान्टिक सन्धि सङ्गठन (नेटो) को इनोभेसन कोष (एनआइएफ) मा आबद्ध हुने २५ औँ नेटो सदस्य राष्ट्र कुन हो ?', options: ['अमेरिका', 'फ्रान्स', 'जर्मनी', 'क्यानडा'], correct: 3 },
+            { question: 'अन्तर्राष्ट्रिय भ्रष्टाचारविरुद्ध दिवस कहिले मनाइन्छ ?', options: ['डिसेम्बर ९', 'डिसेम्बर ५', 'डिसेम्बर ८', 'डिसेम्बर १०'], correct: 0 },
+        ]
+    };
+
+
+console.log('questionSet defined');
+console.log('questionSet defined');
+    startTest(questionSet);
+    console.log('startTest called');
+})(); 
+</script>
+<script src="/js/text-protect.js" defer></script>
+<script src="/js/logo.js?v=20261101"></script>
+</body>
+</html>

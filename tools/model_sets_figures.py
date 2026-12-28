@@ -259,28 +259,128 @@ def fig_embedded(seed):
 # (horizontal flip) is guaranteed to be visually distinct from the
 # distractors (reversed order, 180-rotation, vertical flip).
 
-OBJECT_KINDS = ["L-shape", "flag"]
-COMBO_POOL = [
-    "K2A9", "3P7M", "B4D7", "N5Q2", "R8T1", "J6L3",
-    "G9K4", "S2W5", "X7Z1", "C3F8", "D5H6", "M8N2",
+OBJECT_KINDS = ["L-shape", "flag", "key", "umbrella", "boat", "star", "triangle", "pencil"]
+
+
+def _build_combo_pool():
+    """Generate a large pool of unique mixed alphanumeric combinations."""
+    rng = random.Random(2080)
+    letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+    digits = "123456789"
+    combos = set()
+    while len(combos) < 800:
+        n = rng.choice([4, 5])
+        s = "".join(rng.choice(letters + digits) for _ in range(n))
+        if any(c in letters for c in s) and any(c in digits for c in s):
+            combos.add(s)
+    return sorted(combos)
+
+
+COMBO_POOL = _build_combo_pool()
+
+WORD_POOL = [
+    "BEAM", "PIPE", "BOLT", "SLAB", "ROD", "VALVE", "WRENCH", "KNIFE",
+    "UMBRELLA", "BOAT", "BIRD", "FISH", "ROSE", "GIFT", "KITE", "LAMP",
+    "BOOK", "TEST", "CAMP", "JUMP", "APPLE", "BALL", "CHAIN", "CLOCK",
+    "CUP", "DRESS", "DRUM", "FLAG", "FLOWER", "GLASS", "HAT", "HORSE",
+    "INK", "JAR", "JUICE", "KING", "LION", "MUG", "NOSE", "ORANGE",
+    "PEN", "QUEEN", "ROPE", "SHIRT", "TABLE", "VASE", "WATCH", "YACHT",
+    "ZEBRA", "ACE", "BOW", "CAP", "DOG", "FAN", "GEM", "HEN", "ICE",
+    "KEY", "LOG", "MAP", "NUT", "OIL", "PAIL", "PINT", "RUG", "SAW",
+    "TOWEL", "VAN", "WIG", "YAK", "ART", "BUS", "COW", "DEN", "EMU",
+    "FIR", "GUM", "HUT", "JAY", "KID", "LEG", "MAN", "NAP", "OAK",
+    "PAD", "RAT", "SON", "TUB", "URN", "VET", "WED", "YAM", "ZEN",
+    "BRIDGE", "CRANE", "DRILL", "ENGINE", "FORK", "GEAR", "HAMMER", "LADDER",
+    "LEVER", "MOTOR", "PLANE", "PUMP", "SAIL", "SCREW", "SHOVEL", "SPOON",
+    "STAIR", "THRUST", "WHEEL", "WINCH", "AXLE", "BELT", "CHEST", "DRAIN",
+    "FENCE", "GATE", "HINGE", "LOCK", "PANEL", "PISTON", "ROCKET", "ROUTE",
+    "SHAFT", "SIGN", "TANK", "TILE", "TRACK", "TUBE", "WALL", "WIND",
+    "WIRE", "YARN", "LENS", "MASK", "NEEDLE", "OAR", "PAD", "QUILL", "RACK",
 ]
-WORD_POOL = ["KITE", "BOOK", "LAMP", "BIRD", "ROSE", "GIFT", "JUMP", "FISH", "TEST", "CAMP"]
+
+
+def _combo_for_seed(seed):
+    return COMBO_POOL[seed % len(COMBO_POOL)]
+
+
+def _word_for_seed(seed):
+    return WORD_POOL[seed % len(WORD_POOL)]
+
+
+def _object_for_seed(seed):
+    rng = _rng(seed)
+    return rng.choice(OBJECT_KINDS), rng.choice(FILLS), rng.choice(OUTLINES)
+
+
+def figure_content_key(kind, seed):
+    """Stable content identity for a figure, used to enforce uniqueness."""
+    if kind == "mirror_combo":
+        return "combo:" + _combo_for_seed(seed)
+    if kind == "mirror_word":
+        return "word:" + _word_for_seed(seed)
+    if kind in ("mirror", "mirror_line"):
+        k, f, o = _object_for_seed(seed)
+        return f"obj:{k}:{f}:{o}"
+    return "fig:" + kind + ":" + str(seed)
 
 
 def _draw_object(draw, cx, cy, kind, fill, outline):
     """Draw an asymmetric object. Mirror questions need asymmetry so that
     mirror, original, vertical-flip and 180-rotation all look different."""
+    s = 40
     if kind == "L-shape":
-        draw.rectangle([cx - 40, cy - 40, cx + 10, cy + 40], fill=fill, outline=outline)
-        draw.rectangle([cx - 40, cy + 10, cx + 40, cy + 40], fill=fill, outline=outline)
+        draw.rectangle([cx - s, cy - s, cx + 10, cy + s], fill=fill, outline=outline)
+        draw.rectangle([cx - s, cy + 10, cx + s, cy + s], fill=fill, outline=outline)
     elif kind == "flag":
         # pole + right-pointing flag + base: breaks both symmetries
-        draw.rectangle([cx - 6, cy - 40, cx + 6, cy + 28], fill=fill, outline=outline)
-        draw.polygon([(cx + 6, cy - 40), (cx + 34, cy - 29), (cx + 6, cy - 18)],
+        draw.rectangle([cx - 6, cy - s, cx + 6, cy + 28], fill=fill, outline=outline)
+        draw.polygon([(cx + 6, cy - s), (cx + 34, cy - 29), (cx + 6, cy - 18)],
                      fill=fill, outline=outline)
-        draw.rectangle([cx - 14, cy + 24, cx + 14, cy + 40], fill=fill, outline=outline)
+        draw.rectangle([cx - 14, cy + 24, cx + 14, cy + s], fill=fill, outline=outline)
+    elif kind == "key":
+        # ring + shaft + sideways teeth (teeth break symmetry)
+        draw.ellipse([cx - s, cy - 16, cx - 4, cy + 16], fill=fill, outline=outline)
+        draw.rectangle([cx - 4, cy - 6, cx + s, cy + 6], fill=fill, outline=outline)
+        draw.rectangle([cx + 14, cy - 6, cx + 24, cy + 16], fill=fill, outline=outline)
+        draw.rectangle([cx + 4, cy + 6, cx + 12, cy + 16], fill=fill, outline=outline)
+    elif kind == "umbrella":
+        # canopy + handle curving to one side
+        draw.arc([cx - s, cy - s, cx + s, cy + 18], start=200, end=340,
+                 fill=fill, width=6)
+        draw.line([(cx, cy - s + 18), (cx, cy + s)], fill=fill, width=6)
+        draw.arc([cx, cy + s - 14, cx + 18, cy + s + 4], start=0, end=90,
+                 fill=fill, width=6)
+    elif kind == "boat":
+        # hull + mast + right-leaning sail
+        draw.polygon([(cx - s, cy + 10), (cx + s, cy + 10),
+                      (cx + s - 12, cy + s), (cx - s + 12, cy + s)],
+                     fill=fill, outline=outline)
+        draw.line([(cx - 4, cy + 10), (cx - 4, cy - s)], fill=fill, width=6)
+        draw.polygon([(cx - 4, cy - s), (cx + 24, cy - 10), (cx - 4, cy + 4)],
+                     fill=fill, outline=outline)
+    elif kind == "star":
+        _shape(draw, cx, cy, s, "star", fill, outline, rot=25)
+    elif kind == "triangle":
+        _shape(draw, cx, cy, s, "triangle", fill, outline, rot=25)
+    elif kind == "pencil":
+        # diagonal pencil: tip at the top-right end, eraser at the bottom-left
+        dx, dy = 32, -24
+        hw = 7
+        # body parallelogram
+        pts = [
+            (cx - dx, cy - dy - hw), (cx - dx, cy - dy + hw),
+            (cx + dx - 14, cy + dy + hw), (cx + dx - 14, cy + dy - hw),
+        ]
+        draw.polygon(pts, fill=fill, outline=outline)
+        # tip triangle at the (cx+dx, cy+dy) end
+        draw.polygon([(cx + dx - 14, cy + dy - hw), (cx + dx - 14, cy + dy + hw),
+                      (cx + dx, cy + dy)], fill=fill, outline=outline)
+        # eraser cap at the (cx-dx, cy-dy) end
+        draw.polygon([(cx - dx - 8, cy - dy - hw), (cx - dx, cy - dy - hw),
+                      (cx - dx, cy - dy + hw), (cx - dx - 8, cy - dy + hw)],
+                     fill=outline, outline=outline)
     else:
-        _shape(draw, cx, cy, 40, kind, fill, outline, rot=25)
+        _shape(draw, cx, cy, s, kind, fill, outline, rot=25)
 
 
 def _render_object(kind, fill, outline, size=100):
@@ -317,9 +417,7 @@ def fig_mirror(seed):
     """Original asymmetric object; find its mirror image among candidates."""
     rng = _rng(seed)
     img, draw = _new_canvas()
-    kind = rng.choice(OBJECT_KINDS)
-    fill = rng.choice(FILLS)
-    outline = rng.choice(OUTLINES)
+    kind, fill, outline = _object_for_seed(seed)
     obj = _render_object(kind, fill, outline)
     img.paste(obj, (60, 110))
     _label(draw, 70, 215, "Original", 20)
@@ -343,7 +441,7 @@ def fig_mirror_combo(seed):
     """Mirror image of an alphanumeric combination (Examveda/IndiaBIX style)."""
     rng = _rng(seed)
     img, draw = _new_canvas()
-    combo = rng.choice(COMBO_POOL)
+    combo = _combo_for_seed(seed)
     base = _render_text(combo)
     img.paste(base, (40, 70))
     _label(draw, 40, 30, "Given combination:", 20)
@@ -375,7 +473,7 @@ def fig_mirror_word(seed):
     """Mirror image of a word (Examsbook style)."""
     rng = _rng(seed)
     img, draw = _new_canvas()
-    word = rng.choice(WORD_POOL)
+    word = _word_for_seed(seed)
     base = _render_text(word, 52)
     img.paste(base, (150, 60))
     _label(draw, 30, 25, "Given word:", 20)
@@ -407,9 +505,7 @@ def fig_mirror_line(seed):
     """Object with a mirror placed on a vertical line; pick the mirror image."""
     rng = _rng(seed)
     img, draw = _new_canvas()
-    kind = rng.choice(OBJECT_KINDS)
-    fill = rng.choice(FILLS)
-    outline = rng.choice(OUTLINES)
+    kind, fill, outline = _object_for_seed(seed)
     obj = _render_object(kind, fill, outline)
     img.paste(obj, (40, 70))
     _label(draw, 40, 180, "Original", 20)

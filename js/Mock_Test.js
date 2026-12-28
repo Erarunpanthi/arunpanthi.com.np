@@ -257,9 +257,8 @@
             '<li>3. Timer starts immediately after clicking "Start Test".</li>' +
             '<li>4. Time alerts appear at 10 and 5 minutes remaining.</li>' +
             '<li>5. Test will auto-submit when time ends.</li>' +
-            '<li>6. Timer cannot be paused. To clear an attempt, use the reset=1 link on the results page.</li>' +
-            '<li>7. Refreshing or going back restores only attempted answers.</li>' +
-            '<li>8. Copying text or images is not allowed and may block future exams.</li>' +
+            '<li>6. Refreshing or going back restores only attempted answers.</li>' +
+            '<li>7. Copying text or images is not allowed and may block future exams.</li>' +
         '</ul>' +
         '<p style="margin-top:10px; color:#b71c1c; font-weight:bold;">⚠️ Please follow all rules carefully before starting.</p>' +
     '</div>';
@@ -312,23 +311,6 @@
         }
         if ($['results-time-taken']) {
             $['results-time-taken'].textContent = '⏱️ Time taken: ' + formatTimeLong(timeTaken) + (auto ? ' (Auto-submitted)' : '');
-        }
-
-        
-        var resetLink = getElement('reset-test-link');
-        if (!resetLink && $['results-time-taken']) {
-            resetLink = document.createElement('a');
-            resetLink.id = 'reset-test-link';
-            resetLink.className = 'reset-test-link';
-            resetLink.textContent = 'Reset this test (?reset=1)';
-            resetLink.title = 'Clear this saved attempt using the reset=1 URL parameter.';
-            $['results-time-taken'].insertAdjacentElement('afterend', resetLink);
-        }
-        if (resetLink) {
-            var resetUrl = new URL(window.location.href);
-            resetUrl.searchParams.set('reset', '1');
-            resetLink.href = resetUrl.toString();
-            resetLink.style.display = 'inline-block';
         }
 
         if ($['results-detail']) {

@@ -69,7 +69,23 @@ MATH = [q for q in REASONING_ALL if is_math(q[0])]
 REASONING_RANGE = slice(0, None)
 MATH_RANGE = slice(0, None)
 
-FIG_KINDS = ["series_rotate", "series_count", "classification", "embedded", "mirror", "matrix"]
+FIG_KINDS = [
+    "series_rotate", "series_count", "classification", "embedded",
+    "mirror", "mirror_combo", "mirror_word", "mirror_line", "matrix",
+]
+
+# Question stem shown above each figure (matches the figure's own wording)
+FIG_STEMS = {
+    "series_rotate": "Observe the figure and answer the question that follows:\n",
+    "series_count": "Observe the figure and answer the question that follows:\n",
+    "classification": "Observe the figure and answer the question that follows:\n",
+    "embedded": "Observe the figure and answer the question that follows:\n",
+    "mirror": "Observe the figure and answer the question that follows:\n",
+    "mirror_combo": "Choose the alternative which most closely resembles the mirror image of the given combination:\n",
+    "mirror_word": "Choose the alternative which most closely resembles the mirror image of the given word:\n",
+    "mirror_line": "Observe the figure and answer the question that follows:\n",
+    "matrix": "Observe the figure and answer the question that follows:\n",
+}
 
 # Deterministic shuffle per set so the output is reproducible
 rng = random.Random(2080)
@@ -133,10 +149,7 @@ def build_set(index, used_global):
         kind = FIG_KINDS[(index * 10 + i) % len(FIG_KINDS)]
         seed = index * 1000 + i * 37 + 17
         url, correct = make_figure(kind, seed)
-        q_text = (
-            "Observe the figure and answer the question that follows:\n"
-            f"{url}"
-        )
+        q_text = FIG_STEMS[kind] + url
         figure_questions.append(
             {
                 "question": q_text,

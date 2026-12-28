@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Full detail subjective notes for PSC Reinforced Concrete Structures topic: definition of beam, singly and doubly reinforced beams, sagging and hogging moments, complete design steps, checks and detailing. Nepal Engineering Service Civil Group, Lok Sewa Aayog exam preparation.">
-    <meta name="keywords" content="Beam Design, Singly Reinforced Beam, Doubly Reinforced Beam, Bending Moment, Shear Force, Sagging Moment, Hogging Moment, Limiting Moment of Resistance, RCC, IS 456:2000, Structural Engineering, PSC Preparation, Lok Sewa Aayog, Nepal Engineering Service, Subjective Notes, Reinforced Concrete Structures">
+    <meta name="keywords" content="Beam Design, Singly Reinforced Beam, Doubly Reinforced Beam, Bending Moment, Shear Force, Sagging Moment, Hogging Moment, Limiting Moment of Resistance, Working Stress Method, Limit State Method, WSM vs LSM, RCC, IS 456:2000, Structural Engineering, PSC Preparation, Lok Sewa Aayog, Nepal Engineering Service, Subjective Notes, Reinforced Concrete Structures">
     <meta name="author" content="Arun Panthi">
     <meta name="robots" content="index, follow">
     <meta property="og:title" content="Reinforced Concrete Notes: Design of Beams (Singly &amp; Doubly Reinforced) | PSC Subjective Note">
@@ -641,6 +641,82 @@
                             <td><strong>Economy</strong></td>
                             <td>More economical</td>
                             <td>Less economical but necessary for high moments</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-title">Difference between Working Stress Method (WSM) and Limit State Method (LSM) (5)</h3>
+            <div class="table-scroll" role="region" aria-label="Difference between working stress method and limit state method" tabindex="0">
+                <table>
+                    <caption>Table 3: Difference between WSM and LSM</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Basis</th>
+                            <th scope="col">Working Stress Method (WSM)</th>
+                            <th scope="col">Limit State Method (LSM)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Nature of Method</strong></td>
+                            <td>It is stress based elastic method of design.</td>
+                            <td>It is strain based plastic method of design.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Approach of Design</strong></td>
+                            <td>It is based upon deterministic approach of design.</td>
+                            <td>It is based upon probabilistic approach of design.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Governing Condition</strong></td>
+                            <td>Governing condition for WSM is, <span class="math-inline"><em>&mu;R</em> &gt; <em>L</em></span> Where, <span class="math-inline"><em>&mu;</em></span> = Inverse of factor of safety (<span class="math-inline"><em>&mu;</em> &lt; 1</span>), <span class="math-inline"><em>R</em></span> = Resistance of material, <span class="math-inline"><em>L</em></span> = Load.</td>
+                            <td>Governing condition of LSM is, <span class="math-inline"><em>&mu;R</em> = &Sigma;<sup><em>n</em></sup><sub><em>i</em>=1</sub> <em>&lambda;<sub>i</sub>L<sub>i</sub></em></span> Where, <span class="math-inline"><em>&lambda;<sub>i</sub></em></span> = Load combination factor, <span class="math-inline"><em>L<sub>i</sub></em></span> = Types of load.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Factor of Safety</strong></td>
+                            <td>Factor of safety is considered only for materials. i.e. (FOS)<sub>concrete</sub> = 3, (FOS)<sub>rebar</sub> = 1.78</td>
+                            <td>Partial factor of safety is considered for materials &amp; loads.<br>For material &rarr; (p.f.o.s.) concrete = 1.50, (p.f.o.s.) rebar = 1.15<br>For load &rarr; For limit state of collapse: 1.5 &times; (D.L + L.L)<br>For limit state of serviceability: 1.0 &times; (D.L + L.L)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Stress Diagram</strong></td>
+                            <td>Concrete is considered to be linear in nature, so stress diagram is represented by linear diagram.</td>
+                            <td>Concrete is considered to be non-linear in nature, so stress diagram is represented by rectangle &amp; parabolic part.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Loads Considered</strong></td>
+                            <td>In WSM, loads consider are working load, service load, axial load, etc.</td>
+                            <td>In LSM, loads consider are ultimate load, maximum load, collapse load, etc.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7. Stresses Considered</strong></td>
+                            <td>In WSM, stress consider are permissible stress, allowable stress, etc. So, Factor of safety (FOS) = Yield stress / Permissible stress</td>
+                            <td>In LSM, stress consider are ultimate stress, maximum stress, breaking stress, etc.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>8. Warning Before Failure</strong></td>
+                            <td>Doesn&rsquo;t give sufficient warning sign before failure so, it show brittle failure.</td>
+                            <td>Give sufficient warning sign before failure. So, it shows ductile failure.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>9. Serviceability Criteria</strong></td>
+                            <td>Doesn&rsquo;t counter serviceability criteria like long-term creep, shrinkage, etc.</td>
+                            <td>It is dependent to 2 state as collapse &amp; serviceability. So, counter long-term creep &amp; shrinkage.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10. Safety and Economy</strong></td>
+                            <td>Structure designed from WSM are more safer &amp; uneconomical.</td>
+                            <td>Structure designed from LSM are less safer &amp; more economical.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>11. Section Size and Deflection</strong></td>
+                            <td>Section are thicker so, less issue in deflection</td>
+                            <td>Section are thinner so, deflection is a concern.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>12. Examples</strong></td>
+                            <td>For example:- Bridge structure, Elevated water tank, etc.</td>
+                            <td>For example: All residential &amp; commercial building, New bridge, etc.</td>
                         </tr>
                     </tbody>
                 </table>

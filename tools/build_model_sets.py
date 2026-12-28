@@ -19,6 +19,7 @@ from pathlib import Path
 from model_sets_figures import figure_content_key, make_figure
 from model_sets_bank import (
     general_knowledge,
+    mirror_real,
     reasoning_math,
     tech_geotech,
     tech_highway,
@@ -117,7 +118,7 @@ def pick_unique(pool, count, used):
     return chosen[:count]
 
 
-def build_set(index, used_global, used_fig_content):
+def build_set(index, used_global, used_fig_content, real_mirror_pool):
     used = used_global
 
     # --- Technical: 40 questions, spread across the 6 topics ---
@@ -144,13 +145,27 @@ def build_set(index, used_global, used_fig_content):
         used.add(q[0])
 
     # --- Figure questions: 10 spatial reasoning with watermarked figures ---
+    # Mirror kinds use real sourced images (mirror_real.Q); other kinds
+    # use PIL-generated figures from model_sets_figures.
+    mirror_kinds = ("mirror", "mirror_combo", "mirror_word", "mirror_line")
     figure_questions = []
     for i in range(10):
         kind = FIG_KINDS[(index * 10 + i) % len(FIG_KINDS)]
         seed = index * 1000 + i * 37 + 17
-        # Mirror questions must never repeat content (combo/word/object)
-        # across the whole exam; advance the seed until the content is fresh.
-        if kind in ("mirror", "mirror_combo", "mirror_word", "mirror_line"):
+        if kind in mirror_kinds:
+            # Try to use a real sourced mirror image first.
+            if real_mirror_pool:
+                rq_text, rq_opts, rq_correct, rq_figure = real_mirror_pool.pop(0)
+                figure_questions.append(
+                    {
+                        "question": rq_text,
+                        "options": list(rq_opts),
+                        "correct": rq_correct,
+                        "figure": rq_figure,
+                    }
+                )
+                continue
+            # Fall back to PIL-generated if real images are exhausted.
             while figure_content_key(kind, seed) in used_fig_content:
                 seed += 1
             used_fig_content.add(figure_content_key(kind, seed))
@@ -291,8 +306,9 @@ def main():
     SET_DIR.mkdir(parents=True, exist_ok=True)
     used_global = set()
     used_fig_content = set()
+    real_mirror_pool = list(mirror_real.Q)
     for idx in range(6, 26):
-        questions = build_set(idx, used_global, used_fig_content)
+        questions = build_set(idx, used_global, used_fig_content, real_mirror_pool)
         assert len(questions) == 100, f"Set {idx} has {len(questions)} questions"
         qs_json = json.dumps(questions, ensure_ascii=False)
         html = HTML_TEMPLATE.replace("{num}", str(idx)).replace("{questions_json}", qs_json)

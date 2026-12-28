@@ -125,7 +125,7 @@
     }
 
     
-    //  RESET FUNCTION – supports ?reset=1 on any page
+    //  RESET FUNCTION – hidden admin-only feature; clears a saved attempt
     
     function resetTest(questionSet) {
         var id = generateSetId(questionSet);
@@ -150,7 +150,7 @@
         }
 
         var url = new URL(window.location.href);
-        // If ?reset=1 is present, clear everything and reload
+        // If the hidden reset parameter is present, clear everything and reload
         if (url.searchParams.has('reset') && url.searchParams.get('reset') === '1') {
             resetTest(questionSet);
             return;
@@ -274,7 +274,7 @@
     }
 
     
-    //  showResults – shows results and an explicit query-based reset link
+    //  showResults – shows results and the answer review
     
     function showResults(state, marksOverride, timeOverride, auto) {
         var $ = state.$;

@@ -197,7 +197,88 @@
             <h3>PSC Subjective Note · Nepal Engineering Service (Civil), Second Paper · Lok Sewa Aayog</h3>
         </header>
 
-        <div class="page-divider">Definition and Classification of Beams</div>
+        <div class="page-divider">Difference Between Working Stress and Limit State Philosophy</div>
+
+        <section>
+            <h2 class="section-title">Difference Between Working Stress and Limit State Philosophy</h2>
+
+            <div class="table-scroll" role="region" aria-label="Difference between working stress method and limit state method" tabindex="0">
+                <table>
+                    <caption>Table 1: Difference between WSM and LSM</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Basis</th>
+                            <th scope="col">Working Stress Method (WSM)</th>
+                            <th scope="col">Limit State Method (LSM)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Nature of Method</strong></td>
+                            <td>It is stress based elastic method of design.</td>
+                            <td>It is strain based plastic method of design.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Approach of Design</strong></td>
+                            <td>It is based upon deterministic approach of design.</td>
+                            <td>It is based upon probabilistic approach of design.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Governing Condition</strong></td>
+                            <td>Governing condition for WSM is, <span class="math-inline"><em>&mu;R</em> &gt; <em>L</em></span> Where, <span class="math-inline"><em>&mu;</em></span> = Inverse of factor of safety (<span class="math-inline"><em>&mu;</em> &lt; 1</span>), <span class="math-inline"><em>R</em></span> = Resistance of material, <span class="math-inline"><em>L</em></span> = Load.</td>
+                            <td>Governing condition of LSM is, <span class="math-inline"><em>&mu;R</em> = &Sigma;<sup><em>n</em></sup><sub><em>i</em>=1</sub> <em>&lambda;<sub>i</sub>L<sub>i</sub></em></span> Where, <span class="math-inline"><em>&lambda;<sub>i</sub></em></span> = Load combination factor, <span class="math-inline"><em>L<sub>i</sub></em></span> = Types of load.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Factor of Safety</strong></td>
+                            <td>Factor of safety is considered only for materials. i.e. (FOS)<sub>concrete</sub> = 3, (FOS)<sub>rebar</sub> = 1.78</td>
+                            <td>Partial factor of safety is considered for materials &amp; loads.<br>For material &rarr; (p.f.o.s.) concrete = 1.50, (p.f.o.s.) rebar = 1.15<br>For load &rarr; For limit state of collapse: 1.5 &times; (D.L + L.L)<br>For limit state of serviceability: 1.0 &times; (D.L + L.L)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Stress Diagram</strong></td>
+                            <td>Concrete is considered to be linear in nature, so stress diagram is represented by linear diagram.</td>
+                            <td>Concrete is considered to be non-linear in nature, so stress diagram is represented by rectangle &amp; parabolic part.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Loads Considered</strong></td>
+                            <td>In WSM, loads consider are working load, service load, axial load, etc.</td>
+                            <td>In LSM, loads consider are ultimate load, maximum load, collapse load, etc.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7. Stresses Considered</strong></td>
+                            <td>In WSM, stress consider are permissible stress, allowable stress, etc. So, Factor of safety (FOS) = Yield stress / Permissible stress</td>
+                            <td>In LSM, stress consider are ultimate stress, maximum stress, breaking stress, etc.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>8. Warning Before Failure</strong></td>
+                            <td>Doesn&rsquo;t give sufficient warning sign before failure so, it show brittle failure.</td>
+                            <td>Give sufficient warning sign before failure. So, it shows ductile failure.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>9. Serviceability Criteria</strong></td>
+                            <td>Doesn&rsquo;t counter serviceability criteria like long-term creep, shrinkage, etc.</td>
+                            <td>It is dependent to 2 state as collapse &amp; serviceability. So, counter long-term creep &amp; shrinkage.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10. Safety and Economy</strong></td>
+                            <td>Structure designed from WSM are more safer &amp; uneconomical.</td>
+                            <td>Structure designed from LSM are less safer &amp; more economical.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>11. Section Size and Deflection</strong></td>
+                            <td>Section are thicker so, less issue in deflection</td>
+                            <td>Section are thinner so, deflection is a concern.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>12. Examples</strong></td>
+                            <td>For example:- Bridge structure, Elevated water tank, etc.</td>
+                            <td>For example: All residential &amp; commercial building, New bridge, etc.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="page-divider">Design of Beam and Slab</div>
 
         <section>
             <h2 class="section-title">Definition of Beam</h2>
@@ -221,7 +302,7 @@
 
             <div class="table-scroll" role="region" aria-label="Classification of beams based on reinforcement" tabindex="0">
                 <table>
-                    <caption>Table 1: Comparison between singly and doubly reinforced beams</caption>
+                    <caption>Table 2: Comparison between singly and doubly reinforced beams</caption>
                     <thead>
                         <tr>
                             <th scope="col">Basis</th>
@@ -230,6 +311,11 @@
                         </tr>
                     </thead>
                     <tbody>
+                        <tr>
+                            <td><strong>Full Form</strong></td>
+                            <td>Singly Reinforced Beam</td>
+                            <td>Doubly Reinforced Beam</td>
+                        </tr>
                         <tr>
                             <td><strong>Definition</strong></td>
                             <td>Longitudinal reinforcement provided only in tension zone</td>
@@ -243,7 +329,12 @@
                         <tr>
                             <td><strong>When Used</strong></td>
                             <td>When <span class="math-inline"><em>M</em><sub>u</sub> &le; <em>M</em><sub>lim</sub></span></td>
-                            <td>When <span class="math-inline"><em>M</em><sub>u</sub> &gt; <em>M</em><sub>lim</sub></span></td>
+                            <td>When <span class="math-inline"><em>M</em><sub>u</sub> &gt; <em>M</em><sub>lim</sub></span>, depth is restricted, or both sagging and hogging moments occur</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Typical Example</strong></td>
+                            <td>Simply supported beam (sagging moment, steel at bottom)</td>
+                            <td>Fixed beam (sagging and hogging moments, steel at top and bottom)</td>
                         </tr>
                         <tr>
                             <td><strong>Economy</strong></td>
@@ -253,66 +344,6 @@
                     </tbody>
                 </table>
             </div>
-        </section>
-
-        <div class="page-divider">Singly and Doubly Reinforced Beams</div>
-
-        <section>
-            <h2 class="section-title">Singly Reinforced Beam (SRB)</h2>
-
-            <div class="note-box">
-                <p><strong>Singly Reinforced Beam:</strong> If longitudinal reinforcement is provided only in the tension zone, then it is called a Singly Reinforced Beam.</p>
-            </div>
-
-            <h3 class="sub-title">Examples</h3>
-
-            <h4 class="topic-title">Simply Supported Beam</h4>
-            <p>When a simply supported beam carries load from top, it deflects downward creating a <strong>sagging moment</strong> (positive moment). The bottom fibers are in tension and top fibers are in compression.</p>
-            <figure class="note-figure">
-                <div class="figure-watermark">
-                    <img src="/Psc-preparation/Subjective-Note/images/simply-supported-beam-sagging.svg" alt="Simply supported beam under uniformly distributed load showing sagging deflection, compression at the top fiber, tension at the bottom fiber, and main tension reinforcement steel at the bottom. Watermark: arunpanthi.com.np." width="680" height="310" loading="lazy">
-                </div>
-                <figcaption>Figure 1: Simply supported beam showing sagging moment (tension reinforcement at bottom fiber)</figcaption>
-            </figure>
-
-            <h4 class="topic-title">Cantilever Beam</h4>
-            <p>In a cantilever beam, negative <strong>hogging moment</strong> occurs. The top fibers are in tension and bottom fibers are in compression. Hence, main reinforcement is provided at the top.</p>
-            <figure class="note-figure">
-                <div class="figure-watermark">
-                    <img src="/Psc-preparation/Subjective-Note/images/cantilever-beam-hogging.svg" alt="Cantilever beam fixed at one end under uniformly distributed load showing hogging deflection, tension at the top fiber, compression at the bottom fiber, and main tension reinforcement steel at the top. Watermark: arunpanthi.com.np." width="680" height="310" loading="lazy">
-                </div>
-                <figcaption>Figure 2: Cantilever beam showing hogging moment (tension reinforcement at top fiber)</figcaption>
-            </figure>
-
-            <h2 class="section-title">Doubly Reinforced Beam (DRB)</h2>
-
-            <div class="note-box">
-                <p><strong>Doubly Reinforced Beam:</strong> If longitudinal reinforcement is provided in both tension and compression zones, then it is called a Doubly Reinforced Beam.</p>
-            </div>
-
-            <h3 class="sub-title">When is DRB Required?</h3>
-            <p>A doubly reinforced beam is required when:</p>
-            <ul>
-                <li>The factored bending moment (<span class="math-inline"><em>M</em><sub>u</sub></span>) exceeds the limiting moment of resistance (<span class="math-inline"><em>M</em><sub>lim</sub></span>)</li>
-                <li>Depth of beam is restricted due to architectural or other constraints</li>
-                <li>Both sagging and hogging moments occur (e.g., fixed beams)</li>
-                <li>To reduce long-term deflection</li>
-            </ul>
-
-            <div class="formula">
-                <div class="math-eq" aria-label="If M u is greater than M lim, provide Doubly Reinforced Beam">
-                    <span><strong>Condition for DRB:</strong> If <em>M</em><sub>u</sub> &gt; <em>M</em><sub>lim</sub> &rarr; Provide Doubly Reinforced Beam</span>
-                </div>
-            </div>
-
-            <h3 class="sub-title">Example: Fixed Beam</h3>
-            <p>In fixed beams, both sagging (positive) and hogging (negative) moments occur. At mid-span, positive moment causes tension at bottom, while at supports, negative moment causes tension at top.</p>
-            <figure class="note-figure">
-                <div class="figure-watermark">
-                    <img src="/Psc-preparation/Subjective-Note/images/fixed-beam-contraflexure.svg" alt="Fixed beam restrained at both ends under uniformly distributed load showing top reinforcement near the supports for hogging moment, bottom reinforcement at mid-span for sagging moment, deflected curve, bending moment diagram, and points of contraflexure where M equals zero. Watermark: arunpanthi.com.np." width="680" height="356" loading="lazy">
-                </div>
-                <figcaption>Figure 3: Fixed beam showing points of contraflexure (reinforcement at both top and bottom fibers)</figcaption>
-            </figure>
         </section>
 
         <div class="page-divider">Design Steps for Singly Reinforced Beam</div>
@@ -431,67 +462,16 @@
             <h4 class="topic-title">Step 8: Draw Detailing Figure</h4>
             <p>Draw the longitudinal section and cross-section showing reinforcement details.</p>
 
-            <h2 class="section-title">Important Checks</h2>
-
-            <h3 class="sub-title">Check Percentage of Steel</h3>
-            <p><strong>Minimum Steel:</strong></p>
-            <div class="formula">
-                <div class="math-eq" aria-label="A st minimum equals 0.85 b d divided by f y">
-                    <em>A</em><sub>st,min</sub>
-                    <span>=</span>
-                    <span class="frac">
-                        <span class="num">0.85 &middot; <em>b</em> &middot; <em>d</em></span>
-                        <span class="den"><em>f</em><sub>y</sub></span>
-                    </span>
-                </div>
-            </div>
-            <p><strong>Maximum Steel:</strong></p>
-            <div class="formula">
-                <div class="math-eq" aria-label="A st maximum equals 0.04 b D equals 4 percent of gross cross-sectional area">
-                    <em>A</em><sub>st,max</sub>
-                    <span>=</span>
-                    <span>0.04 &middot; <em>b</em> &middot; <em>D</em></span>
-                    <span>(4% of gross cross-sectional area)</span>
-                </div>
-            </div>
-            <div class="note-box">
-                <p><strong>Condition:</strong> <span class="math-inline"><em>A</em><sub>st,min</sub> &le; <em>A</em><sub>st,prov</sub> &le; <em>A</em><sub>st,max</sub></span></p>
-            </div>
-
-            <h3 class="sub-title">Check Deflection</h3>
-            <div class="formula">
-                <div class="math-eq" aria-label="L over d provided less than or equal to L over d basic times K t times K c times K f">
-                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>provided</sub>
-                    <span>&le;</span>
-                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>basic</sub>
-                    <span>&times; <em>K</em><sub>t</sub> &times; <em>K</em><sub>c</sub> &times; <em>K</em><sub>f</sub></span>
-                </div>
-            </div>
-            <p>Where:</p>
-            <ul>
-                <li><span class="math-inline">(<em>L</em>/<em>d</em>)<sub>basic</sub></span> = 20 for simply supported beam (span &le; 10 m)</li>
-                <li><span class="math-inline">(<em>L</em>/<em>d</em>)<sub>basic</sub></span> = 26 for continuous beam</li>
-                <li><span class="math-inline">(<em>L</em>/<em>d</em>)<sub>basic</sub></span> = 7 for cantilever beam</li>
-                <li><strong><span class="math-inline"><em>K</em><sub>t</sub></span></strong> = tension modification factor (depends on % of tension steel and stress in steel; 0.5 to 2.0)</li>
-                <li><strong><span class="math-inline"><em>K</em><sub>c</sub></span></strong> = compression modification factor (depends on % of compression steel; 1.0 to 1.5)</li>
-                <li><strong><span class="math-inline"><em>K</em><sub>f</sub></span></strong> = flange modification factor (for T-beam and L-beam)</li>
-            </ul>
-            <div class="note-box">
-                <p><strong>Note:</strong> Values of <span class="math-inline"><em>K</em><sub>t</sub></span>, <span class="math-inline"><em>K</em><sub>c</sub></span> and <span class="math-inline"><em>K</em><sub>f</sub></span> are obtained from IS 456:2000 curves.</p>
-            </div>
-
-            <h3 class="sub-title">Shear Reinforcement</h3>
-            <p>Stirrups (rings) must be provided to resist shear force. The spacing and diameter of stirrups are calculated based on the shear force diagram.</p>
         </section>
 
-        <div class="page-divider">Balanced, Under-Reinforced, and Over-Reinforced Sections</div>
+        <div class="page-divider">Analysis of RC Beams and Slabs in Bending, Shear, Deflection, Bond and End Anchorage</div>
 
         <section>
             <h2 class="section-title">Balanced, Under-Reinforced, and Over-Reinforced Sections</h2>
 
             <figure class="note-figure">
                 <img src="/Psc-preparation/Subjective-Note/images/neutral-axis-comparison.svg?v=2" alt="Color-coded diagram comparing a reinforced concrete beam section and transformed stress diagrams for balanced (n = nc), under-reinforced (n &lt; nc), and over-reinforced (n &gt; nc) sections, showing compression in blue, tension in red, critical neutral axis in green, and actual neutral axis in amber. Watermark: arunpanthi.com.np." width="680" height="408" loading="lazy">
-                <figcaption>Figure 4: Section and schematic stress distributions for balanced, under-reinforced, and over-reinforced beams</figcaption>
+                <figcaption>Figure 1: Section and schematic stress distributions for balanced, under-reinforced, and over-reinforced beams</figcaption>
             </figure>
 
             <h3 class="sub-title">Balanced Section</h3>
@@ -568,6 +548,58 @@
             <div class="note-box">
                 <p><strong>Behavior under bending:</strong> Bending curves a beam. The outer (convex) face is in tension, while the inner (concave) face is in compression.</p>
             </div>
+
+            <h2 class="section-title">Important Checks</h2>
+
+            <h3 class="sub-title">Check Percentage of Steel</h3>
+            <p><strong>Minimum Steel:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="A st minimum equals 0.85 b d divided by f y">
+                    <em>A</em><sub>st,min</sub>
+                    <span>=</span>
+                    <span class="frac">
+                        <span class="num">0.85 &middot; <em>b</em> &middot; <em>d</em></span>
+                        <span class="den"><em>f</em><sub>y</sub></span>
+                    </span>
+                </div>
+            </div>
+            <p><strong>Maximum Steel:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="A st maximum equals 0.04 b D equals 4 percent of gross cross-sectional area">
+                    <em>A</em><sub>st,max</sub>
+                    <span>=</span>
+                    <span>0.04 &middot; <em>b</em> &middot; <em>D</em></span>
+                    <span>(4% of gross cross-sectional area)</span>
+                </div>
+            </div>
+            <div class="note-box">
+                <p><strong>Condition:</strong> <span class="math-inline"><em>A</em><sub>st,min</sub> &le; <em>A</em><sub>st,prov</sub> &le; <em>A</em><sub>st,max</sub></span></p>
+            </div>
+
+            <h3 class="sub-title">Check Deflection</h3>
+            <div class="formula">
+                <div class="math-eq" aria-label="L over d provided less than or equal to L over d basic times K t times K c times K f">
+                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>provided</sub>
+                    <span>&le;</span>
+                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>basic</sub>
+                    <span>&times; <em>K</em><sub>t</sub> &times; <em>K</em><sub>c</sub> &times; <em>K</em><sub>f</sub></span>
+                </div>
+            </div>
+            <p>Where:</p>
+            <ul>
+                <li><span class="math-inline">(<em>L</em>/<em>d</em>)<sub>basic</sub></span> = 20 for simply supported beam (span &le; 10 m)</li>
+                <li><span class="math-inline">(<em>L</em>/<em>d</em>)<sub>basic</sub></span> = 26 for continuous beam</li>
+                <li><span class="math-inline">(<em>L</em>/<em>d</em>)<sub>basic</sub></span> = 7 for cantilever beam</li>
+                <li><strong><span class="math-inline"><em>K</em><sub>t</sub></span></strong> = tension modification factor (depends on % of tension steel and stress in steel; 0.5 to 2.0)</li>
+                <li><strong><span class="math-inline"><em>K</em><sub>c</sub></span></strong> = compression modification factor (depends on % of compression steel; 1.0 to 1.5)</li>
+                <li><strong><span class="math-inline"><em>K</em><sub>f</sub></span></strong> = flange modification factor (for T-beam and L-beam)</li>
+            </ul>
+            <div class="note-box">
+                <p><strong>Note:</strong> Values of <span class="math-inline"><em>K</em><sub>t</sub></span>, <span class="math-inline"><em>K</em><sub>c</sub></span> and <span class="math-inline"><em>K</em><sub>f</sub></span> are obtained from IS 456:2000 curves.</p>
+            </div>
+
+            <h3 class="sub-title">Shear Reinforcement</h3>
+            <p>Stirrups (rings) must be provided to resist shear force. The spacing and diameter of stirrups are calculated based on the shear force diagram.</p>
         </section>
 
         <div class="page-divider">Summary</div>
@@ -604,47 +636,6 @@
 
         <section>
             <h2 class="section-title">Long / Descriptive Questions and Answers</h2>
-
-            <h3 class="sub-title">Difference between Singly and Doubly Reinforced Beam (5)</h3>
-            <div class="table-scroll" role="region" aria-label="Difference between singly and doubly reinforced beam" tabindex="0">
-                <table>
-                    <caption>Table 2: Difference between SRB and DRB</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Basis</th>
-                            <th scope="col">SRB</th>
-                            <th scope="col">DRB</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Full Form</strong></td>
-                            <td>Singly Reinforced Beam</td>
-                            <td>Doubly Reinforced Beam</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Reinforcement Location</strong></td>
-                            <td>Tension zone only</td>
-                            <td>Both tension and compression zones</td>
-                        </tr>
-                        <tr>
-                            <td><strong>When Used</strong></td>
-                            <td>When <span class="math-inline"><em>M</em><sub>u</sub> &le; <em>M</em><sub>lim</sub></span></td>
-                            <td>When <span class="math-inline"><em>M</em><sub>u</sub> &gt; <em>M</em><sub>lim</sub></span>, depth is restricted, or both sagging and hogging moments occur</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Typical Example</strong></td>
-                            <td>Simply supported beam (sagging moment, steel at bottom)</td>
-                            <td>Fixed beam (sagging and hogging moments, steel at top and bottom)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Economy</strong></td>
-                            <td>More economical</td>
-                            <td>Less economical but necessary for high moments</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
 
             <h3 class="sub-title">Define Singly and Doubly Reinforced Beam with Neat Sketch. List the Condition where Doubly Reinforced Beam is Required? (2-3 or 3-5 marks)</h3>
             <p>As per IS code 456:2000, there are two types of reinforced beam. They are:</p>
@@ -686,82 +677,6 @@
             </div>
             <div class="note-box">
                 <p><strong>Neat Sketch:</strong> Figure:- showing rebar arrangement in singly reinforced beam (SSB) &mdash; simply supported beam with sagging moment, tensile rebar at bottom fibre. Figure:- showing rebar arrangement in singly reinforced beam (CB) &mdash; cantilever beam with hogging moment, tensile rebar at top fibre. Figure:- showing rebar in doubly reinforced beam (Fixed beam) &mdash; both +ve &amp; -ve moments, tensile rebar and compression rebar. Label loading, top fibre, bottom fibre, tensile rebar, <span class="math-inline"><em>A</em><sub>st</sub></span>, <span class="math-inline"><em>A</em><sub>sc</sub></span>, NA, <em>B</em> and <em>D</em> in the sketch.</p>
-            </div>
-
-            <h3 class="sub-title">Difference between Working Stress Method (WSM) and Limit State Method (LSM) (5)</h3>
-            <div class="table-scroll" role="region" aria-label="Difference between working stress method and limit state method" tabindex="0">
-                <table>
-                    <caption>Table 3: Difference between WSM and LSM</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Basis</th>
-                            <th scope="col">Working Stress Method (WSM)</th>
-                            <th scope="col">Limit State Method (LSM)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>1. Nature of Method</strong></td>
-                            <td>It is stress based elastic method of design.</td>
-                            <td>It is strain based plastic method of design.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>2. Approach of Design</strong></td>
-                            <td>It is based upon deterministic approach of design.</td>
-                            <td>It is based upon probabilistic approach of design.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>3. Governing Condition</strong></td>
-                            <td>Governing condition for WSM is, <span class="math-inline"><em>&mu;R</em> &gt; <em>L</em></span> Where, <span class="math-inline"><em>&mu;</em></span> = Inverse of factor of safety (<span class="math-inline"><em>&mu;</em> &lt; 1</span>), <span class="math-inline"><em>R</em></span> = Resistance of material, <span class="math-inline"><em>L</em></span> = Load.</td>
-                            <td>Governing condition of LSM is, <span class="math-inline"><em>&mu;R</em> = &Sigma;<sup><em>n</em></sup><sub><em>i</em>=1</sub> <em>&lambda;<sub>i</sub>L<sub>i</sub></em></span> Where, <span class="math-inline"><em>&lambda;<sub>i</sub></em></span> = Load combination factor, <span class="math-inline"><em>L<sub>i</sub></em></span> = Types of load.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>4. Factor of Safety</strong></td>
-                            <td>Factor of safety is considered only for materials. i.e. (FOS)<sub>concrete</sub> = 3, (FOS)<sub>rebar</sub> = 1.78</td>
-                            <td>Partial factor of safety is considered for materials &amp; loads.<br>For material &rarr; (p.f.o.s.) concrete = 1.50, (p.f.o.s.) rebar = 1.15<br>For load &rarr; For limit state of collapse: 1.5 &times; (D.L + L.L)<br>For limit state of serviceability: 1.0 &times; (D.L + L.L)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>5. Stress Diagram</strong></td>
-                            <td>Concrete is considered to be linear in nature, so stress diagram is represented by linear diagram.</td>
-                            <td>Concrete is considered to be non-linear in nature, so stress diagram is represented by rectangle &amp; parabolic part.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>6. Loads Considered</strong></td>
-                            <td>In WSM, loads consider are working load, service load, axial load, etc.</td>
-                            <td>In LSM, loads consider are ultimate load, maximum load, collapse load, etc.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>7. Stresses Considered</strong></td>
-                            <td>In WSM, stress consider are permissible stress, allowable stress, etc. So, Factor of safety (FOS) = Yield stress / Permissible stress</td>
-                            <td>In LSM, stress consider are ultimate stress, maximum stress, breaking stress, etc.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>8. Warning Before Failure</strong></td>
-                            <td>Doesn&rsquo;t give sufficient warning sign before failure so, it show brittle failure.</td>
-                            <td>Give sufficient warning sign before failure. So, it shows ductile failure.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>9. Serviceability Criteria</strong></td>
-                            <td>Doesn&rsquo;t counter serviceability criteria like long-term creep, shrinkage, etc.</td>
-                            <td>It is dependent to 2 state as collapse &amp; serviceability. So, counter long-term creep &amp; shrinkage.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>10. Safety and Economy</strong></td>
-                            <td>Structure designed from WSM are more safer &amp; uneconomical.</td>
-                            <td>Structure designed from LSM are less safer &amp; more economical.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>11. Section Size and Deflection</strong></td>
-                            <td>Section are thicker so, less issue in deflection</td>
-                            <td>Section are thinner so, deflection is a concern.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>12. Examples</strong></td>
-                            <td>For example:- Bridge structure, Elevated water tank, etc.</td>
-                            <td>For example: All residential &amp; commercial building, New bridge, etc.</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
 
             <h3 class="sub-title">Define Beam and Explain Sagging and Hogging Moments (5)</h3>

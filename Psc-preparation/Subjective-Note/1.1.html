@@ -797,6 +797,87 @@
             </figure>
         </section>
 
+        <div class="page-divider">Design of Shear Reinforcement in Beam</div>
+
+        <section>
+            <h2 class="section-title">Design of Shear Reinforcement in Beam</h2>
+
+            <p>The design steps of beam in shear are as follows:</p>
+
+            <h4 class="topic-title">Step 1: Given</h4>
+            <p>Grade of concrete, grade of rebar, clear span, shear force, etc.</p>
+
+            <h4 class="topic-title">Step 2: Check Shear Reinforcement</h4>
+            <p><strong>Condition for shear reinforcement:</strong></p>
+            <ul>
+                <li>(a) If <span class="math-inline">&tau;<sub>v</sub> &lt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &lt; (&tau;<sub>c</sub>)<sub>max</sub></span>, no need to design shear reinforcement in beam. But code suggest to provide minimum shear reinforcement as,</li>
+            </ul>
+            <p>From clause 26.5.1.6, minimum shear reinforcement as,</p>
+            <div class="formula">
+                <div class="math-eq" aria-label="A s v divided by b times S v is greater than or equal to 0.4 divided by 0.87 f y">
+                    <span class="frac"><span class="num"><em>A</em><sub>sv</sub></span><span class="den"><em>b</em> &times; <em>S</em><sub>v</sub></span></span>
+                    <span>&ge;</span>
+                    <span class="frac"><span class="num">0.4</span><span class="den">0.87 <em>f</em><sub>y</sub></span></span>
+                </div>
+            </div>
+            <p>Where,</p>
+            <ul>
+                <li><span class="math-inline"><em>b</em> = Width of beam</span></li>
+                <li><span class="math-inline"><em>S</em><sub>v</sub> = Spacing of vertical stirrups</span></li>
+                <li><span class="math-inline"><em>f</em><sub>y</sub> = Grade of rebar</span></li>
+                <li><span class="math-inline"><em>A</em><sub>sv</sub> = Area of vertical stirrups per leg</span></li>
+            </ul>
+            <ul>
+                <li>(b) If <span class="math-inline">&tau;<sub>v</sub> &gt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &lt; (&tau;<sub>c</sub>)<sub>max</sub></span>, design of shear reinforcement is necessary. Shear reinforcement is provided in form of vertical stirrups, bent up bar &amp; inclined stirrups.</li>
+                <li>(c) If <span class="math-inline">&tau;<sub>v</sub> &gt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &gt; (&tau;<sub>c</sub>)<sub>max</sub></span>, revise the section of beam.</li>
+            </ul>
+            <div class="formula">
+                <div class="math-eq" aria-label="Nominal shear stress tau v equals V u divided by b times d">
+                    <span>Nominal shear stress (&tau;<sub>v</sub>)</span>
+                    <span>=</span>
+                    <span class="frac"><span class="num"><em>V</em><sub>u</sub></span><span class="den"><em>b</em> &times; <em>d</em></span></span>
+                </div>
+            </div>
+            <ul>
+                <li>Design shear strength of concrete (<span class="math-inline">&tau;<sub>c</sub></span>) &rarr; % of steel, grade of concrete</li>
+                <li>Maximum strength of concrete (<span class="math-inline">(&tau;<sub>c</sub>)<sub>max</sub></span>) &rarr; Table 20 of IS code, grade of concrete</li>
+            </ul>
+
+            <h4 class="topic-title">Step 3: Design of Shear Reinforcement</h4>
+            <p>Let us provide, vertical stirrups as shear reinforcement. Then,</p>
+            <div class="formula">
+                <div class="math-eq" aria-label="V u s equals 0.87 f y A s v d divided by S v">
+                    <em>V</em><sub>us</sub>
+                    <span>=</span>
+                    <span class="frac"><span class="num">0.87 <em>f</em><sub>y</sub> <em>A</em><sub>sv</sub> <em>d</em></span><span class="den"><em>S</em><sub>v</sub></span></span>
+                    <span>&mdash; (i)</span>
+                </div>
+            </div>
+            <p>Where, <span class="math-inline"><em>V</em><sub>us</sub> = shear resistance carried by vertical stirrups</span>.</p>
+            <p>Total shear force (<span class="math-inline"><em>V</em><sub>u</sub></span>) = Concrete + Ring</p>
+            <p><span class="math-inline"><em>V</em><sub>u</sub> &rArr; (&tau;<sub>c</sub> &times; <em>b</em> &times; <em>d</em>) + <em>V</em><sub>us</sub></span></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="V u s equals V u minus tau c times b times d">
+                    <span>&there4; <em>V</em><sub>us</sub></span>
+                    <span>=</span>
+                    <span><em>V</em><sub>u</sub> &minus; &tau;<sub>c</sub> &times; <em>b</em> &times; <em>d</em></span>
+                </div>
+            </div>
+            <p><span class="math-inline"><em>d</em> = effective depth</span>.</p>
+            <p>From eqn (i), &lsquo;<em>S</em><sub>v</sub>&rsquo; is determined.</p>
+            <p>&lsquo;<em>S</em><sub>v</sub>&rsquo; should not exceed 0.75<em>d</em> &amp; not less than 100 mm. (4&Prime;)</p>
+
+            <h4 class="topic-title">Step 4: Reinforcement Detailing</h4>
+            <figure class="note-figure">
+                <img src="/Psc-preparation/Subjective-Note/images/shear-reinforcement-in-beam.svg" alt="Properly drawn figure showing shear reinforcement in a beam: longitudinal section with vertical stirrups closely spaced at 4 inch centre to centre near the support and spaced at 6 inch centre to centre in the middle, spacing Sv between stirrups, total depth (D), clear span (L) and effective span (Leff). Watermark: arunpanthi.com.np." width="680" height="340" loading="lazy">
+                <figcaption>Figure: showing shear reinforcement in beam</figcaption>
+            </figure>
+
+            <div class="note-box">
+                <p><strong>Numerical on shear reinforcement (Imp for 5 marks):</strong> Design a shear reinforcement for a beam to carry a shear force of 120 kN. Consider M20 grade concrete, Fe415 rebar, 3-20 mm rebar in tensile zone, <span class="math-inline">&tau;<sub>c</sub> = 0.36 N/mm<sup>2</sup>, (&tau;<sub>c</sub>)<sub>max</sub> = 2.8 N/mm<sup>2</sup></span>. Sketch reinforcement detailing. Take size of beam as (250 &times; 400) mm. (5 marks)</p>
+            </div>
+        </section>
+
         <div class="page-divider">Analysis of RC Beams and Slabs in Bending, Shear, Deflection, Bond and End Anchorage</div>
 
         <section>

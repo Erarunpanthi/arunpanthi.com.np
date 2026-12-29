@@ -403,113 +403,128 @@
         <section>
             <h2 class="section-title">Design Steps for Singly Reinforced Beam</h2>
 
-            <h4 class="topic-title">Step 1: Calculate Maximum Bending Moment (<span class="math-inline"><em>M</em><sub>u</sub></span>)</h4>
-            <p>For a simply supported beam with UDL:</p>
-            <div class="formula">
-                <div class="math-eq" aria-label="M u equals w u L squared divided by 8">
-                    <em>M</em><sub>u</sub>
-                    <span>=</span>
-                    <span class="frac">
-                        <span class="num"><em>w</em><sub>u</sub> &middot; <em>L</em><sup>2</sup></span>
-                        <span class="den">8</span>
-                    </span>
-                </div>
-            </div>
-            <p>Where: <strong><span class="math-inline"><em>w</em><sub>u</sub></span></strong> = factored UDL, <strong><span class="math-inline"><em>L</em></span></strong> = effective span.</p>
+            <p>The design steps for singly reinforced beam are as follows:</p>
 
-            <h4 class="topic-title">Step 2: Calculate Limiting Moment of Resistance (<span class="math-inline"><em>M</em><sub>lim</sub></span>)</h4>
+            <h4 class="topic-title">Step 1: Given</h4>
+            <p>Clear span, support width, grade of rebar (<span class="math-inline"><em>f</em><sub>y</sub></span>), grade of concrete (<span class="math-inline"><em>f</em><sub>ck</sub></span>), load, etc.</p>
+
+            <h4 class="topic-title">Step 2: Find Size of Beam (<span class="math-inline"><em>b</em>, <em>D</em></span>)</h4>
+            <p>As per mandatory rule of thumb &amp; deflection criteria, span to depth ratio is limited as:</p>
+            <ul>
+                <li>For cantilever beam: <span class="math-inline">(<em>L</em>/<em>d</em>) = 7 to 20</span></li>
+                <li>For simply supported beam: <span class="math-inline">(<em>L</em>/<em>d</em>) = 20 to 25</span></li>
+                <li>For continuous beam: <span class="math-inline">(<em>L</em>/<em>d</em>) = 25 to 30</span></li>
+            </ul>
             <div class="formula">
-                <div class="math-eq" aria-label="M lim equals k times f c k times b times d squared">
-                    <em>M</em><sub>lim</sub>
+                <div class="math-eq" aria-label="Total depth D equals d plus clear cover plus phi by 2">
+                    <span>Total depth of beam (<em>D</em>)</span>
                     <span>=</span>
-                    <span><em>k</em> &middot; <em>f</em><sub>ck</sub> &middot; <em>b</em> &middot; <em>d</em><sup>2</sup></span>
+                    <span><em>d</em> + clear cover +</span>
+                    <span class="frac"><span class="num">&phi;</span><span class="den">2</span></span>
                 </div>
             </div>
-            <p>Where:</p>
+            <p>Minimum clear cover in beam = 25 mm.</p>
+            <p>Diameter of longitudinal rebar (<span class="math-inline"><em>&phi;</em></span>) in beam should not be less than 12 mm.</p>
+            <p>Consider aspect ratio as,</p>
+            <div class="formula">
+                <div class="math-eq" aria-label="Depth by width equals 1.5 to 3.0">
+                    <span class="frac"><span class="num">Depth</span><span class="den">Width</span></span>
+                    <span>= (1.5 to 3.0)</span>
+                </div>
+            </div>
+            <p>&rarr; Width of beam shall not be less than 230 mm.</p>
+
+            <h4 class="topic-title">Step 3: Find Effective Length &amp; Total Load on Beam</h4>
+            <p><strong>For effective length:</strong></p>
+            <p><span class="math-inline"><em>L</em><sub>eff</sub> = minimum of:</span></p>
             <ul>
-                <li><strong><span class="math-inline"><em>k</em></span></strong> = 0.148 for Fe 250 steel, 0.138 for Fe 415 steel, 0.133 for Fe 500 steel</li>
-                <li><strong><span class="math-inline"><em>f</em><sub>ck</sub></span></strong> = characteristic strength of concrete</li>
-                <li><strong><span class="math-inline"><em>b</em></span></strong> = width of beam</li>
-                <li><strong><span class="math-inline"><em>d</em></span></strong> = effective depth of beam</li>
+                <li>(i) clear span + <span class="math-inline"><em>d</em>/2 + <em>d</em>/2</span></li>
+                <li>(ii) clear span + support width/2 + support width/2</li>
+            </ul>
+            <figure class="note-figure">
+                <img src="/Psc-preparation/Subjective-Note/images/effective-length-of-beam.svg" alt="Properly drawn figure showing a beam on supports with total depth D, clear span L between inner faces of supports, support width at each end, and effective span Leff measured between support centres. Logo watermark: arunpanthi.com.np." width="680" height="290" loading="lazy">
+                <figcaption>Figure: Clear span (L), support width and effective span (Leff)</figcaption>
+            </figure>
+            <p><strong>Total load on beam:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="Total load w equals dead load plus live load">
+                    <span>Total load (<em>w</em>)</span>
+                    <span>=</span>
+                    <span>Dead load + Live load on beam</span>
+                </div>
+            </div>
+            <p>Factored load (<span class="math-inline"><em>w</em><sub>u</sub></span>) = 1.5 &times; total load.</p>
+            <ul>
+                <li>Dead load &rarr; IS 875 Part-I</li>
+                <li>Live load &rarr; IS 875 Part-II</li>
             </ul>
 
-            <h4 class="topic-title">Step 3: Compare <span class="math-inline"><em>M</em><sub>u</sub></span> with <span class="math-inline"><em>M</em><sub>lim</sub></span></h4>
+            <h4 class="topic-title">Step 4: Find BM &amp; Check Beam</h4>
+            <div class="formula">
+                <div class="math-eq" aria-label="M u lim equals k times f c k times b times d squared or R b d squared">
+                    <span>(<em>M</em><sub>u</sub>)<sub>lim</sub></span>
+                    <span>=</span>
+                    <span><em>k</em> &times; <em>f</em><sub>ck</sub> &times; <em>b</em> &times; <em>d</em><sup>2</sup></span>
+                    <span>or</span>
+                    <span><em>R</em> &middot; <em>b</em> &middot; <em>d</em><sup>2</sup></span>
+                </div>
+            </div>
+            <p><span class="math-inline"><em>k</em> &rarr; depend upon grade of rebar</span></p>
+            <ul>
+                <li>Fe 250 &rarr; 0.148</li>
+                <li>Fe 415 &rarr; 0.138</li>
+                <li>Fe 500 &rarr; 0.133</li>
+            </ul>
             <div class="note-box">
-                <ul>
-                    <li>If <span class="math-inline"><em>M</em><sub>u</sub> &le; <em>M</em><sub>lim</sub></span> &rarr; Design as <strong>Singly Reinforced Beam</strong></li>
-                    <li>If <span class="math-inline"><em>M</em><sub>u</sub> &gt; <em>M</em><sub>lim</sub></span> &rarr; Design as <strong>Doubly Reinforced Beam</strong></li>
-                </ul>
+                <p><strong>Note:</strong> 148 &minus; 10 = 138 &minus; 5 = 133</p>
+            </div>
+            <div class="formula">
+                <div class="math-eq" aria-label="B M max equals w u times L eff squared divided by 8 or alpha times w u times L eff squared">
+                    <span>(BM)<sub>max</sub></span>
+                    <span>=</span>
+                    <span class="frac"><span class="num"><em>w</em><sub>u</sub> &times; <em>L</em><sub>eff</sub><sup>2</sup></span><span class="den">8</span></span>
+                    <span>or</span>
+                    <span>&alpha; &times; <em>w</em><sub>u</sub> &times; (<em>L</em><sub>eff</sub>)<sup>2</sup></span>
+                </div>
+            </div>
+            <div class="note-box">
+                <p><strong>Check beam:</strong> If (<em>M</em><sub>u</sub>)<sub>lim</sub> &gt; (BM)<sub>max</sub>, design singly reinforced beam.</p>
             </div>
 
-            <h4 class="topic-title">Step 4: Calculate Area of Steel Required (<span class="math-inline"><em>A</em><sub>st,req</sub></span>)</h4>
-            <p>For a singly reinforced beam:</p>
+            <h4 class="topic-title">Step 5: Calculation of Reinforcement</h4>
             <div class="formula">
-                <div class="math-eq" aria-label="M u equals 0.87 f y A st d times (1 minus A st f y divided by b d f ck)">
+                <div class="math-eq" aria-label="M u equals 0.87 f y A st times (d minus f y A st divided by b times f c k)">
                     <em>M</em><sub>u</sub>
                     <span>=</span>
-                    <span>0.87 <em>f</em><sub>y</sub> <em>A</em><sub>st</sub> <em>d</em></span>
+                    <span>0.87 <em>f</em><sub>y</sub> <em>A</em><sub>st</sub></span>
                     <span class="paren">(</span>
-                    <span>1 &minus;</span>
+                    <span><em>d</em> &minus;</span>
                     <span class="frac">
-                        <span class="num"><em>A</em><sub>st</sub> <em>f</em><sub>y</sub></span>
-                        <span class="den"><em>b</em> &middot; <em>d</em> &middot; <em>f</em><sub>ck</sub></span>
+                        <span class="num"><em>f</em><sub>y</sub> <em>A</em><sub>st</sub></span>
+                        <span class="den"><em>b</em> &times; <em>f</em><sub>ck</sub></span>
                     </span>
                     <span class="paren">)</span>
+                    <span>&mdash; (I)</span>
                 </div>
             </div>
-            <p>Or use the approximate formula:</p>
+            <p>From eqn (I), (<em>A</em><sub>st</sub>)<sub>required</sub> is determined.</p>
             <div class="formula">
-                <div class="math-eq" aria-label="A st required equals M u divided by (0.87 f y j d)">
-                    <em>A</em><sub>st,req</sub>
+                <div class="math-eq" aria-label="Number of rebar equals A st required divided by area of one rebar">
+                    <span>No. of rebar</span>
                     <span>=</span>
                     <span class="frac">
-                        <span class="num"><em>M</em><sub>u</sub></span>
-                        <span class="den">0.87 &middot; <em>f</em><sub>y</sub> &middot; <em>j</em> &middot; <em>d</em></span>
+                        <span class="num">(<em>A</em><sub>st</sub>)<sub>required</sub></span>
+                        <span class="den">Area of one rebar</span>
                     </span>
                 </div>
             </div>
-            <p>Where <span class="math-inline"><em>j</em> &approx; 0.9</span> (lever arm factor).</p>
-
-            <h4 class="topic-title">Step 5: Calculate Number of Bars</h4>
             <div class="formula">
-                <div class="math-eq" aria-label="Number of bars equals A st required divided by area of one bar equals A st required divided by pi over 4 times phi squared">
-                    <span>Number of bars</span>
+                <div class="math-eq" aria-label="A st provided equals number of rebar times area of one rebar">
+                    <span>(<em>A</em><sub>st</sub>)<sub>provided</sub></span>
                     <span>=</span>
-                    <span class="frac">
-                        <span class="num"><em>A</em><sub>st,req</sub></span>
-                        <span class="den">Area of one bar</span>
-                    </span>
-                    <span>=</span>
-                    <span class="frac">
-                        <span class="num"><em>A</em><sub>st,req</sub></span>
-                        <span class="den">
-                            <span class="frac"><span class="num">&pi;</span><span class="den">4</span></span> &middot; &phi;<sup>2</sup>
-                        </span>
-                    </span>
+                    <span>No. of rebar &times; Area of one rebar</span>
                 </div>
             </div>
-            <p>Where <strong><span class="math-inline">&phi;</span></strong> = diameter of bar. Always round up to the next whole number; minimum <strong>2 bars</strong> required.</p>
-
-            <h4 class="topic-title">Step 6: Calculate Provided Area of Steel (<span class="math-inline"><em>A</em><sub>st,prov</sub></span>)</h4>
-            <div class="formula">
-                <div class="math-eq" aria-label="A st provided equals number of bars times area of one bar">
-                    <em>A</em><sub>st,prov</sub>
-                    <span>=</span>
-                    <span>Number of bars &times; Area of one bar</span>
-                </div>
-            </div>
-
-            <h4 class="topic-title">Step 7: Check the Beam</h4>
-            <p>The designed beam must be checked for:</p>
-            <ul>
-                <li>Percentage of steel</li>
-                <li>Deflection</li>
-                <li>Shear reinforcement (stirrups/rings)</li>
-            </ul>
-
-            <h4 class="topic-title">Step 8: Draw Detailing Figure</h4>
-            <p>Draw the longitudinal section and cross-section showing reinforcement details.</p>
-
         </section>
 
         <div class="page-divider">Analysis of RC Beams and Slabs in Bending, Shear, Deflection, Bond and End Anchorage</div>
@@ -597,57 +612,77 @@
                 <p><strong>Behavior under bending:</strong> Bending curves a beam. The outer (convex) face is in tension, while the inner (concave) face is in compression.</p>
             </div>
 
-            <h2 class="section-title">Important Checks</h2>
+            <h2 class="section-title">Step 6: Check Beam Section</h2>
 
-            <h3 class="sub-title">Check Percentage of Steel</h3>
-            <p><strong>Minimum Steel:</strong></p>
+            <h3 class="sub-title">(i) Check % of Steel</h3>
+            <p>For Tension zone:</p>
+            <p><strong>(a) Minimum % of steel:</strong></p>
             <div class="formula">
                 <div class="math-eq" aria-label="A st minimum equals 0.85 b d divided by f y">
-                    <em>A</em><sub>st,min</sub>
+                    <span>(<em>A</em><sub>st</sub>)<sub>min</sub></span>
                     <span>=</span>
-                    <span class="frac">
-                        <span class="num">0.85 &middot; <em>b</em> &middot; <em>d</em></span>
-                        <span class="den"><em>f</em><sub>y</sub></span>
-                    </span>
+                    <span class="frac"><span class="num">0.85 <em>b</em><em>d</em></span><span class="den"><em>f</em><sub>y</sub></span></span>
                 </div>
             </div>
-            <p><strong>Maximum Steel:</strong></p>
+            <p><strong>(b) Maximum % of steel:</strong></p>
             <div class="formula">
-                <div class="math-eq" aria-label="A st maximum equals 0.04 b D equals 4 percent of gross cross-sectional area">
-                    <em>A</em><sub>st,max</sub>
+                <div class="math-eq" aria-label="A st maximum equals 4 percent of b d">
+                    <span>(<em>A</em><sub>st</sub>)<sub>max</sub></span>
                     <span>=</span>
-                    <span>0.04 &middot; <em>b</em> &middot; <em>D</em></span>
-                    <span>(4% of gross cross-sectional area)</span>
+                    <span>4% of <em>b</em><em>d</em></span>
                 </div>
             </div>
-            <div class="note-box">
-                <p><strong>Condition:</strong> <span class="math-inline"><em>A</em><sub>st,min</sub> &le; <em>A</em><sub>st,prov</sub> &le; <em>A</em><sub>st,max</sub></span></p>
-            </div>
+            <p>&there4; (<em>A</em><sub>st</sub>)<sub>provided</sub> should be greater than or equal to (<em>A</em><sub>st</sub>)<sub>min</sub> &amp; less than or equal to (<em>A</em><sub>st</sub>)<sub>max</sub>.</p>
 
-            <h3 class="sub-title">Check Deflection</h3>
+            <h3 class="sub-title">(ii) Check Deflection</h3>
             <div class="formula">
-                <div class="math-eq" aria-label="L over d provided less than or equal to L over d basic times K t times K c times K f">
+                <div class="math-eq" aria-label="L by d provided less than L by d basic times k1 times k2 times k3">
                     <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>provided</sub>
-                    <span>&le;</span>
+                    <span>&lt;</span>
                     <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>basic</sub>
-                    <span>&times; <em>K</em><sub>t</sub> &times; <em>K</em><sub>c</sub> &times; <em>K</em><sub>f</sub></span>
+                    <span>&times; <em>k</em><sub>1</sub> &times; <em>k</em><sub>2</sub> &times; <em>k</em><sub>3</sub></span>
                 </div>
             </div>
-            <p>Where:</p>
+            <p>Where, (<em>L</em>/<em>d</em>)<sub>provided</sub> &rArr; (<em>L</em><sub>eff</sub>)/<em>d</em>.</p>
+            <p>(<em>L</em>/<em>d</em>)<sub>basic</sub> &mdash; For span up to 10 m:</p>
             <ul>
-                <li><span class="math-inline">(<em>L</em>/<em>d</em>)<sub>basic</sub></span> = 20 for simply supported beam (span &le; 10 m)</li>
-                <li><span class="math-inline">(<em>L</em>/<em>d</em>)<sub>basic</sub></span> = 26 for continuous beam</li>
-                <li><span class="math-inline">(<em>L</em>/<em>d</em>)<sub>basic</sub></span> = 7 for cantilever beam</li>
-                <li><strong><span class="math-inline"><em>K</em><sub>t</sub></span></strong> = tension modification factor (depends on % of tension steel and stress in steel; 0.5 to 2.0)</li>
-                <li><strong><span class="math-inline"><em>K</em><sub>c</sub></span></strong> = compression modification factor (depends on % of compression steel; 1.0 to 1.5)</li>
-                <li><strong><span class="math-inline"><em>K</em><sub>f</sub></span></strong> = flange modification factor (for T-beam and L-beam)</li>
+                <li>Cantilever beam = 7</li>
+                <li>Simply supported beam = 20</li>
+                <li>Continuous beam = 26</li>
             </ul>
+            <p><strong><em>k</em><sub>1</sub> = Tension modification factor:</strong></p>
+            <ul>
+                <li><span class="math-inline"><em>k</em><sub>1</sub> &rarr; <em>f</em><sub>s</sub> = 0.58 &times; <em>f</em><sub>y</sub> &times; (<em>A</em><sub>st,req</sub>)/(<em>A</em><sub>st,prov</sub>)</span></li>
+                <li><span class="math-inline"><em>k</em><sub>1</sub> &rarr; % tension reinforcement = 100 &times; (<em>A</em><sub>st,prov</sub>)/(<em>b</em><em>d</em>)</span></li>
+                <li>Range of <span class="math-inline"><em>k</em><sub>1</sub></span> = 0 to 2.0</li>
+            </ul>
+            <p><strong><em>k</em><sub>2</sub> = Compression modification factor:</strong></p>
+            <ul>
+                <li><span class="math-inline"><em>k</em><sub>2</sub> &rarr; % compression reinforcement = 100 &times; (<em>A</em><sub>sc,prov</sub>)/(<em>b</em><em>d</em>)</span></li>
+            </ul>
+            <p><strong><em>k</em><sub>3</sub> = Flange modification factor:</strong> Depends upon ratio of web &amp; flange.</p>
             <div class="note-box">
-                <p><strong>Note:</strong> Values of <span class="math-inline"><em>K</em><sub>t</sub></span>, <span class="math-inline"><em>K</em><sub>c</sub></span> and <span class="math-inline"><em>K</em><sub>f</sub></span> are obtained from IS 456:2000 curves.</p>
+                <p><strong>Note:</strong> <span class="math-inline"><em>k</em><sub>2</sub> &amp; <em>k</em><sub>3</sub> = 1.0</span> for singly reinforced rectangular beam.</p>
             </div>
 
-            <h3 class="sub-title">Shear Reinforcement</h3>
-            <p>Stirrups (rings) must be provided to resist shear force. The spacing and diameter of stirrups are calculated based on the shear force diagram.</p>
+            <h3 class="sub-title">(iii) Check Shear Reinforcement</h3>
+            <ul>
+                <li>(a) If Nominal shear stress (<span class="math-inline">&tau;<sub>v</sub></span>) &lt; Design shear strength of concrete (<span class="math-inline">&tau;<sub>c</sub></span>) &amp; <span class="math-inline">&tau;<sub>v</sub> &lt; (&tau;<sub>c,max</sub>)</span>, then, no need to provide shear reinforcement in beam. But code suggest to provide minimum shear reinforcement.</li>
+                <li>(b) If <span class="math-inline">&tau;<sub>v</sub> &gt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &lt; (&tau;<sub>c,max</sub>)</span>, design of shear reinforcement is necessary.</li>
+                <li>(c) If <span class="math-inline">&tau;<sub>v</sub> &gt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &gt; (&tau;<sub>c,max</sub>)</span>, revise size of beam.</li>
+            </ul>
+            <div class="formula">
+                <div class="math-eq" aria-label="tau v equals V u divided by b times d">
+                    <span>&tau;<sub>v</sub></span>
+                    <span>=</span>
+                    <span class="frac"><span class="num"><em>V</em><sub>u</sub></span><span class="den"><em>b</em> &times; <em>d</em></span></span>
+                </div>
+            </div>
+            <ul>
+                <li><span class="math-inline">&tau;<sub>c</sub> &rarr; 100&times;<em>A</em><sub>st</sub>/(<em>b</em><em>d</em>) &rarr; grade of concrete (Table 19 of IS code)</span></li>
+                <li><span class="math-inline">(&tau;<sub>c,max</sub>) = Maximum shear strength of concrete &rarr; depend upon grade of concrete (Table 20 of IS code)</span></li>
+            </ul>
+            <p>Draw the longitudinal section and cross-section showing reinforcement details.</p>
         </section>
 
         <button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑</button>

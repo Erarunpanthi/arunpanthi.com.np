@@ -525,6 +525,84 @@
                     <span>No. of rebar &times; Area of one rebar</span>
                 </div>
             </div>
+
+            <h4 class="topic-title">Step 6: Check Beam Section</h4>
+
+            <h3 class="sub-title">(i) Check % of Steel</h3>
+            <p>For Tension zone:</p>
+            <p><strong>(a) Minimum % of steel:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="A st minimum equals 0.85 b d divided by f y">
+                    <span>(<em>A</em><sub>st</sub>)<sub>min</sub></span>
+                    <span>=</span>
+                    <span class="frac"><span class="num">0.85 <em>b</em><em>d</em></span><span class="den"><em>f</em><sub>y</sub></span></span>
+                </div>
+            </div>
+            <p><strong>(b) Maximum % of steel:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="A st maximum equals 4 percent of b d">
+                    <span>(<em>A</em><sub>st</sub>)<sub>max</sub></span>
+                    <span>=</span>
+                    <span>4% of <em>b</em><em>d</em></span>
+                </div>
+            </div>
+            <p>&there4; (<em>A</em><sub>st</sub>)<sub>provided</sub> should be greater than or equal to (<em>A</em><sub>st</sub>)<sub>min</sub> &amp; less than or equal to (<em>A</em><sub>st</sub>)<sub>max</sub>.</p>
+
+            <h3 class="sub-title">(ii) Check Deflection</h3>
+            <div class="formula">
+                <div class="math-eq" aria-label="L by d provided less than L by d basic times k1 times k2 times k3">
+                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>provided</sub>
+                    <span>&lt;</span>
+                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>basic</sub>
+                    <span>&times; <em>k</em><sub>1</sub> &times; <em>k</em><sub>2</sub> &times; <em>k</em><sub>3</sub></span>
+                </div>
+            </div>
+            <p>Where, (<em>L</em>/<em>d</em>)<sub>provided</sub> &rArr; (<em>L</em><sub>eff</sub>)/<em>d</em>.</p>
+            <p>(<em>L</em>/<em>d</em>)<sub>basic</sub> &mdash; For span up to 10 m:</p>
+            <ul>
+                <li>Cantilever beam = 7</li>
+                <li>Simply supported beam = 20</li>
+                <li>Continuous beam = 26</li>
+            </ul>
+            <p><strong><em>k</em><sub>1</sub> = Tension modification factor:</strong></p>
+            <ul>
+                <li><span class="math-inline"><em>k</em><sub>1</sub> &rarr; <em>f</em><sub>s</sub> = 0.58 &times; <em>f</em><sub>y</sub> &times; (<em>A</em><sub>st,req</sub>)/(<em>A</em><sub>st,prov</sub>)</span></li>
+                <li><span class="math-inline"><em>k</em><sub>1</sub> &rarr; % tension reinforcement = 100 &times; (<em>A</em><sub>st,prov</sub>)/(<em>b</em><em>d</em>)</span></li>
+                <li>Range of <span class="math-inline"><em>k</em><sub>1</sub></span> = 0 to 2.0</li>
+            </ul>
+            <p><strong><em>k</em><sub>2</sub> = Compression modification factor:</strong></p>
+            <ul>
+                <li><span class="math-inline"><em>k</em><sub>2</sub> &rarr; % compression reinforcement = 100 &times; (<em>A</em><sub>sc,prov</sub>)/(<em>b</em><em>d</em>)</span></li>
+            </ul>
+            <p><strong><em>k</em><sub>3</sub> = Flange modification factor:</strong> Depends upon ratio of web &amp; flange.</p>
+            <div class="note-box">
+                <p><strong>Note:</strong> <span class="math-inline"><em>k</em><sub>2</sub> &amp; <em>k</em><sub>3</sub> = 1.0</span> for singly reinforced rectangular beam.</p>
+            </div>
+
+            <h3 class="sub-title">(iii) Check Shear Reinforcement</h3>
+            <ul>
+                <li>(a) If Nominal shear stress (<span class="math-inline">&tau;<sub>v</sub></span>) &lt; Design shear strength of concrete (<span class="math-inline">&tau;<sub>c</sub></span>) &amp; <span class="math-inline">&tau;<sub>v</sub> &lt; (&tau;<sub>c,max</sub>)</span>, then, no need to provide shear reinforcement in beam. But code suggest to provide minimum shear reinforcement.</li>
+                <li>(b) If <span class="math-inline">&tau;<sub>v</sub> &gt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &lt; (&tau;<sub>c,max</sub>)</span>, design of shear reinforcement is necessary.</li>
+                <li>(c) If <span class="math-inline">&tau;<sub>v</sub> &gt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &gt; (&tau;<sub>c,max</sub>)</span>, revise size of beam.</li>
+            </ul>
+            <div class="formula">
+                <div class="math-eq" aria-label="tau v equals V u divided by b times d">
+                    <span>&tau;<sub>v</sub></span>
+                    <span>=</span>
+                    <span class="frac"><span class="num"><em>V</em><sub>u</sub></span><span class="den"><em>b</em> &times; <em>d</em></span></span>
+                </div>
+            </div>
+            <ul>
+                <li><span class="math-inline">&tau;<sub>c</sub> &rarr; 100&times;<em>A</em><sub>st</sub>/(<em>b</em><em>d</em>) &rarr; grade of concrete (Table 19 of IS code)</span></li>
+                <li><span class="math-inline">(&tau;<sub>c,max</sub>) = Maximum shear strength of concrete &rarr; depend upon grade of concrete (Table 20 of IS code)</span></li>
+            </ul>
+            <p>Draw the longitudinal section and cross-section showing reinforcement details.</p>
+
+            <h4 class="topic-title">Step 7: Reinforcement Detailing</h4>
+            <figure class="note-figure">
+                <img src="/Psc-preparation/Subjective-Note/images/reinforcement-detailing-of-beam.svg" alt="Properly drawn figure showing reinforcement detailing of a singly reinforced beam. Left: longitudinal section with vertical stirrups, false or hanger rebar at the top, tension rebar at the bottom, clear span (L) and effective span (Leff). Right: Section of beam X-X of width b and depth D, with Asc hanger rebar at the top, Ast tension rebar at the bottom, neutral axis N-A, compression C above and tension T below. Watermark: arunpanthi.com.np." width="680" height="330" loading="lazy">
+                <figcaption>Figure: showing reinforcement detailing of beam</figcaption>
+            </figure>
         </section>
 
         <div class="page-divider">Analysis of RC Beams and Slabs in Bending, Shear, Deflection, Bond and End Anchorage</div>
@@ -611,84 +689,6 @@
             <div class="note-box">
                 <p><strong>Behavior under bending:</strong> Bending curves a beam. The outer (convex) face is in tension, while the inner (concave) face is in compression.</p>
             </div>
-
-            <h2 class="section-title">Step 6: Check Beam Section</h2>
-
-            <h3 class="sub-title">(i) Check % of Steel</h3>
-            <p>For Tension zone:</p>
-            <p><strong>(a) Minimum % of steel:</strong></p>
-            <div class="formula">
-                <div class="math-eq" aria-label="A st minimum equals 0.85 b d divided by f y">
-                    <span>(<em>A</em><sub>st</sub>)<sub>min</sub></span>
-                    <span>=</span>
-                    <span class="frac"><span class="num">0.85 <em>b</em><em>d</em></span><span class="den"><em>f</em><sub>y</sub></span></span>
-                </div>
-            </div>
-            <p><strong>(b) Maximum % of steel:</strong></p>
-            <div class="formula">
-                <div class="math-eq" aria-label="A st maximum equals 4 percent of b d">
-                    <span>(<em>A</em><sub>st</sub>)<sub>max</sub></span>
-                    <span>=</span>
-                    <span>4% of <em>b</em><em>d</em></span>
-                </div>
-            </div>
-            <p>&there4; (<em>A</em><sub>st</sub>)<sub>provided</sub> should be greater than or equal to (<em>A</em><sub>st</sub>)<sub>min</sub> &amp; less than or equal to (<em>A</em><sub>st</sub>)<sub>max</sub>.</p>
-
-            <h3 class="sub-title">(ii) Check Deflection</h3>
-            <div class="formula">
-                <div class="math-eq" aria-label="L by d provided less than L by d basic times k1 times k2 times k3">
-                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>provided</sub>
-                    <span>&lt;</span>
-                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>basic</sub>
-                    <span>&times; <em>k</em><sub>1</sub> &times; <em>k</em><sub>2</sub> &times; <em>k</em><sub>3</sub></span>
-                </div>
-            </div>
-            <p>Where, (<em>L</em>/<em>d</em>)<sub>provided</sub> &rArr; (<em>L</em><sub>eff</sub>)/<em>d</em>.</p>
-            <p>(<em>L</em>/<em>d</em>)<sub>basic</sub> &mdash; For span up to 10 m:</p>
-            <ul>
-                <li>Cantilever beam = 7</li>
-                <li>Simply supported beam = 20</li>
-                <li>Continuous beam = 26</li>
-            </ul>
-            <p><strong><em>k</em><sub>1</sub> = Tension modification factor:</strong></p>
-            <ul>
-                <li><span class="math-inline"><em>k</em><sub>1</sub> &rarr; <em>f</em><sub>s</sub> = 0.58 &times; <em>f</em><sub>y</sub> &times; (<em>A</em><sub>st,req</sub>)/(<em>A</em><sub>st,prov</sub>)</span></li>
-                <li><span class="math-inline"><em>k</em><sub>1</sub> &rarr; % tension reinforcement = 100 &times; (<em>A</em><sub>st,prov</sub>)/(<em>b</em><em>d</em>)</span></li>
-                <li>Range of <span class="math-inline"><em>k</em><sub>1</sub></span> = 0 to 2.0</li>
-            </ul>
-            <p><strong><em>k</em><sub>2</sub> = Compression modification factor:</strong></p>
-            <ul>
-                <li><span class="math-inline"><em>k</em><sub>2</sub> &rarr; % compression reinforcement = 100 &times; (<em>A</em><sub>sc,prov</sub>)/(<em>b</em><em>d</em>)</span></li>
-            </ul>
-            <p><strong><em>k</em><sub>3</sub> = Flange modification factor:</strong> Depends upon ratio of web &amp; flange.</p>
-            <div class="note-box">
-                <p><strong>Note:</strong> <span class="math-inline"><em>k</em><sub>2</sub> &amp; <em>k</em><sub>3</sub> = 1.0</span> for singly reinforced rectangular beam.</p>
-            </div>
-
-            <h3 class="sub-title">(iii) Check Shear Reinforcement</h3>
-            <ul>
-                <li>(a) If Nominal shear stress (<span class="math-inline">&tau;<sub>v</sub></span>) &lt; Design shear strength of concrete (<span class="math-inline">&tau;<sub>c</sub></span>) &amp; <span class="math-inline">&tau;<sub>v</sub> &lt; (&tau;<sub>c,max</sub>)</span>, then, no need to provide shear reinforcement in beam. But code suggest to provide minimum shear reinforcement.</li>
-                <li>(b) If <span class="math-inline">&tau;<sub>v</sub> &gt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &lt; (&tau;<sub>c,max</sub>)</span>, design of shear reinforcement is necessary.</li>
-                <li>(c) If <span class="math-inline">&tau;<sub>v</sub> &gt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &gt; (&tau;<sub>c,max</sub>)</span>, revise size of beam.</li>
-            </ul>
-            <div class="formula">
-                <div class="math-eq" aria-label="tau v equals V u divided by b times d">
-                    <span>&tau;<sub>v</sub></span>
-                    <span>=</span>
-                    <span class="frac"><span class="num"><em>V</em><sub>u</sub></span><span class="den"><em>b</em> &times; <em>d</em></span></span>
-                </div>
-            </div>
-            <ul>
-                <li><span class="math-inline">&tau;<sub>c</sub> &rarr; 100&times;<em>A</em><sub>st</sub>/(<em>b</em><em>d</em>) &rarr; grade of concrete (Table 19 of IS code)</span></li>
-                <li><span class="math-inline">(&tau;<sub>c,max</sub>) = Maximum shear strength of concrete &rarr; depend upon grade of concrete (Table 20 of IS code)</span></li>
-            </ul>
-            <p>Draw the longitudinal section and cross-section showing reinforcement details.</p>
-
-            <h2 class="section-title">Step 7: Reinforcement Detailing</h2>
-            <figure class="note-figure">
-                <img src="/Psc-preparation/Subjective-Note/images/reinforcement-detailing-of-beam.svg" alt="Properly drawn figure showing reinforcement detailing of a singly reinforced beam. Left: longitudinal section with vertical stirrups, false or hanger rebar at the top, tension rebar at the bottom, clear span (L) and effective span (Leff). Right: Section of beam X-X of width b and depth D, with Asc hanger rebar at the top, Ast tension rebar at the bottom, neutral axis N-A, compression C above and tension T below. Watermark: arunpanthi.com.np." width="680" height="330" loading="lazy">
-                <figcaption>Figure: showing reinforcement detailing of beam</figcaption>
-            </figure>
         </section>
 
         <button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑</button>

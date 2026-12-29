@@ -605,6 +605,198 @@
             </figure>
         </section>
 
+        <div class="page-divider">Design Steps for Doubly Reinforced Beam</div>
+
+        <section>
+            <h2 class="section-title">(B) Design Steps for Doubly Reinforced Beam</h2>
+
+            <p>The design steps for doubly reinforced beam are as follows:</p>
+
+            <h4 class="topic-title">Step 1: Given</h4>
+            <p>Grade of concrete, grade of rebar, clear span, support width, etc.</p>
+
+            <h4 class="topic-title">Step 2: Find Size of Beam (<span class="math-inline"><em>b</em>, <em>D</em></span>)</h4>
+            <p>From mandatory rule of thumb &amp; deflection criteria, span to depth ratio is limited as:</p>
+            <ul>
+                <li>For simply supported beam: <span class="math-inline">(<em>L</em>/<em>d</em>) = (20 to 25)</span></li>
+            </ul>
+            <div class="formula">
+                <div class="math-eq" aria-label="Total depth D equals d plus clear cover plus phi by 2">
+                    <span>Total depth of beam (<em>D</em>)</span>
+                    <span>=</span>
+                    <span><em>d</em> + clear cover +</span>
+                    <span class="frac"><span class="num">&phi;</span><span class="den">2</span></span>
+                </div>
+            </div>
+            <p>&rarr; Width of beam shall not be less than 230 mm.</p>
+
+            <h4 class="topic-title">Step 3: Find Effective Length &amp; Load on Beam</h4>
+            <p><strong>For effective length:</strong></p>
+            <p><span class="math-inline"><em>L</em><sub>eff</sub> = minimum of:</span></p>
+            <ul>
+                <li>(i) clear span + <span class="math-inline"><em>d</em>/2 + <em>d</em>/2</span></li>
+                <li>(ii) clear span + support width/2 + support width/2</li>
+            </ul>
+            <p><strong>For load on beam:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="Total load w equals dead load plus live load">
+                    <span>Total load (<em>w</em>)</span>
+                    <span>=</span>
+                    <span>Dead load + Live load</span>
+                </div>
+            </div>
+            <p>Factored load (<span class="math-inline"><em>w</em><sub>u</sub></span>) = 1.5 &times; total load.</p>
+
+            <h4 class="topic-title">Step 4: Find BM &amp; Check Beam</h4>
+            <div class="formula">
+                <div class="math-eq" aria-label="B M max equals w u times L eff squared divided by 8, for SSB with UDL throughout">
+                    <span>(BM)<sub>max</sub></span>
+                    <span>=</span>
+                    <span class="frac"><span class="num"><em>w</em><sub>u</sub> &times; <em>L</em><sub>eff</sub><sup>2</sup></span><span class="den">8</span></span>
+                    <span>(For SSB with UDL throughout)</span>
+                </div>
+            </div>
+            <div class="formula">
+                <div class="math-eq" aria-label="M u lim equals k times f c k times b times d squared">
+                    <span>(<em>M</em><sub>u</sub>)<sub>lim</sub></span>
+                    <span>=</span>
+                    <span><em>k</em> &times; <em>f</em><sub>ck</sub> &times; <em>b</em> &times; <em>d</em><sup>2</sup></span>
+                </div>
+            </div>
+            <div class="note-box">
+                <p><strong>Check beam:</strong> If (<em>M</em><sub>u</sub>)<sub>lim</sub> &lt; (BM)<sub>max</sub>, design doubly reinforced beam.</p>
+            </div>
+
+            <h4 class="topic-title">Step 5: Calculation of Reinforcement (<span class="math-inline"><em>A</em><sub>st1</sub>, <em>A</em><sub>st2</sub> &amp; <em>A</em><sub>sc</sub></span>)</h4>
+            <figure class="note-figure">
+                <img src="/Psc-preparation/Subjective-Note/images/doubly-reinforced-beam-bm-split.svg" alt="Properly drawn figure showing a doubly reinforced beam section with Asc at the top and Ast at the bottom, whose (BM)max is made up of a singly reinforced section with Ast1 whose moment is (Mu)lim plus an additional section with Asc at the top and Ast2 at the bottom whose moment is (Mu)additional, with neutral axis N-A, compression C above and tension T below. Watermark: arunpanthi.com.np." width="680" height="315" loading="lazy">
+                <figcaption>Figure: Doubly reinforced beam (BM)<sub>max</sub> = Singly reinforced (M<sub>u</sub>)<sub>lim</sub> + Additional section (M<sub>u</sub>)<sub>additional</sub></figcaption>
+            </figure>
+
+            <h3 class="sub-title">Calculation of <span class="math-inline"><em>A</em><sub>st1</sub></span></h3>
+            <div class="formula">
+                <div class="math-eq" aria-label="M u equals 0.87 f y A st times (d minus f y A st divided by b times f c k)">
+                    <em>M</em><sub>u</sub>
+                    <span>=</span>
+                    <span>0.87 <em>f</em><sub>y</sub> <em>A</em><sub>st</sub></span>
+                    <span class="paren">(</span>
+                    <span><em>d</em> &minus;</span>
+                    <span class="frac">
+                        <span class="num"><em>f</em><sub>y</sub> <em>A</em><sub>st</sub></span>
+                        <span class="den"><em>b</em> &times; <em>f</em><sub>ck</sub></span>
+                    </span>
+                    <span class="paren">)</span>
+                    <span>&mdash; (i)</span>
+                </div>
+            </div>
+            <p>From eqn (i), (<em>A</em><sub>st1</sub>)<sub>required</sub> is determined.</p>
+
+            <h3 class="sub-title">Calculation of <span class="math-inline"><em>A</em><sub>sc</sub></span></h3>
+            <p>Moment = stress &times; Area &times; lever arm</p>
+            <p>Additional moment: [(BM)<sub>max</sub> &minus; (<em>M</em><sub>u</sub>)<sub>lim</sub>]</p>
+            <ul>
+                <li><span class="math-inline"><em>f</em><sub>sc</sub> = stress of rebar in compression = (0.85 to 0.87) <em>f</em><sub>y</sub></span></li>
+                <li><span class="math-inline"><em>f</em><sub>cc</sub> = stress of concrete in compression = 0.446 <em>f</em><sub>ck</sub></span></li>
+            </ul>
+            <figure class="note-figure">
+                <img src="/Psc-preparation/Subjective-Note/images/calculation-of-asc-lever-arm.svg" alt="Properly drawn cross-section showing compression rebar Asc at the top and tension rebar Ast at the bottom, with cover d prime from the top to the compression rebar, effective depth d from the compression rebar to the tension rebar, lever arm equal to d minus d prime between them, neutral axis N-A with compression C above and tension T below, fsc stress in compression rebar and fcc stress in compression concrete. Watermark: arunpanthi.com.np." width="680" height="340" loading="lazy">
+                <figcaption>Figure: Lever arm = <em>d</em> &minus; <em>d</em>′ for calculation of Asc</figcaption>
+            </figure>
+            <div class="formula">
+                <div class="math-eq" aria-label="B M max minus M u lim equals (f s c minus f c c) times A s c times (d minus d prime)">
+                    <span>&there4; [(BM)<sub>max</sub> &minus; (<em>M</em><sub>u</sub>)<sub>lim</sub>]</span>
+                    <span>=</span>
+                    <span>(<em>f</em><sub>sc</sub> &minus; <em>f</em><sub>cc</sub>) &times; <em>A</em><sub>sc</sub> &times; (<em>d</em> &minus; <em>d</em>&prime;)</span>
+                    <span>&mdash; (ii)</span>
+                </div>
+            </div>
+            <p>From eqn (ii), (<em>A</em><sub>sc</sub>)<sub>required</sub> is determined.</p>
+
+            <h3 class="sub-title">Calculation of (<span class="math-inline"><em>A</em><sub>st</sub></span>)<sub>2</sub></h3>
+            <p>Assume balanced section.</p>
+            <p>&there4; <em>C</em> = <em>T</em></p>
+            <p>or, stress &times; Area = stress &times; Area &mdash; (iii)</p>
+            <div class="formula">
+                <div class="math-eq" aria-label="(f s c minus f c c) A s c equals 0.87 f y A s t 2">
+                    <span>(<em>f</em><sub>sc</sub> &minus; <em>f</em><sub>cc</sub>) <em>A</em><sub>sc</sub></span>
+                    <span>=</span>
+                    <span>0.87 <em>f</em><sub>y</sub> <em>A</em><sub>st2</sub></span>
+                </div>
+            </div>
+            <p>From eqn (iii), (<em>A</em><sub>st2</sub>)<sub>required</sub> is determined.</p>
+
+            <h3 class="sub-title">For No. of Rebar</h3>
+            <p><strong>(A) For Tension zone:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="Number of rebar equals A st required divided by area of one rebar">
+                    <span>No. of rebar</span>
+                    <span>=</span>
+                    <span class="frac">
+                        <span class="num">(<em>A</em><sub>st</sub>)<sub>required</sub></span>
+                        <span class="den">Area of one rebar</span>
+                    </span>
+                </div>
+            </div>
+            <p>Where, (<em>A</em><sub>st</sub>)<sub>required</sub> = <em>A</em><sub>st1</sub> + <em>A</em><sub>st2</sub></p>
+            <p><strong>(B) For compression zone:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="Number of rebar equals A sc required divided by area of one rebar">
+                    <span>No. of rebar</span>
+                    <span>=</span>
+                    <span class="frac">
+                        <span class="num">(<em>A</em><sub>sc</sub>)<sub>required</sub></span>
+                        <span class="den">Area of one rebar</span>
+                    </span>
+                </div>
+            </div>
+            <div class="note-box">
+                <p><strong>Note:</strong> In a doubly reinforced beam, whatever the number of rebar in the tension zone, a minimum of 50% of those shall be provided in the compression zone; the diameter of rebar used in the tension zone shall be used in the compression zone as well, i.e. <span class="math-inline">&phi; = 20 mm (Tension), &phi; = 16 mm (Compression)</span>.</p>
+            </div>
+
+            <h4 class="topic-title">Step 6: Check Beam Section</h4>
+            <h3 class="sub-title">(i) Check % of Steel</h3>
+            <p><strong>(A) For tension zone:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="A st minimum equals 0.85 b d divided by f y">
+                    <span>(<em>A</em><sub>st</sub>)<sub>min</sub></span>
+                    <span>=</span>
+                    <span class="frac"><span class="num">0.85 <em>b</em><em>d</em></span><span class="den"><em>f</em><sub>y</sub></span></span>
+                    <span>,</span>
+                    <span>(<em>A</em><sub>st</sub>)<sub>max</sub> = 4% of <em>bD</em></span>
+                </div>
+            </div>
+            <p><strong>(B) For compression zone:</strong></p>
+            <div class="formula">
+                <div class="math-eq" aria-label="A sc maximum equals 4 percent of b D">
+                    <span>(<em>A</em><sub>sc</sub>)<sub>max</sub></span>
+                    <span>=</span>
+                    <span>4% of <em>bD</em></span>
+                </div>
+            </div>
+            <p>&there4; (<em>A</em><sub>st</sub>)<sub>provided</sub> &amp; (<em>A</em><sub>sc</sub>)<sub>provided</sub> should be more than minimum criteria &amp; less than maximum criteria.</p>
+
+            <h3 class="sub-title">(ii) Check Deflection</h3>
+            <div class="formula">
+                <div class="math-eq" aria-label="L by d provided less than L by d basic times k1 times k2 times k3">
+                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>provided</sub>
+                    <span>&lt;</span>
+                    <span class="paren">(</span><span class="frac"><span class="num"><em>L</em></span><span class="den"><em>d</em></span></span><span class="paren">)</span><sub>basic</sub>
+                    <span>&times; <em>k</em><sub>1</sub> &times; <em>k</em><sub>2</sub> &times; <em>k</em><sub>3</sub></span>
+                </div>
+            </div>
+            <p>Where, <span class="math-inline"><em>k</em><sub>1</sub>, <em>k</em><sub>2</sub> &amp; <em>k</em><sub>3</sub> are modification factor.</span></p>
+            <p>(<em>L</em>/<em>d</em>)<sub>basic</sub> = 20 (For SSB upto 10m span)</p>
+
+            <h3 class="sub-title">(iii) Check Shear Reinforcement</h3>
+            <p>&rarr; If <span class="math-inline">&tau;<sub>v</sub> &gt; &tau;<sub>c</sub> &amp; &tau;<sub>v</sub> &lt; (&tau;<sub>c</sub>)<sub>max</sub></span>, design of shear reinforcement is necessary.</p>
+
+            <h4 class="topic-title">Step 7: Reinforcement Detailing</h4>
+            <figure class="note-figure">
+                <img src="/Psc-preparation/Subjective-Note/images/reinforcement-detailing-of-doubly-reinforced-beam.svg" alt="Properly drawn figure showing rebar arrangement in a doubly reinforced beam. Top: longitudinal section with vertical stirrups, compression rebar at the top, tension rebar at the bottom, depth of beam (D), clear span (L) and effective span (Leff), with section line X-X. Bottom: cross-section of width B and depth D with Asc compression rebar at the top, Ast tension rebar at the bottom, neutral axis N-A, compression C above and tension T below. Watermark: arunpanthi.com.np." width="680" height="480" loading="lazy">
+                <figcaption>Figure: showing rebar arrangement in beam</figcaption>
+            </figure>
+        </section>
+
         <div class="page-divider">Analysis of RC Beams and Slabs in Bending, Shear, Deflection, Bond and End Anchorage</div>
 
         <section>

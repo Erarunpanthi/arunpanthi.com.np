@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/css/styles.css?v=20260924">
     <link rel="stylesheet" href="/css/Text.css">
     <link rel="stylesheet" href="/css/Notes.css">
+    <link rel="stylesheet" href="/css/topic-navigation.css?v=20261110">
     <meta property="og:title" content="Engineering Hydrology Notes | NEC 3.3">
     <meta property="og:description" content="A illustrated hydrology revision note covering rainfall, flow measurement, hydrographs, floods, sediment and groundwater.">
     <meta property="og:url" content="https://arunpanthi.com.np/NEC-license-preparation/Notes/3.3/">
@@ -40,7 +41,6 @@
         .hydrology-notes caption { text-align: left; font-weight: 700; padding: 8px 0; }
         .hydrology-notes .quick-revision { background: #f6fbf6; border: 1px solid #c8e0c8; border-radius: 10px; padding: 16px 20px; margin: 28px 0; }
         .hydrology-notes .quick-revision h2 { margin-top: 0; }
-        .hydrology-notes .back-link { display: inline-block; margin-top: 26px; color: #2e7d32; font-weight: 700; }
         @media (max-width: 700px) {
             .hydrology-notes .note-index ul { columns: 1; }
             .hydrology-notes figure { padding: 7px; }
@@ -48,7 +48,7 @@
         }
         @media print {
             .hydrology-notes { box-shadow: none; max-width: none; }
-            #navbar, #social-section, #footer, .back-link { display: none !important; }
+            #navbar, #social-section, #footer, .topic-navigation { display: none !important; }
             .hydrology-notes figure { break-inside: avoid; }
         }
     </style>
@@ -373,12 +373,21 @@
             </div>
         </section>
 
-        <a class="back-link" href="/NEC-license-preparation/Notes/">← Back to Civil Engineering Notes</a>
     </main>
+
+    <nav class="topic-navigation" aria-label="NEC notes topic navigation">
+        <a class="topic-navigation-item" href="/NEC-license-preparation/Notes/Hydraulics/" aria-label="Previous topic: 3.2 Hydraulics, notes coming soon">
+            <span>← Previous topic</span><span class="topic-label">3.2 Hydraulics · coming soon</span>
+        </a>
+        <a class="topic-navigation-item" href="/NEC-license-preparation/Notes/">Back to Topics</a>
+        <a class="topic-navigation-item" href="/NEC-license-preparation/Notes/Strength-of-Materials/" aria-label="Next topic: 4.1 Strength of Materials, notes coming soon">
+            <span>Next topic →</span><span class="topic-label">4.1 Strength of Materials · coming soon</span>
+        </a>
+    </nav>
+
     <div id="social-section"></div>
     <div id="footer"></div>
     <script src="/js/layout.js?v=20260924"></script>
-    <script src="/js/logo.js?v=20261101"></script>
     <script src="/js/lazy-load.js" defer></script>
     <script src="/js/text-protect.js" defer></script>
 </body>

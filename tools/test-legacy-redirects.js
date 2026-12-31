@@ -37,6 +37,8 @@ const CASES = [
   ["/Resources/Past-Questions/Past-Questions/Construction-Materials/", "/Resources/Past-Questions/"],
   ["/Resources/Past-Questions/Airport-Engineering/", "/Resources/Past-Questions/"],
   ["/Resources/Past-Questions/Engineering-Hydrology", "/Resources/Past-Questions/"],
+  ["/NEC-license-preparation/Notes/Engineering-Hydrology/", "/NEC-license-preparation/Notes/3.3/"],
+  ["/NEC-license-preparation/Notes/3.3/", null], // canonical topic page: must not redirect
   ["/Resources/Syllabus/FU-syllabus", null], // real page: must not redirect
   ["/", null],
 ];

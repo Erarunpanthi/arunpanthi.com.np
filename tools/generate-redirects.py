@@ -27,8 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from redirects import (  # noqa: E402
-    DUPLICATES, HANDWRITTEN_REDIRECTS, MOVED_FILES, NEC_NOTES_PLACEHOLDERS,
-    PAST_QUESTION_SUBJECTS,
+    DUPLICATES, HANDWRITTEN_REDIRECTS, MOVED_FILES, PAST_QUESTION_SUBJECTS,
     PAST_QUESTIONS_HUB, PLACEHOLDERS, PSC_SYLLABUS_PLACEHOLDERS,
 )
 
@@ -80,10 +79,16 @@ def validate() -> list[str]:
 
 def htaccess_block() -> str:
     subjects = "|".join(PAST_QUESTION_SUBJECTS)
-    notes = "|".join(NEC_NOTES_PLACEHOLDERS)
     bodies = "|".join(
         b for b in PSC_SYLLABUS_PLACEHOLDERS
     )
+    # Generate one rule for each configured NEC notes placeholder. In particular,
+    # a published topic can have a different target from the general Notes hub.
+    notes_rules = [
+        f"RewriteRule ^{source.strip('/')}/?$ {target} [R=301,L,NC]"
+        for source, (target, _, _) in sorted(PLACEHOLDERS.items())
+        if source.startswith("/NEC-license-preparation/Notes/")
+    ]
     return "\n".join([
         BEGIN,
         "# Same map as js/legacy-redirects.js, for Apache hosts. Regenerate with",
@@ -104,7 +109,7 @@ def htaccess_block() -> str:
         "",
         "# Thin placeholder pages, consolidated onto the page that covers the topic.",
         f"RewriteRule ^Resources/Past-Questions/({subjects})/?$ {PAST_QUESTIONS_HUB} [R=301,L,NC]",
-        f"RewriteRule ^NEC-license-preparation/Notes/({notes})/?$ /NEC-license-preparation/Notes/ [R=301,L,NC]",
+        *notes_rules,
         f"RewriteRule ^Psc-preparation/Syllabus/({bodies})/?$ /Psc-preparation/Syllabus/ [R=301,L,NC]",
         "RewriteRule ^Psc-preparation/Syllabus/nepal-telecom-syllabus/?$ /Psc-preparation/Syllabus/Nepal-telecom [R=301,L,NC]",
         "RewriteRule ^NEC-license-preparation/MCQ/?$ /NEC-license-preparation/Test/ [R=301,L,NC]",

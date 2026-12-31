@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" role="img" aria-labelledby="title desc">
+  <title id="title">Thiessen polygon method</title>
+  <desc id="desc">A catchment boundary divided into weighted polygons around four rainfall stations.</desc>
+  <rect width="760" height="480" rx="18" fill="#f8fbf5"/>
+  <path d="M90 90L570 45l105 160-85 205-390 35L45 280z" fill="#e2f0d7" stroke="#5c8b52" stroke-width="4"/>
+  <g fill="none" stroke="#6c9eb0" stroke-width="3" stroke-dasharray="8 6">
+    <path d="M180 135L365 105l145 115-85 150-210 20-85-120z"/>
+    <path d="M365 105l-45 170 145 95M180 135l140 140M510 220l-200 55M320 275l-140 120"/>
+  </g>
+  <g fill="#287d8e" stroke="#fff" stroke-width="3">
+    <circle cx="180" cy="135" r="12"/><circle cx="365" cy="105" r="12"/><circle cx="510" cy="220" r="12"/><circle cx="320" cy="275" r="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#173b2a">
+    <text x="35" y="38" font-size="25" font-weight="700">Thiessen polygon method</text>
+    <text x="155" y="120" font-size="20" font-weight="700">A</text>
+    <text x="345" y="90" font-size="20" font-weight="700">B</text>
+    <text x="495" y="205" font-size="20" font-weight="700">C</text>
+    <text x="305" y="260" font-size="20" font-weight="700">D</text>
+    <text x="390" y="445" font-size="17">P<tspan baseline-shift="sub" font-size="12">av</tspan> = Σ(P<tspan baseline-shift="sub" font-size="12">i</tspan>A<tspan baseline-shift="sub" font-size="12">i</tspan>) / ΣA<tspan baseline-shift="sub" font-size="12">i</tspan></text>
+  </g>
+</svg>

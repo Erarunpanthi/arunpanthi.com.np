@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+  <title id="title">Types of rain gauge</title>
+  <desc id="desc">Diagrams of non-recording, tipping-bucket and float-type recording rain gauges.</desc>
+  <rect width="960" height="390" rx="18" fill="#f7fbf8"/>
+  <g font-family="Arial, sans-serif" fill="#173b2a">
+    <text x="35" y="42" font-size="25" font-weight="700">Rain gauge types</text>
+    <text x="175" y="82" font-size="19" font-weight="700" text-anchor="middle">Non-recording</text>
+    <text x="480" y="82" font-size="19" font-weight="700" text-anchor="middle">Tipping bucket</text>
+    <text x="785" y="82" font-size="19" font-weight="700" text-anchor="middle">Float / siphon</text>
+  </g>
+  <g stroke="#315c46" stroke-width="4" fill="none">
+    <path d="M105 115h140l-25 65h-90z"/><path d="M175 180v125M125 305h100"/>
+    <path d="M405 115h150l-30 65h-90z"/><path d="M480 180v125M430 305h100"/>
+    <path d="M710 115h150l-30 65h-90z"/><path d="M785 180v125M735 305h100"/>
+  </g>
+  <g fill="#8fd3e8" stroke="#287d8e" stroke-width="2">
+    <path d="M125 155h100l-12 25h-76z"/>
+    <path d="M425 155h110l-15 25h-80z"/>
+    <path d="M730 155h110l-15 25h-80z"/>
+  </g>
+  <g fill="#315c46">
+    <path d="M450 230h60l-10 35h-40z"/><path d="M510 230h60l-10 35h-40z"/>
+    <circle cx="785" cy="240" r="28" fill="#f7c948"/>
+  </g>
+  <path d="M785 268v45h55" fill="none" stroke="#287d8e" stroke-width="5"/>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#42594d" text-anchor="middle">
+    <text x="175" y="345">Manual depth reading</text>
+    <text x="480" y="345">Tips at about 0.25 mm</text>
+    <text x="785" y="345">Float rises; siphon empties</text>
+  </g>
+</svg>

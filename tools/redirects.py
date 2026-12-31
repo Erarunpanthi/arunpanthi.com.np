@@ -27,12 +27,13 @@ PAST_QUESTION_SUBJECTS = [
 ]
 
 # NEC license notes placeholders. Engineering Drawing and Construction Materials
-# have written notes (as .html files), so those two are not in this list.
+# have written notes (as .html files), and Engineering Hydrology has its own
+# standalone topic page, so those are not in this list.
 NEC_NOTES_PLACEHOLDERS = [
     "Airport-Engineering", "Building-Construction-and-Drawings",
     "Concrete-Technology-and-Masonry-Structures", "Construction-Management",
     "Design-of-RCC-Structures", "Design-of-Steel-and-Timber-Structures",
-    "Engineering-Economics", "Engineering-Geology", "Engineering-Hydrology",
+    "Engineering-Economics", "Engineering-Geology",
     "Engineering-Professional-Practices", "Estimation-and-Valuation",
     "Fluid-Mechanics", "Foundation-Engineering", "Hydraulics",
     "Hydropower-Engineering", "Irrigation-Engineering", "Project-Management",
@@ -78,6 +79,10 @@ for _body in PSC_SYLLABUS_PLACEHOLDERS:
     )
 
 PLACEHOLDERS.update({
+    "/NEC-license-preparation/Notes/Engineering-Hydrology": (
+        "/NEC-license-preparation/Notes/3.3/", "Engineering Hydrology notes",
+        "Engineering Hydrology notes",
+    ),
     "/NEC-license-preparation/exam-preparation": (
         "/NEC-license-preparation/", "NEC license exam preparation",
         "NEC License Preparation",

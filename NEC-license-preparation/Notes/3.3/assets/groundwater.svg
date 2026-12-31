@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Groundwater zones and aquifers</title>
+  <desc id="desc">A ground cross-section showing the water table, vadose zone, saturated zone, aquifer, aquitard, aquifuge and a tube well.</desc>
+  <rect width="960" height="520" rx="18" fill="#f5fafc"/>
+  <path d="M0 150c160-35 280 20 430-5s330-20 530 10v365H0z" fill="#d9c49a"/>
+  <path d="M0 275c180-25 300 25 480 0s290-10 480 10v235H0z" fill="#a9d3e2"/>
+  <path d="M0 390c180-20 300 20 480 0s290-10 480 10v120H0z" fill="#c4b18e"/>
+  <path d="M0 460c180-15 300 15 480 0s290-10 480 10v50H0z" fill="#8d8177"/>
+  <g font-family="Arial, sans-serif" fill="#173b45">
+    <text x="35" y="42" font-size="25" font-weight="700">Groundwater zones</text>
+    <text x="55" y="220" font-size="19" font-weight="700">Vadose zone</text>
+    <text x="55" y="310" font-size="19" font-weight="700">Saturated zone</text>
+    <text x="55" y="255" font-size="17">Water table</text>
+    <text x="600" y="420" font-size="18" font-weight="700">Aquitard</text>
+    <text x="600" y="485" font-size="18" font-weight="700">Aquifuge</text>
+    <text x="600" y="345" font-size="18" font-weight="700">Aquifer</text>
+  </g>
+  <path d="M0 255c180-25 300 25 480 0s290-10 480 10" fill="none" stroke="#287d8e" stroke-width="4" stroke-dasharray="10 7"/>
+  <g stroke="#315c46" stroke-width="5" fill="none"><path d="M730 120v300M700 120h60M710 420h40"/></g>
+  <path d="M730 300v120" stroke="#287d8e" stroke-width="8"/>
+  <path d="M730 120h75" stroke="#315c46" stroke-width="5"/>
+  <g fill="#287d8e"><path d="M420 150l-12 35M465 150l-12 35M510 150l-12 35"/></g>
+</svg>

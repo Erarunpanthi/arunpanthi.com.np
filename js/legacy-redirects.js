@@ -25,7 +25,7 @@
     "/NEC-license-preparation/Notes/Engineering-Drawing.html": "/NEC-license-preparation/Notes/Engineering-Drawing/",
     "/NEC-license-preparation/Notes/Engineering-Economics": "/NEC-license-preparation/Notes/",
     "/NEC-license-preparation/Notes/Engineering-Geology": "/NEC-license-preparation/Notes/",
-    "/NEC-license-preparation/Notes/Engineering-Hydrology": "/NEC-license-preparation/Notes/",
+    "/NEC-license-preparation/Notes/Engineering-Hydrology": "/NEC-license-preparation/Notes/3.3/",
     "/NEC-license-preparation/Notes/Engineering-Professional-Practices": "/NEC-license-preparation/Notes/",
     "/NEC-license-preparation/Notes/Estimation-and-Valuation": "/NEC-license-preparation/Notes/",
     "/NEC-license-preparation/Notes/Fluid-Mechanics": "/NEC-license-preparation/Notes/",

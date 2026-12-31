@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">The hydrological cycle</title>
+  <desc id="desc">A labelled diagram showing precipitation, evaporation, transpiration, infiltration, deep percolation, surface runoff and groundwater flow.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f5fb"/><stop offset="1" stop-color="#f8fbf5"/></linearGradient>
+    <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9e4b5"/><stop offset="1" stop-color="#8fbf78"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#287d8e"/></marker>
+  </defs>
+  <rect width="960" height="540" rx="18" fill="url(#sky)"/>
+  <circle cx="790" cy="82" r="43" fill="#f7c948"/>
+  <g fill="#fff" stroke="#b8d7df" stroke-width="2">
+    <path d="M110 120c10-35 62-38 76-9 26-20 67-2 62 28H105c-8-5-4-16 5-19z"/>
+    <path d="M480 92c12-30 57-32 70-6 25-15 58 4 52 29H474c-7-7-3-18 6-23z"/>
+  </g>
+  <g stroke="#3b9bc2" stroke-width="4" stroke-linecap="round">
+    <path d="M145 160l-12 35M190 160l-12 35M235 160l-12 35M510 135l-12 35M555 135l-12 35M600 135l-12 35"/>
+  </g>
+  <path d="M0 330L160 205l105 92 125-125 160 158 120-95 290 135v170H0z" fill="url(#earth)"/>
+  <path d="M0 390c160-35 260 25 390-5s260-30 570 15v140H0z" fill="#d9c49a"/>
+  <path d="M0 440c180-25 300 30 480 0s290-10 480 10v90H0z" fill="#9fc5d8"/>
+  <path d="M410 275c80 25 110 60 180 65s120 45 210 55" fill="none" stroke="#287d8e" stroke-width="12" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <g font-family="Arial, sans-serif" fill="#173b45">
+    <text x="60" y="55" font-size="25" font-weight="700">Hydrological cycle</text>
+    <text x="65" y="215" font-size="19" font-weight="700">Precipitation</text>
+    <text x="675" y="175" font-size="19" font-weight="700">Evaporation</text>
+    <text x="665" y="215" font-size="17">Ocean evaporation</text>
+    <text x="255" y="175" font-size="17">Transpiration</text>
+    <text x="390" y="375" font-size="18" font-weight="700">Surface runoff</text>
+    <text x="90" y="475" font-size="18" font-weight="700">Groundwater flow</text>
+    <text x="355" y="425" font-size="17">Infiltration</text>
+    <text x="355" y="505" font-size="17">Deep percolation</text>
+  </g>
+  <g fill="none" stroke="#287d8e" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M730 245c35-45 35-85 10-125"/>
+    <path d="M300 270c-15-45-5-75 25-95"/>
+    <path d="M370 365v55"/>
+    <path d="M370 445v35"/>
+    <path d="M180 455h180"/>
+  </g>
+  <g fill="#287d8e">
+    <circle cx="300" cy="275" r="5"/><circle cx="370" cy="365" r="5"/><circle cx="370" cy="445" r="5"/>
+  </g>
+</svg>

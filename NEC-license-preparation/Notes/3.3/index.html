@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-NP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Engineering Hydrology Notes | Shanker Sir 2080 PSC | NEC 3.3</title>
+    <meta name="description" content="Engineering Hydrology notes for NEC and PSC preparation: hydrological cycle, rainfall analysis, discharge and rating curves, long-term and low flows, unit hydrographs, design floods, sediment and groundwater.">
+    <meta name="keywords" content="Engineering Hydrology, Hydrology Shanker Sir 2080 PSC, rainfall measurement, Thiessen polygon, discharge measurement, rating curve, unit hydrograph, S curve, Snyder method, design flood, sediment yield, groundwater, NEC License, PSC">
+    <meta name="author" content="Arun Panthi">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arunpanthi.com.np/NEC-license-preparation/Notes/3.3/">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/styles.css?v=20260924">
+    <link rel="stylesheet" href="/css/Text.css">
+    <link rel="stylesheet" href="/css/Notes.css">
+    <meta property="og:title" content="Engineering Hydrology Notes | NEC 3.3">
+    <meta property="og:description" content="A illustrated hydrology revision note covering rainfall, flow measurement, hydrographs, floods, sediment and groundwater.">
+    <meta property="og:url" content="https://arunpanthi.com.np/NEC-license-preparation/Notes/3.3/">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="/Photos/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        .hydrology-notes { max-width: 960px; line-height: 1.75; }
+        .hydrology-notes .doc-header h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); }
+        .hydrology-notes .doc-header h2 { font-size: 1rem; }
+        .hydrology-notes .doc-header h3 { font-size: .95rem; }
+        .hydrology-notes .note-index { background: #fff; border: 1px solid #d8e6da; border-radius: 10px; padding: 14px 18px; margin: 22px 0; }
+        .hydrology-notes .note-index strong { display: block; margin-bottom: 8px; color: #2e7d32; }
+        .hydrology-notes .note-index ul { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+        .hydrology-notes .note-index li { margin: 4px 0; font-size: 14px; }
+        .hydrology-notes .note-index a { color: #2e7d32; }
+        .hydrology-notes .source-note { background: #f6fbf6; border-left: 4px solid #388e3c; border-radius: 6px; padding: 12px 16px; margin: 18px 0 26px; font-size: .92rem; }
+        .hydrology-notes .source-note p { margin: 4px 0; }
+        .hydrology-notes figure { margin: 20px 0; padding: 12px; background: #fff; border: 1px solid #d8e6da; border-radius: 10px; }
+        .hydrology-notes figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+        .hydrology-notes figcaption { color: #52645a; font-size: .86rem; text-align: center; margin-top: 8px; }
+        .hydrology-notes .formula { overflow-x: auto; padding: 12px 16px; margin: 12px 0; background: #f6fbf6; border-left: 3px solid #388e3c; font-family: Cambria, Georgia, serif; font-size: 1.05rem; }
+        .hydrology-notes .table-scroll { max-width: 100%; overflow-x: auto; margin: 14px 0; }
+        .hydrology-notes table { min-width: 520px; }
+        .hydrology-notes caption { text-align: left; font-weight: 700; padding: 8px 0; }
+        .hydrology-notes .quick-revision { background: #f6fbf6; border: 1px solid #c8e0c8; border-radius: 10px; padding: 16px 20px; margin: 28px 0; }
+        .hydrology-notes .quick-revision h2 { margin-top: 0; }
+        .hydrology-notes .back-link { display: inline-block; margin-top: 26px; color: #2e7d32; font-weight: 700; }
+        @media (max-width: 700px) {
+            .hydrology-notes .note-index ul { columns: 1; }
+            .hydrology-notes figure { padding: 7px; }
+            .hydrology-notes table { min-width: 460px; }
+        }
+        @media print {
+            .hydrology-notes { box-shadow: none; max-width: none; }
+            #navbar, #social-section, #footer, .back-link { display: none !important; }
+            .hydrology-notes figure { break-inside: avoid; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Engineering Hydrology Notes — Shanker Sir 2080 PSC",
+        "description": "Hydrology notes covering rainfall analysis, discharge measurement, rating curves, long-term and low flows, unit hydrographs, design floods, sediment and groundwater.",
+        "author": { "@type": "Person", "name": "Arun Panthi" },
+        "mainEntityOfPage": "https://arunpanthi.com.np/NEC-license-preparation/Notes/3.3/",
+        "inLanguage": "en-NP",
+        "about": ["Hydrology", "Rainfall", "Discharge", "Unit hydrograph", "Groundwater"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://arunpanthi.com.np/" },
+            { "@type": "ListItem", "position": 2, "name": "NEC License Preparation", "item": "https://arunpanthi.com.np/NEC-license-preparation/" },
+            { "@type": "ListItem", "position": 3, "name": "Notes", "item": "https://arunpanthi.com.np/NEC-license-preparation/Notes/" },
+            { "@type": "ListItem", "position": 4, "name": "Engineering Hydrology", "item": "https://arunpanthi.com.np/NEC-license-preparation/Notes/3.3/" }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <div id="navbar"></div>
+    <main class="syllabus-wrapper hydrology-notes">
+        <header class="doc-header">
+            <h1>Engineering Hydrology</h1>
+            <h2>Hydrology and Sediment — Shanker Sir 2080 PSC</h2>
+            <h3>NEC License / PSC Civil Engineering Revision Notes · Topic 3.3</h3>
+        </header>
+
+        <nav class="note-index" aria-label="Hydrology notes index">
+            <strong>Contents</strong>
+            <ul>
+                <li><a href="#cycle-rainfall">3.1.1 Hydrological cycle and rainfall analysis</a></li>
+                <li><a href="#flow-rating">3.1.2 Flow measurement and rating curves</a></li>
+                <li><a href="#long-low-flow">3.1.3 Long-term, monthly and low flows</a></li>
+                <li><a href="#hydrographs">3.1.4 Hydrographs and unit hydrographs</a></li>
+                <li><a href="#design-flood">3.1.5 Flood frequency and design flood</a></li>
+                <li><a href="#sediment">3.1.6 Sediment data, yield and reservoirs</a></li>
+                <li><a href="#groundwater">3.1.7 Groundwater hydrology</a></li>
+                <li><a href="#quick-revision">Quick formula revision</a></li>
+            </ul>
+        </nav>
+
+        <div class="source-note">
+            <p><strong>Source:</strong> <em>Hydrology Shanker Sir 2080 PSC</em>, P. Sc. Hydrology Note Shankar Bahadur Shaud — <a href="https://www.scribd.com/document/806851425/Hydrology-shanker-sir-2080-psc" target="_blank" rel="noopener noreferrer">open the original Scribd document</a>.</p>
+            <p>The material is arranged into the seven syllabus topics for web reading. The original Scribd image files could not be downloaded reliably, so these are redrawn explanatory SVG diagrams rather than exact copies of the source pages. Unclear OCR formulas have been normalized to standard hydrology notation; verify regional coefficients against current WECS/DHM publications before design use.</p>
+        </div>
+
+        <section id="cycle-rainfall">
+            <div class="page-divider">3.1.1 Hydrological Cycle and Rainfall Analysis</div>
+            <h2 class="section-title">Hydrological cycle</h2>
+            <p>Hydrology is the study of the occurrence, circulation and distribution of water on, below and above the earth’s surface. The hydrological cycle describes the continuous movement of water through the atmosphere, land surface and subsurface.</p>
+            <figure>
+                <img src="assets/hydrological-cycle.svg" alt="Labelled hydrological cycle showing precipitation, evaporation, transpiration, infiltration, deep percolation, runoff and groundwater flow" width="960" height="540" loading="lazy">
+                <figcaption>Figure 1. Main processes in the hydrological cycle.</figcaption>
+            </figure>
+            <ul>
+                <li><strong>Precipitation:</strong> moisture reaches the surface as rain, snow, hail, dew or other forms.</li>
+                <li><strong>Evaporation:</strong> water returns to the atmosphere from lakes, land and plants; ocean evaporation is a major component.</li>
+                <li><strong>Interception:</strong> buildings, structures and plants retain water, which may later evaporate.</li>
+                <li><strong>Transpiration:</strong> evaporation of water from plant leaves.</li>
+                <li><strong>Infiltration:</strong> water penetrates the ground and joins groundwater.</li>
+                <li><strong>Deep percolation:</strong> water moves through fissures and cracks below the water table.</li>
+                <li><strong>Surface runoff:</strong> water reaches streams and rivers immediately after rainfall.</li>
+            </ul>
+
+            <h3 class="sub-title">Measurement of rainfall</h3>
+            <p>Rainfall is measured as a depth using a rain gauge. Gauges are classified as non-recording and recording types.</p>
+            <ul>
+                <li><strong>Non-recording gauge (Simon’s gauge):</strong> collects rain in a receiving funnel; the depth is measured manually with a graduated cylinder. It does not record intensity, duration or the time pattern and can miss an event if not read manually.</li>
+                <li><strong>Weighing-bucket gauge:</strong> rain is collected in a bucket on a weighing platform. A spring mechanism records accumulated weight on a clock-driven chart.</li>
+                <li><strong>Tipping-bucket gauge:</strong> a pair of buckets tips when about 0.25 mm of rain has been collected, emptying one bucket and bringing the other into position while completing an electrical recording circuit.</li>
+                <li><strong>Float or siphon gauge:</strong> a float rises with the water in a chamber. Its movement is recorded; when the float reaches the top, a siphon empties the chamber.</li>
+            </ul>
+            <figure>
+                <img src="assets/rain-gauges.svg" alt="Diagrams of non-recording, tipping-bucket and float-type rain gauges" width="960" height="390" loading="lazy">
+                <figcaption>Figure 2. Common rain gauge arrangements.</figcaption>
+            </figure>
+
+            <h3 class="sub-title">Missing precipitation and quality checks</h3>
+            <p>Missing data may result from a displaced gauge, recorder error or lost observations. The arithmetic method is suitable when station rainfall does not vary greatly about the mean (commonly within about 10%).</p>
+            <div class="formula">P<sub>x</sub> = ΣP<sub>i</sub> / m</div>
+            <p>Here P<sub>x</sub> is the missing precipitation, P<sub>i</sub> is rainfall at station i and m is the number of stations. When variability is greater, use the normal ratio method:</p>
+            <div class="formula">P<sub>x</sub> = N<sub>x</sub> × ½ × (P<sub>1</sub>/N<sub>1</sub> + P<sub>2</sub>/N<sub>2</sub> + … + P<sub>m</sub>/N<sub>m</sub>)</div>
+            <p>Normal precipitation is the mean calculated from a long record, commonly at least 30 years. The optimum number of rain gauges is the minimum number needed for a specified permissible error:</p>
+            <div class="formula">N = (C<sub>v</sub> / e)<sup>2</sup>, &nbsp; C<sub>v</sub> = standard deviation / mean</div>
+            <ul>
+                <li><strong>Mass curve:</strong> cumulative rainfall against chronological time; a straight line indicates consistent data, while a break may indicate a change.</li>
+                <li><strong>Double mass curve:</strong> accumulated rainfall at a station plotted against accumulated rainfall of neighbouring stations. A slope change can indicate a station move, instrument change, observation error or environmental change; correction is considered when the change is significant (commonly greater than 10%).</li>
+            </ul>
+            <p>An <strong>intensity–duration–frequency (IDF) curve</strong> shows how rainfall intensity varies with duration and return period. It is used to estimate design rainfall and flood peaks. A common exponential form is i = K T<sup>x</sup> / (D + n)<sup>a</sup>, with location-specific constants; use the coefficients for the study area.</p>
+
+            <h3 class="sub-title">Average rainfall over a catchment</h3>
+            <ol>
+                <li><strong>Arithmetic mean:</strong> appropriate for uniformly distributed gauges with similar readings. P<sub>av</sub> = ΣP<sub>i</sub>/N.</li>
+                <li><strong>Thiessen polygon method:</strong> assigns each gauge the area of its polygon. P<sub>av</sub> = Σ(P<sub>i</sub>A<sub>i</sub>)/ΣA<sub>i</sub>. Construct polygons using perpendicular bisectors of lines joining adjacent stations.</li>
+                <li><strong>Isohyetal method:</strong> uses lines of equal rainfall and accounts for topography; it is generally the most representative method when suitable contours can be drawn.</li>
+            </ol>
+            <figure>
+                <img src="assets/thiessen-polygons.svg" alt="Catchment divided into Thiessen polygons around four rainfall stations" width="760" height="480" loading="lazy">
+                <figcaption>Figure 3. Thiessen polygons and area weighting.</figcaption>
+            </figure>
+        </section>
+
+        <section id="flow-rating">
+            <div class="page-divider">3.1.2 Flow Measurement, Rating Curve and Flow Data</div>
+            <h2 class="section-title">Discharge measurement</h2>
+            <p>Discharge Q is the volume of water passing a section per unit time, commonly expressed in m³/s. Direct methods include velocity-area and salt-dilution measurements; indirect methods include slope-area analysis and use of hydraulic structures.</p>
+
+            <h3 class="sub-title">Velocity-area method</h3>
+            <p>A current meter measures velocity as V = aN + b, where N is revolutions per second and a, b are instrument constants. Velocity is commonly measured at 0.6 of the depth below the free surface. A float measures surface velocity; average velocity is estimated as V<sub>avg</sub> = k V<sub>surface</sub>, commonly with k = 0.85–0.95.</p>
+            <p>Divide the river cross-section into about 15–20 strips. Measure the width and depth of each strip and its velocity, then calculate:</p>
+            <div class="formula">Q = ΣQ<sub>i</sub> = Σ(A<sub>i</sub>V<sub>i</sub>), &nbsp; A<sub>i</sub> = average strip width × depth</div>
+            <p>The first and last strips are triangular; intermediate strips are usually trapezoidal. Current-meter and float methods measure velocity; discharge is obtained by combining velocity with cross-sectional area.</p>
+
+            <h3 class="sub-title">Salt-dilution method</h3>
+            <p>This method is useful in turbulent mountain rivers. A tracer is injected at a constant rate or suddenly, and its concentration is measured downstream after mixing.</p>
+            <ul>
+                <li><strong>Constant-rate injection:</strong> from continuity, Q = q(C<sub>1</sub> − C<sub>2</sub>)/(C<sub>2</sub> − C<sub>0</sub>), where q is tracer injection discharge, C<sub>0</sub> is initial river concentration, C<sub>1</sub> is injected-solution concentration and C<sub>2</sub> is downstream concentration. If C<sub>0</sub> = 0 and q is small, Q ≈ qC<sub>1</sub>/C<sub>2</sub>.</li>
+                <li><strong>Sudden injection (integration method):</strong> inject a known tracer mass and integrate the downstream concentration–time curve. Q is obtained from tracer mass divided by the integrated concentration–time area, with consistent units.</li>
+            </ul>
+
+            <h3 class="sub-title">Slope-area and hydraulic-structure methods</h3>
+            <p>The slope-area method is used when direct measurement is difficult because of flood or inaccessible conditions. Select two sections, survey their cross-sections and water levels, and solve Manning’s equation together with the energy equation iteratively:</p>
+            <div class="formula">Q = (1/n) A R<sup>2/3</sup> S<sup>1/2</sup></div>
+            <p>Here A is flow area, R is hydraulic radius, n is Manning’s roughness and S is energy slope. Weirs and notches provide another indirect measurement method:</p>
+            <div class="formula">Rectangular weir: Q = (2/3) C<sub>d</sub> B √(2g) H<sup>3/2</sup><br>Triangular (V) notch: Q = (8/15) C<sub>d</sub> tan(θ/2) √(2g) H<sup>5/2</sup></div>
+
+            <h3 class="sub-title">Rating curve</h3>
+            <p>A rating curve relates river stage G to discharge Q, allowing continuous stage readings to be converted into discharge. A typical power equation is:</p>
+            <div class="formula">Q = C<sub>r</sub>(G − a)<sup>β</sup></div>
+            <p>Here a is the stage at zero discharge, and C<sub>r</sub> and β are constants for that section. Measure discharge and stage over a range of flows, often at least monthly for a year, plot Q against G, and select a that makes log Q versus log(G − a) approximately straight. Taking logarithms gives log Q = β log(G − a) + log C<sub>r</sub>, so regression can determine β and C<sub>r</sub>.</p>
+            <ul>
+                <li>A gauging site should have a stable, well-defined cross-section, a straight reach, accessibility, a stable bed, little backwater effect and velocities roughly in the range 0.1–5 m/s.</li>
+                <li>Extend a rating curve by logarithmic plotting, by combining extended stage–area and stage–velocity curves, or by the conveyance-slope method using flood marks and Manning’s equation.</li>
+            </ul>
+        </section>
+
+        <section id="long-low-flow">
+            <div class="page-divider">3.1.3 Long-term Daily and Monthly Flows; Low Flows</div>
+            <h2 class="section-title">Why estimate long-term flow?</h2>
+            <p>One or two years of discharge measurements may represent an unusually wet or dry period. Long-term records are needed for reliable monthly flow estimates and for assessing hydropower, irrigation and water-supply potential.</p>
+            <ul>
+                <li><strong>MIP method:</strong> identify the hydrological zone, measure low-season flow, calculate April flow using the relevant coefficient, and multiply April flow by monthly coefficients.</li>
+                <li><strong>WECS/DHM method:</strong> a regional regression method for ungauged catchments, using basin area, area below 5,000 m and mean monsoon precipitation. Monsoon precipitation is commonly estimated as 80% of annual precipitation; use current monthly coefficients.</li>
+                <li><strong>MHSP/NEA method:</strong> a regression approach based on daily flows at hydrometric stations, using catchment area and mean monsoon precipitation; coefficients vary by month.</li>
+                <li><strong>Catchment area ratio (CAR):</strong> for hydrologically similar gauged and ungauged basins, Q<sub>required</sub> = Q<sub>gauged</sub> × A<sub>required</sub>/A<sub>gauged</sub>.</li>
+            </ul>
+
+            <h3 class="sub-title">Low-flow estimation</h3>
+            <p>Low flow is discharge during prolonged dry weather. Indices include 1-day, 3-day, 7-day, 10-day, 30-day and 90-day low flows; for example, a 3-day low flow is the average discharge during the driest three days of a year.</p>
+            <ol>
+                <li><strong>WECS/DHM method:</strong> regional equations estimate low flows and return periods for ungauged Nepalese catchments.</li>
+                <li><strong>Regional regression:</strong> delineate hydrologically similar regions from physiographic and flow characteristics and develop regional equations.</li>
+                <li><strong>Hydrologically similar catchment:</strong> estimate the low flow at a gauged analogue and apply the catchment-area ratio, for example Q<sub>7,required</sub> = Q<sub>7,gauged</sub> × A<sub>required</sub>/A<sub>gauged</sub>.</li>
+            </ol>
+            <p>Low-flow analysis supports reservoir planning, water-supply and irrigation decisions, hydropower sizing and long-term water-resources management.</p>
+        </section>
+
+        <section id="hydrographs">
+            <div class="page-divider">3.1.4 Hydrograph Analysis and Synthetic Unit Hydrographs</div>
+            <h2 class="section-title">Hydrograph and its components</h2>
+            <p>A hydrograph is a plot of stream discharge against time. A storm or flood hydrograph shows flood discharge; base flow is the discharge sustained without rainfall, commonly from groundwater or snowmelt.</p>
+            <figure>
+                <img src="assets/hydrograph.svg" alt="Hydrograph showing base flow, rising limb, peak, recession limb, time to peak and time base" width="960" height="480" loading="lazy">
+                <figcaption>Figure 4. Components of a flood hydrograph.</figcaption>
+            </figure>
+            <ul>
+                <li><strong>Rainfall excess:</strong> precipitation minus losses such as evaporation, infiltration and surface detention; it produces direct runoff.</li>
+                <li><strong>Direct runoff hydrograph (DRH):</strong> flood hydrograph minus base flow.</li>
+                <li><strong>Rising limb:</strong> ascending portion toward the peak; <strong>peak:</strong> maximum flood discharge; <strong>recession limb:</strong> declining portion after the peak.</li>
+                <li><strong>Time to peak:</strong> time from rainfall start to the hydrograph peak. <strong>Time of concentration:</strong> travel time from the remotest part of the catchment to the outlet. <strong>Time base:</strong> duration from the start to the end of direct runoff.</li>
+            </ul>
+
+            <h3 class="sub-title">Unit hydrograph</h3>
+            <p>A unit hydrograph is the DRH produced by one unit of rainfall excess, usually 1 cm, over a specified duration. A D-hour unit hydrograph represents 1 cm of excess rain in D hours.</p>
+            <ol>
+                <li>Rainfall excess is one unit and intensity is uniform over the catchment during the duration.</li>
+                <li>The response is linear: doubling rainfall excess doubles direct runoff ordinates.</li>
+                <li>The principle of superposition applies: responses to separate rainfall excesses add.</li>
+                <li>The response is time-invariant: the same excess produces the same DRH regardless of season, with the same base time.</li>
+            </ol>
+            <p>To derive a unit hydrograph, subtract base flow from the flood hydrograph to obtain DRH, calculate rainfall excess from runoff volume, and divide each DRH ordinate by that excess:</p>
+            <div class="formula">R = ΣO Δt / A &nbsp;&nbsp; and &nbsp;&nbsp; U = DRH / R</div>
+            <p>Use consistent units: A is catchment area, O is DRH discharge and Δt is the time interval. Unit hydrographs support flood forecasting, warning systems, design of dams/weirs/bridges and extension of flood records. A unit hydrograph of one duration can be converted to another using an S curve.</p>
+
+            <h3 class="sub-title">Worked example: deriving a unit hydrograph</h3>
+            <p>For a catchment of 431 km², the following flood hydrograph has base flow 50 m³/s and a 6-hour time interval. The DRH ordinates sum to 1,000 m³/s.</p>
+            <div class="table-scroll">
+                <table>
+                    <caption>Unit hydrograph derivation (6-hour duration)</caption>
+                    <thead><tr><th>Time (hr)</th><th>0</th><th>6</th><th>12</th><th>18</th><th>24</th><th>30</th><th>36</th><th>42</th><th>48</th><th>54</th><th>60</th><th>66</th><th>72</th></tr></thead>
+                    <tbody>
+                        <tr><td>Observed flow (m³/s)</td><td>50</td><td>150</td><td>300</td><td>250</td><td>200</td><td>150</td><td>120</td><td>100</td><td>85</td><td>75</td><td>65</td><td>55</td><td>50</td></tr>
+                        <tr><td>DRH (m³/s)</td><td>0</td><td>100</td><td>250</td><td>200</td><td>150</td><td>100</td><td>70</td><td>50</td><td>35</td><td>25</td><td>15</td><td>5</td><td>0</td></tr>
+                        <tr><td>Unit hydrograph (m³/s)</td><td>0</td><td>20</td><td>50</td><td>40</td><td>30</td><td>20</td><td>14</td><td>10</td><td>7</td><td>5</td><td>3</td><td>1</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="formula">R = (1000 × 6 × 3600) / (431 × 10<sup>6</sup>) ≈ 0.050 m = 5 cm</div>
+            <p>Thus each DRH ordinate is divided by 5. For example, the 6-hour DRH ordinate is 100 m³/s, so the corresponding unit-hydrograph ordinate is 100/5 = 20 m³/s.</p>
+
+            <h3 class="sub-title">S curve and synthetic unit hydrograph</h3>
+            <p>An S hydrograph is produced by continuous effective rainfall at a uniform rate. It is the sum of an infinite series of unit hydrographs of the same duration spaced at that duration. Its equilibrium discharge for area A in km² and duration D in hours is approximately:</p>
+            <div class="formula">Q<sub>e</sub> = 2.78 A / D &nbsp; m³/s</div>
+            <p>S curves estimate peak flood under continuous rainfall and convert unit hydrographs between durations.</p>
+            <p>A <strong>synthetic unit hydrograph</strong> is derived from empirical basin characteristics when flood and rainfall records are insufficient. In Snyder’s method, basin lag is approximately t<sub>l</sub> = C<sub>t</sub>(L L<sub>c</sub>)<sup>0.5</sup>, standard duration t<sub>r</sub> = t<sub>l</sub>/5.5, and peak discharge is commonly written Q<sub>ps</sub> = 2.78 C<sub>p</sub>A/t<sub>r</sub> with consistent units. C<sub>t</sub> and C<sub>p</sub> are region-dependent and must be calibrated for the basin.</p>
+        </section>
+
+        <section id="design-flood">
+            <div class="page-divider">3.1.5 Flood Frequency Analysis and Design Flood</div>
+            <h2 class="section-title">Flood terminology and probability</h2>
+            <ul>
+                <li><strong>Ordinary flood:</strong> a magnitude equalled or exceeded at least once during the project life.</li>
+                <li><strong>Design flood:</strong> the flood magnitude selected for design considering safety and economy.</li>
+                <li><strong>Probable maximum flood (PMF):</strong> the flood that might occur under the worst credible hydrological and meteorological conditions.</li>
+                <li><strong>Return period T:</strong> the average recurrence interval of a flood magnitude. Exceedance probability in any year is 1/T.</li>
+            </ul>
+            <div class="formula">Risk in n years = 1 − (1 − 1/T)<sup>n</sup><br>Reliability = (1 − 1/T)<sup>n</sup></div>
+
+            <h3 class="sub-title">Gauged catchments</h3>
+            <p>For gauged basins, use unit hydrographs when rainfall excess is known, or analyze historical flood peaks. The design flood is base flow plus the direct runoff produced by the relevant rainfall excess.</p>
+            <p><strong>Gumbel’s method:</strong> X<sub>T</sub> = X̄ + K<sub>T</sub>σ, where X̄ and σ are the mean and standard deviation of annual maximum floods and K<sub>T</sub> is the frequency factor obtained from the reduced variate for return period T.</p>
+            <p><strong>Log-Pearson Type III method:</strong> convert annual maximum discharges to base-10 logarithms, fit the Log-Pearson III distribution, and transform the selected return-period variate back to discharge.</p>
+
+            <h3 class="sub-title">Ungauged catchments</h3>
+            <p><strong>Rational method:</strong> commonly used for small catchments and drains. In the units used in the source note, Q = C i A/360, where Q is peak discharge in m³/s, i is rainfall intensity in mm/hr and A is area in hectares.</p>
+            <ul>
+                <li>Assumes uniform rainfall intensity, rainfall duration at least equal to time of concentration, and whole-catchment runoff contribution.</li>
+                <li>Generally limited to catchments up to about 50 km²; large or non-uniform catchments require other methods.</li>
+            </ul>
+            <p>Other empirical methods include Dickens’s formula Q = C<sub>D</sub>A<sup>3/4</sup>, Ryve’s formula Q = C<sub>R</sub>A<sup>2/3</sup>, and regional WECS equations. The source gives Nepalese WECS forms Q<sub>2</sub> = 1.8767(A<sub>3000</sub> + 1)<sup>0.8783</sup> and Q<sub>100</sub> = 14.63(A<sub>3000</sub> + 1)<sup>0.7342</sup>, where A<sub>3000</sub> is catchment area below 3,000 m elevation in km². Confirm current coefficients and units before design.</p>
+        </section>
+
+        <section id="sediment">
+            <div class="page-divider">3.1.6 Sediment Data, Sediment Yield and Reservoir Sedimentation</div>
+            <h2 class="section-title">Sediment sampling</h2>
+            <p>Sediment is detached or eroded material transported by water. Samples may be collected by wading, boat or cableway, depending on river size and flow conditions.</p>
+            <ul>
+                <li><strong>Instantaneous sampling:</strong> lower a tube open at both ends to the required depth and close its ends to collect a sample.</li>
+                <li><strong>Time-integrated point sampling:</strong> fill a tube over a short, significant interval so fluctuations in concentration are represented.</li>
+                <li><strong>Depth-integrated sampling:</strong> raise the sampler from the streambed to the surface at a controlled rate to obtain a discharge-weighted mean concentration for a vertical.</li>
+                <li><strong>Single-stage sampler:</strong> an unmanned bottle or sampler installed above normal water level collects samples during high flows.</li>
+                <li><strong>Pumping sampler:</strong> an automatic sampler abstracts samples at preset intervals.</li>
+            </ul>
+
+            <h3 class="sub-title">Sediment rating curve and yield</h3>
+            <p>A sediment rating curve plots sediment concentration or load against river discharge and is commonly represented by C = aQ<sup>b</sup>, where C is concentration, Q is stream discharge and a, b are catchment-dependent constants. Sediment yield is generally highest during high-flow/monsoon periods.</p>
+            <p>When measured data are available, analyze samples in the laboratory, determine concentration, calculate sediment load for different discharges and periods, and sum the loads to obtain annual sediment yield. Sediment load is discharge × concentration × time with appropriate unit conversion. When data are unavailable, regional or empirical methods such as the Himalayan Sediment Yield Technique may be used; its regional tables and elevation relationships must be checked before application.</p>
+
+            <h3 class="sub-title">Reservoir sedimentation</h3>
+            <p>As sediment-laden water enters a reservoir, velocity and turbulence decrease and particles settle. Coarse particles form a delta near the head; finer particles travel farther and may deposit near the dam, while the finest fraction can pass through outlets or tunnels.</p>
+            <ul>
+                <li><strong>Dead storage:</strong> volume reserved for sediment accumulation. <strong>Live/active storage:</strong> volume actually used to supply water.</li>
+                <li><strong>Density current:</strong> turbid, denser water moves beneath clearer reservoir water and may be removed through sluiceways.</li>
+                <li><strong>Trap efficiency:</strong> sediment deposited in the reservoir divided by total sediment inflow; it may range from about 95% to 100%.</li>
+                <li><strong>Capacity–inflow ratio (CIR):</strong> reservoir capacity divided by total water inflow volume. Useful life is the period until the reservoir can no longer meet design commitments; design life is the intended design period.</li>
+            </ul>
+            <p>Silt control includes selecting a dam site away from highly erodible areas, staged construction, upstream check dams, erosion and soil-conservation measures, sediment bypass tunnels, and dredging.</p>
+        </section>
+
+        <section id="groundwater">
+            <div class="page-divider">3.1.7 Groundwater Hydrology</div>
+            <h2 class="section-title">Groundwater and the water table</h2>
+            <p>Groundwater occupies pore spaces in sediment and clastic rock and cracks in other rocks. It is replenished mainly by precipitation percolating through soil and sediment, with contributions from streams, lakes and snowmelt.</p>
+            <figure>
+                <img src="assets/groundwater.svg" alt="Groundwater cross-section showing water table, vadose zone, saturated zone, aquifer, aquitard, aquifuge and tube well" width="960" height="520" loading="lazy">
+                <figcaption>Figure 5. Groundwater zones and formations.</figcaption>
+            </figure>
+            <ul>
+                <li><strong>Water table:</strong> upper surface of the zone of saturation.</li>
+                <li><strong>Saturated zone:</strong> subsurface zone in which rock openings are filled with water.</li>
+                <li><strong>Vadose zone:</strong> generally unsaturated zone above the water table, containing air and some water.</li>
+                <li><strong>Capillary fringe:</strong> moist zone at the base of the vadose zone immediately above the water table.</li>
+            </ul>
+
+            <h3 class="sub-title">Aquifers and confining formations</h3>
+            <ul>
+                <li><strong>Aquifer:</strong> saturated rock or sediment through which water moves easily; examples include sand and gravel, sandstone, conglomerate, well-jointed limestone and fractured volcanic rock. High porosity and high permeability are favourable.</li>
+                <li><strong>Aquitard:</strong> a formation with very low porosity/permeability that retards groundwater movement, such as sandy clay.</li>
+                <li><strong>Aquifuge:</strong> a formation with negligible porosity and permeability, such as massive compact rock; it neither contains nor transmits useful groundwater.</li>
+            </ul>
+            <p><strong>Confined (artesian) aquifer:</strong> pressurized water between relatively impermeable beds, not directly recharged from above. <strong>Unconfined aquifer:</strong> exposed to the surface with a rising and falling water table and recharge from above. <strong>Leaky aquifer:</strong> gains or loses water through a semi-pervious boundary. <strong>Perched aquifer:</strong> a local saturated zone above a limited impervious layer.</p>
+
+            <h3 class="sub-title">Wells, advantages and recharge</h3>
+            <ul>
+                <li><strong>Dug/open well:</strong> large-diameter, shallow well, commonly 1–4 m in diameter, suited to soft ground and domestic supply.</li>
+                <li><strong>Driven/percussion well:</strong> shallow casing driven by hammer or water jet, with perforated lower casing.</li>
+                <li><strong>Tube well:</strong> drilled or bored pipe intercepting one or more water-bearing strata; deep tube wells may be 70–200 m and shallow tube wells can be much deeper, depending on local conditions.</li>
+            </ul>
+            <p>Groundwater often has low initial cost, less climatic variability, lower evaporation loss and reduced susceptibility to some contamination. It can supplement surface water for irrigation and support conjunctive use; artificial recharge can store excess surface water in aquifers for later extraction.</p>
+            <p><strong>Natural recharge</strong> occurs through pervious ground surfaces and subsurface inflow. <strong>Artificial recharge</strong> includes enhancing infiltration through surface management, surface spreading in ponds or basins, recharge through wells, and induced infiltration using radial collectors. Water quality is especially important for well recharge.</p>
+        </section>
+
+        <section id="quick-revision" class="quick-revision">
+            <h2>Quick formula revision</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Topic</th><th>Relation</th></tr></thead>
+                    <tbody>
+                        <tr><td>Average rainfall — arithmetic</td><td>P<sub>av</sub> = ΣP<sub>i</sub>/N</td></tr>
+                        <tr><td>Average rainfall — Thiessen</td><td>P<sub>av</sub> = Σ(P<sub>i</sub>A<sub>i</sub>)/ΣA<sub>i</sub></td></tr>
+                        <tr><td>Velocity-area discharge</td><td>Q = Σ(A<sub>i</sub>V<sub>i</sub>)</td></tr>
+                        <tr><td>Manning discharge</td><td>Q = (1/n)AR<sup>2/3</sup>S<sup>1/2</sup></td></tr>
+                        <tr><td>Rating curve</td><td>Q = C<sub>r</sub>(G − a)<sup>β</sup></td></tr>
+                        <tr><td>Catchment area ratio</td><td>Q<sub>required</sub> = Q<sub>gauged</sub>A<sub>required</sub>/A<sub>gauged</sub></td></tr>
+                        <tr><td>Rainfall excess from DRH</td><td>R = ΣOΔt/A</td></tr>
+                        <tr><td>Unit hydrograph</td><td>U = DRH/R</td></tr>
+                        <tr><td>S-curve equilibrium</td><td>Q<sub>e</sub> ≈ 2.78A/D</td></tr>
+                        <tr><td>Flood risk</td><td>1 − (1 − 1/T)<sup>n</sup></td></tr>
+                        <tr><td>Sediment rating curve</td><td>C = aQ<sup>b</sup></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <a class="back-link" href="/NEC-license-preparation/Notes/">← Back to Civil Engineering Notes</a>
+    </main>
+    <div id="social-section"></div>
+    <div id="footer"></div>
+    <script src="/js/layout.js?v=20260924"></script>
+    <script src="/js/logo.js?v=20261101"></script>
+    <script src="/js/lazy-load.js" defer></script>
+    <script src="/js/text-protect.js" defer></script>
+</body>
+</html>

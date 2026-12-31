@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+  <title id="title">Flood hydrograph and direct runoff hydrograph</title>
+  <desc id="desc">A hydrograph showing base flow, flood flow, direct runoff, rising limb, peak, recession limb and time base.</desc>
+  <rect width="960" height="480" rx="18" fill="#f8fbfd"/>
+  <g stroke="#b7c8d1" stroke-width="2"><path d="M100 70v300h780" fill="none"/><path d="M100 145h780M100 220h780M100 295h780" stroke-dasharray="5 7"/></g>
+  <path d="M100 350H880V370H100z" fill="#d9edf3"/>
+  <path d="M100 350C180 350 210 345 250 320S330 110 390 105s80 145 145 175 120 45 180 55 100 15 155 15" fill="none" stroke="#287d8e" stroke-width="6"/>
+  <path d="M250 320C330 110 390 105 390 105" fill="none" stroke="#e07a3f" stroke-width="4"/>
+  <path d="M390 105c80 145 145 175 250 210" fill="none" stroke="#7a5aa6" stroke-width="4"/>
+  <g font-family="Arial, sans-serif" fill="#173b45">
+    <text x="35" y="38" font-size="25" font-weight="700">Hydrograph components</text>
+    <text x="32" y="220" font-size="18" transform="rotate(-90 32 220)">Discharge Q</text>
+    <text x="430" y="450" font-size="18">Time</text>
+    <text x="115" y="335" font-size="17">Base flow</text>
+    <text x="245" y="285" font-size="17" fill="#b45b2c">Rising limb</text>
+    <text x="365" y="85" font-size="17" fill="#b45b2c">Peak</text>
+    <text x="565" y="275" font-size="17" fill="#674588">Recession limb</text>
+    <text x="205" y="405" font-size="17">Time to peak</text>
+    <text x="610" y="405" font-size="17">Time base</text>
+  </g>
+  <g stroke="#52717e" stroke-width="2" marker-end="url(#a)"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L0 6L7 3z" fill="#52717e"/></marker></defs><path d="M250 390h135"/><path d="M390 390h390"/></g>
+</svg>
